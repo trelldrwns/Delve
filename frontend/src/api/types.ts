@@ -1,0 +1,18 @@
+import type { components } from './schema'
+
+type S = components['schemas']
+export type UserBrief = S['UserBrief']
+export type TopicBrief = S['TopicBrief']
+export type TopicOut = S['TopicOut']
+export type PaperCard = S['PaperCard']
+export type PostOut = S['PostOut']
+export type CommentOut = S['CommentOut']
+export type PostDetail = S['PostDetail']
+export type ProfileOut = S['ProfileOut']
+export type PersonOut = S['PersonOut']
+export type ReplyOut = S['ReplyOut']
+export type CollectionOut = S['CollectionOut']
+export type SavedItem = S['SavedItem']
+export type ChanakyaItem = S['ChanakyaItem']
+export type PaperDetail = S['PaperDetail']
+export type NotificationOut = S['NotificationOut']

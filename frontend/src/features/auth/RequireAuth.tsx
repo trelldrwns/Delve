@@ -29,5 +29,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
     )
   }
   if (!me.data) return <Navigate to="/signin" replace state={{ from: location.pathname }} />
+  if (!me.data.onboarded_at && location.pathname !== '/onboarding')
+    return <Navigate to="/onboarding" replace />
   return children
 }

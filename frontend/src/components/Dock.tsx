@@ -6,6 +6,7 @@ import { dur, ease, spring } from '../design/motion'
 import { useMediaQuery } from '../lib/useMediaQuery'
 import { SearchSurface, type SearchMode } from './SearchSurface'
 import { SegmentedControl } from './SegmentedControl'
+import { useCompose } from '../features/posts/Compose'
 
 type Item =
   | { kind: 'link'; key: string; to: string; label: string; icon: LucideIcon; end?: boolean }
@@ -326,6 +327,7 @@ export function Dock({ open, onOpenChange }: Props) {
 }
 
 function DockItem({ item }: { item: Item }) {
+  const compose = useCompose()
   if (item.kind === 'sep') return <span className="mx-1 h-6 w-px bg-hairline" aria-hidden />
   const Icon = item.icon
   const cls = 'relative grid size-11 place-items-center rounded-full'
@@ -336,8 +338,7 @@ function DockItem({ item }: { item: Item }) {
         aria-label={item.label}
         title={item.label}
         whileTap={{ scale: 0.97 }}
-        // phase 4: opens the compose sheet (mobile) / dialog (desktop)
-        onClick={() => undefined}
+        onClick={() => compose()}
         className={`${cls} text-muted`}
       >
         <motion.span whileTap={{ scale: 0.92 }}>

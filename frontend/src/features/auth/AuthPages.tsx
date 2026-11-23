@@ -118,7 +118,7 @@ export function SignUpPage() {
     e.preventDefault()
     register.mutate(
       { name, email, password, role },
-      { onSuccess: () => navigate('/', { replace: true }) },
+      { onSuccess: () => navigate('/onboarding', { replace: true }) },
     )
   }
 

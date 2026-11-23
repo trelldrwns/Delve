@@ -1,6 +1,6 @@
 # Delve: Progress
 
-**Deadline:** 28-11-2026 · **Current phase:** 3 done (synthetic university + ground truth); next: 4 · **Last updated:** 24-11-2026
+**Deadline:** 28-11-2026 · **Current phase:** 4 done (core social app F1–F3); next: 5 · **Last updated:** 24-11-2026
 
 > Claude Code: update this file at the end of every task. Tick the boxes, fill in the evaluation results table, and add to the Decisions log whenever you make a non-trivial choice. Keep entries short.
 
@@ -47,14 +47,19 @@
 - [x] `ground_truth/*.csv` + README; sanity figures (`docs/report/figures/synth_*.png`)
 
 ### Phase 4: Core social app, F1–F3 (target Tue 24 to Wed 25)
-- [ ] Onboarding (4 steps)
-- [ ] Profiles, follows (members and topics)
-- [ ] Compose sheet; post detail with thread replies; upvotes; resolve answer
-- [ ] Home (For you / Following); Commons (Hot/New/Top/Unanswered + filters); topic pages
-- [ ] Library: save, collections, private notes, add by URL/DOI/arXiv, Chanakya library with counts
-- [ ] Paper detail page
-- [ ] Notifications
-- [ ] Event logging everywhere; loading, empty and error states on every screen
+- [x] Onboarding (4 steps)
+  - role → school → interest chips grouped by school (own school first) + free text → follow suggestions ("Follow all"); skippable after school; writes `user_topics` (source onboarding) + follows
+- [x] Profiles, follows (members and topics)
+- [x] Compose sheet; post detail with thread replies; upvotes; resolve answer
+  - tag suggestions from topic-name embeddings (`POST /topics/suggest`); attach from library or by DOI/arXiv/URL
+- [x] Home (For you / Following); Commons (Hot/New/Top/Unanswered + filters); topic pages
+- [x] Library: save, collections, private notes, add by URL/DOI/arXiv, Chanakya library with counts
+  - resolver verified live 24-11: arXiv 1.5 s, new DOI via OpenAlex 1.9 s, known DOI 8 ms (links to the existing paper), web page 0.7 s, private address refused
+- [x] Paper detail page (also-saved block reads `paper_also_saved`; empty until phase 6)
+- [x] Notifications (bell dot polls every 30 s; reply, reply-to-you, upvotes, follow, answer)
+- [x] Event logging everywhere; loading, empty and error states on every screen
+  - logged: view_post, view_paper, view_profile, post_create, comment_create, upvote, follow, save, unsave (+ `x-delve-session` header)
+  - deferred to phase 10 polish: pull to refresh, "N new posts" pill, swipeable tabs, shared-element morphs, desktop right panel (cut list #6). Library "For you" rail lands with recs in phase 6. Post editing not built (delete only)
 
 ### Phase 5: Unified search, dedup, author linking, PageRank, F5 (target Wed 25)
 - [ ] BM25 (`bm25s`) indexes: papers, posts, people
@@ -188,3 +193,15 @@
 | 24-11 | Spike volume floored at 5% of daily sessions; `spikes.csv` records `observed_ratio` (window mean / prior 28-day mean) | Niche topics have ~1 event/day, so x8 on that base vanished in noise; evaluation should use what actually landed |
 | 24-11 | Synthetic UUIDs drawn from the seeded RNG; one argon2 hash shared by all synthetic accounts | Deterministic rows and a fast generator (~13 s); same password anyway |
 | 24-11 | NumPy and Matplotlib added | Topic assignment; report figures |
+| 24-11 | Pagination = offset cursors (`next_cursor` = next offset) | Hot ranking has no stable keyset; shortcut noted in `api/common.py` (switch to keyset if rows shift mid-scroll) |
+| 24-11 | "Saved" = every paper with ≥1 save row (unfiled or filed); leaving the last collection unfiles instead of deleting | Synthetic saves are one row per paper, either filed or not; a paper never drops out of Saved by being removed from a collection |
+| 24-11 | Notes are returned only to their owner, including on public collections | MAIN_PROMPT §5.1: notes are private |
+| 24-11 | For you = followed people ∪ followed/declared topics ∪ `recs_cache` posts (last 60 days); score = 0.5^(age_h/72) × (log1p(upvotes + 0.5·comments) + affinity); greedy reorder so ≤2 consecutive posts per author | MAIN_PROMPT F2 formula with a simple affinity until phase 6 recs fill `recs_cache` |
+| 24-11 | Hot = `(upvotes + 0.5·comments) / (age_h + 2)^1.5` computed in SQL | MAIN_PROMPT F2 |
+| 24-11 | Upvotes only (no downvotes); `upvote_count` recounted from `votes` on each toggle | Spec lists upvotes; recounting can't drift |
+| 24-11 | Resolver: generic URLs are fetched into bronze as raw HTML under `user/…` (5 s timeout, 1 MB cap, ≤3 redirects, each hop checked against private/loopback/link-local IPs) and parsed from OpenGraph/meta tags in silver | Same bronze → silver → load path as ingestion; SSRF guard because the API fetches member-supplied URLs. DNS-rebinding gap noted as a shortcut |
+| 24-11 | `INSERT … ON CONFLICT DO NOTHING RETURNING 1` to detect new rows (`insert_new`) | SQLAlchemy 2.1 + psycopg report `rowcount = -1` for that statement |
+| 24-11 | Markdown via react-markdown with `skipHtml` | Sanitised by construction: no raw HTML rendering |
+| 24-11 | Optimistic upvote / save patch every cached copy of the entity (`lib/cache.ts::patchCached`) and revert with a toast | One toggle updates feeds, Commons, details and profiles at once; no per-screen bookkeeping |
+| 24-11 | Signed-in members without `onboarded_at` are routed to `/onboarding` | The cold-start synthetic student (no interests) demos onboarding; everyone else skips it |
+

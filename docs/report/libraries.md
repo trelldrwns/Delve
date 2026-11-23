@@ -40,6 +40,7 @@ Every library, service image and pretrained model used by Delve: what it does in
 | React Router | Client routing, route error boundaries | Locked stack; data-router API with nested layouts (AppShell) |
 | TanStack Query | Server state: caching, refetch, optimistic updates | Locked stack; keeps server state out of component state |
 | openapi-fetch + openapi-typescript | Typed API client generated from FastAPI's OpenAPI (`make api-types`) | Front-end types never drift from the API. The generator runs via pinned `npx` because it peer-requires TypeScript 5 |
+| react-markdown | Renders member posts and replies written in Markdown | Safe by default: raw HTML in a post is escaped (`skipHtml`), nothing goes through `dangerouslySetInnerHTML`, so no separate sanitiser is needed |
 | Tailwind CSS v4 | Styling; utilities mapped onto the design tokens | Tokens stay in CSS variables, so restyling never touches components |
 | Motion (motion.dev) | Layout animations: dock-to-search morph, sliding indicators, presence | Layout and shared-element animation with springs; respects reduced motion |
 | lucide-react | Icon set | Consistent 1.75 stroke icons, tree-shakeable |

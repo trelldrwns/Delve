@@ -40,5 +40,37 @@ const refreshOn401: Middleware = {
   },
 }
 
+/** One id per browser tab session, sent with every call so `events.session_id` groups a visit. */
+function sessionId(): string {
+  try {
+    let id = sessionStorage.getItem('delve-session')
+    if (!id) {
+      // randomUUID needs a secure context; phone testing over plain LAN http has none
+      id =
+        crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
+      sessionStorage.setItem('delve-session', id)
+    }
+    return id
+  } catch {
+    return 'no-storage'
+  }
+}
+
+const session: Middleware = {
+  onRequest({ request }) {
+    request.headers.set('x-delve-session', sessionId())
+    return request
+  },
+}
+
 export const api = createClient<paths>({ baseUrl: '', credentials: 'include' })
-api.use(refreshOn401)
+api.use(session, refreshOn401)
+
+/** Unwrap an openapi-fetch result: the data, or throw with the API's error message. */
+export async function must<T>(
+  call: Promise<{ data?: T; error?: unknown; response: Response }>,
+): Promise<T> {
+  const { data, error, response } = await call
+  if (response.ok) return data as T
+  throw new Error(errorMessage(error))
+}

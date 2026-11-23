@@ -1,54 +1,13 @@
-// Phase 0 placeholder screens. Each moves into its own features/* folder when its phase builds it.
+// App-level screens without a feature folder: settings, 404 and the route error boundary.
 import { Link, useNavigate, useRouteError } from 'react-router'
 import { Button } from '../components/Field'
 import { useLogout, useMe } from '../features/auth/useAuth'
-import { EmptyState, PostSkeleton } from '../components/EmptyState'
+import { EmptyState } from '../components/EmptyState'
 import { SegmentedControl } from '../components/SegmentedControl'
 import { useTheme, type ThemePref } from '../design/theme'
 
 function Title({ children }: { children: string }) {
   return <h1 className="pb-2 pt-4 type-title">{children}</h1>
-}
-
-export function HomePage() {
-  return (
-    <>
-      <Title>Home</Title>
-      <p className="type-meta text-muted">
-        The feed arrives in phase 4. Scroll to see the dock hide.
-      </p>
-      {Array.from({ length: 14 }, (_, i) => (
-        <PostSkeleton key={i} />
-      ))}
-    </>
-  )
-}
-
-export function CommonsPage() {
-  return (
-    <>
-      <Title>Commons</Title>
-      <EmptyState>The forum arrives in phase 4.</EmptyState>
-    </>
-  )
-}
-
-export function LibraryPage() {
-  return (
-    <>
-      <Title>Library</Title>
-      <EmptyState>Save papers from search or paste a DOI.</EmptyState>
-    </>
-  )
-}
-
-export function NotificationsPage() {
-  return (
-    <>
-      <Title>Notifications</Title>
-      <EmptyState>You’re all caught up.</EmptyState>
-    </>
-  )
 }
 
 const THEMES = [

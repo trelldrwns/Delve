@@ -2,6 +2,7 @@ import { Bell } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useMe } from '../features/auth/useAuth'
+import { useUnread } from '../features/notifications/NotificationsPage'
 
 export function Wordmark({ size = 'text-[22px]' }: { size?: string }) {
   return (
@@ -23,6 +24,7 @@ export function initials(name: string) {
 
 export function Header() {
   const { data: me } = useMe()
+  const unread = useUnread().data?.unread ?? 0
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4)
@@ -43,15 +45,20 @@ export function Header() {
         <div className="flex items-center gap-1">
           <Link
             to="/notifications"
-            aria-label="Notifications"
-            className="grid size-11 place-items-center rounded-full text-muted"
+            aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}
+            className="relative grid size-11 place-items-center rounded-full text-muted"
           >
             <Bell size={20} strokeWidth={1.75} />
+            {unread > 0 && (
+              <span
+                className="absolute right-2.5 top-2.5 size-2 rounded-full bg-gold ring-2 ring-bg"
+                aria-hidden
+              />
+            )}
           </Link>
-          {/* phase 4: links to the profile; settings move into its menu */}
           <Link
-            to="/settings"
-            aria-label="Profile and settings"
+            to={me ? `/u/${me.handle}` : '/settings'}
+            aria-label="Your profile"
             className="grid size-11 place-items-center rounded-full"
           >
             <span className="grid size-8 place-items-center rounded-full bg-surface-2 type-meta font-medium text-muted">

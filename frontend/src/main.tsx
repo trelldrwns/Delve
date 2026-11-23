@@ -10,15 +10,18 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import { AppShell } from './app/AppShell'
-import {
-  CommonsPage,
-  HomePage,
-  LibraryPage,
-  NotFoundPage,
-  NotificationsPage,
-  RouteError,
-  SettingsPage,
-} from './app/pages'
+import { NotFoundPage, RouteError, SettingsPage } from './app/pages'
+import { ToastProvider } from './components/Toast'
+import { CollectionPage } from './features/library/CollectionPage'
+import { LibraryPage } from './features/library/LibraryPage'
+import { NotificationsPage } from './features/notifications/NotificationsPage'
+import { PaperPage } from './features/papers/PaperPage'
+import { OnboardingPage } from './features/people/OnboardingPage'
+import { ProfilePage } from './features/people/ProfilePage'
+import { CommonsPage } from './features/posts/CommonsPage'
+import { HomePage } from './features/posts/HomePage'
+import { PostPage } from './features/posts/PostPage'
+import { TopicPage } from './features/topics/TopicPage'
 import { ThemeProvider } from './design/theme'
 import { SignInPage, SignUpPage } from './features/auth/AuthPages'
 import { RequireAuth } from './features/auth/RequireAuth'
@@ -26,6 +29,15 @@ import { RequireAuth } from './features/auth/RequireAuth'
 const router = createBrowserRouter([
   { path: '/signin', element: <SignInPage />, errorElement: <RouteError /> },
   { path: '/signup', element: <SignUpPage />, errorElement: <RouteError /> },
+  {
+    path: '/onboarding',
+    element: (
+      <RequireAuth>
+        <OnboardingPage />
+      </RequireAuth>
+    ),
+    errorElement: <RouteError />,
+  },
   {
     element: (
       <RequireAuth>
@@ -37,6 +49,11 @@ const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'commons', element: <CommonsPage /> },
       { path: 'library', element: <LibraryPage /> },
+      { path: 'library/c/:id', element: <CollectionPage /> },
+      { path: 'post/:id', element: <PostPage /> },
+      { path: 'paper/:id', element: <PaperPage /> },
+      { path: 'u/:handle', element: <ProfilePage /> },
+      { path: 'topic/:slug', element: <TopicPage /> },
       { path: 'notifications', element: <NotificationsPage /> },
       { path: 'settings', element: <SettingsPage /> },
       { path: '*', element: <NotFoundPage /> },
@@ -54,12 +71,14 @@ if (!rootEl) throw new Error('#root missing from index.html')
 createRoot(rootEl).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        {/* reducedMotion="user": transforms/layout become instant, opacity fades remain */}
-        <MotionConfig reducedMotion="user">
-          <RouterProvider router={router} />
-        </MotionConfig>
-      </ThemeProvider>
+      <ToastProvider>
+        <ThemeProvider>
+          {/* reducedMotion="user": transforms/layout become instant, opacity fades remain */}
+          <MotionConfig reducedMotion="user">
+            <RouterProvider router={router} />
+          </MotionConfig>
+        </ThemeProvider>
+      </ToastProvider>
     </QueryClientProvider>
   </StrictMode>,
 )

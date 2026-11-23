@@ -1,4 +1,4 @@
-# Handover (after phase 3, 24-11-2026)
+# Handover (after phase 4, 24-11-2026)
 
 Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.md` and `PROGRESS.md`.
 
@@ -9,9 +9,10 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 | 0: Foundations, dock + search morph | Done; verified by the user on a real phone | `d64be0f`, fix `850c467` |
 | 1: Data model and auth | Done; verified by the user | `9419eb5` |
 | 2: Ingestion and seed corpus (F4) | Done | `11facfa` |
-| 3: Synthetic university and ground truth | Done | see `git log` (`phase 3: ...`) |
+| 3: Synthetic university and ground truth | Done | `51e0b5c` |
+| 4: Core social app (F1–F3) | Done | see `git log` (`phase 4: ...`) |
 
-`make test` is green: 54 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
+`make test` is green: 70 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
 
 ## What exists
 
@@ -81,6 +82,14 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 - `make synth` (seed 42, ~13 s): 121 members, 916 posts + 2,201 comments, 27,447 events, 1,565 saves, 80 duplicates, 100 author variants + 15 homonym traps, 8 spam accounts, 5 spikes (observed ratio 3.3–10.8x). Two container runs give byte-identical ground truth.
 - For phase 5: only `different_source_id` dups are merged at load; the other 68 are separate `is_synthetic` papers. Homonym-trap names currently merge into the real author (exact-alias resolver): that is the trap. Near-dup merge must keep the older (real) record as `keep`, or `clear` would delete real sources.
 - Skipped: optional `--llm-enrich` (spec says optional). Post/comment/user embeddings are left to the phase 5/6 jobs.
+
+## Phase 4 status (24-11): done
+
+- API routers: `api/users.py` (profiles, follows, onboarding + suggestions), `api/topics.py` (list, page, follow, papers, people, `suggest` tags by embedding), `api/posts.py` (posts, threads, votes, resolve, `/feed`, `/commons`), `api/library.py` (saves, notes, collections, `resolve`, `chanakya`), `api/papers.py` (detail incl. cites/cited-by, discussions, members, also-saved), `api/notifications.py`. Shared shapes + `log_event` / `notify` / `insert_new` in `api/common.py`.
+- Resolver network path: `ingest/resolver.py::resolve_identifier` (OpenAlex DOI, arXiv `id_list`, OpenGraph page fetch with SSRF guard) → `pipeline.process` → embed/chunk/topics. Web pages land in bronze as `user/…/*.html`; `silver.transform` routes them to `sources/user.py::parse_page`.
+- Front end: `features/{posts,library,papers,people,topics,notifications}/`, shared `components/{PostItem,PaperCard,PersonRow,TopicChip,Sheet,Tabs,Toast,InfiniteList,Markdown,Avatar}.tsx`, `lib/{format,cache}.ts`. Compose sheet is global (`ComposeProvider` in `AppShell`); the dock's + opens it. The dock is hidden on `/post/:id` (reply composer replaces it).
+- Screenshots: a hook now converts large JPEGs to AVIF too. Use `device_scale_factor=1`, JPEG quality ~55, viewport-only (no `full_page`) and they stay readable.
+- For phase 5: the search surface still uses `features/search/fakeData.ts`. `PaperCard`, `PersonRow` and `PostItem` are ready for its panels. For phase 6: `/feed` already merges `recs_cache` posts and `papers/{id}` reads `paper_also_saved`; the Library "For you" rail is not built yet.
 
 ## TODO for the user: fill in `.env`
 
