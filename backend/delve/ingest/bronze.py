@@ -80,7 +80,8 @@ def meta_key(key: str) -> str:
 
 def write_bronze(store: Store, key: str, body: bytes, meta: dict) -> None:
     bucket = get_settings().bronze_bucket
-    ctype = "application/xml" if key.endswith(".xml") else "application/json"
+    ext = key.rsplit(".", 1)[-1]
+    ctype = {"xml": "application/xml", "html": "text/html"}.get(ext, "application/json")
     store.put(bucket, key, body, ctype)
     store.put(bucket, meta_key(key), json.dumps(meta, indent=1, sort_keys=True).encode())
 

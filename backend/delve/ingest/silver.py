@@ -49,7 +49,11 @@ def transform(store: Store, key: str) -> tuple[pa.Table, pa.Table, pa.Table]:
     s = get_settings()
     source = source_of(key)
     meta = json.loads(store.get(s.bronze_bucket, meta_key(key)))
-    works, auths, refs = PARSERS[source](store.get(s.bronze_bucket, key))
+    raw = store.get(s.bronze_bucket, key)
+    if key.endswith(".html"):  # a member-pasted web page: the parser needs the fetched URL
+        works, auths, refs = user.parse_page(raw, meta["url"])
+    else:
+        works, auths, refs = PARSERS[source](raw)
 
     names: dict[str, list[str]] = {}
     for a in sorted(auths, key=lambda a: a["position"]):
