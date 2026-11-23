@@ -1,0 +1,32 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# node
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+
+# local data volumes (snapshots and ground truth are committed)
+data/*
+!data/snapshots/
+!data/synth_cache.jsonl
+data/warehouse/
+
+# editors / tools
+.DS_Store
+.idea/
+.vscode/
+.serena/cache/
+.serena/project.local.yml
+.claude/settings.local.json

@@ -1,0 +1,41 @@
+/* Delve design tokens (DESIGN.md §2, §4). The only place raw colour values live. */
+
+:root {
+  color-scheme: light;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-2: #f2f2ee;
+  --hairline: #e6e5df;
+  --text: #0c0c0b;
+  --text-muted: #6b6b66;
+  --text-faint: #9a9a94;
+  --gold: #ac8500;
+  --gold-text: #8a6a00;
+  --gold-soft: rgba(172, 133, 0, 0.1);
+  --on-gold: #0c0c0b;
+  --danger: #b42318;
+  --success: #3f6b3a;
+  --scrim: rgba(12, 12, 11, 0.4);
+  --shadow-dock: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0c0c0b;
+  --surface: #161615;
+  --surface-2: #1f1f1d;
+  --hairline: #2a2a27;
+  --text: #f2f2ee;
+  --text-muted: #9a9a94;
+  --text-faint: #6b6b66;
+  --gold: #ac8500;
+  --gold-text: #c9a43a;
+  --gold-soft: rgba(201, 164, 58, 0.14);
+  --on-gold: #0c0c0b;
+  --danger: #f04438;
+  --success: #6f9b69;
+  --scrim: rgba(0, 0, 0, 0.55);
+  --shadow-dock: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.6);
+}

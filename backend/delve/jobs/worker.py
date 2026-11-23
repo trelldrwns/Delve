@@ -1,0 +1,30 @@
+"""APScheduler worker. Jobs are registered here as phases land (ingest, PageRank, recs, ...)."""
+
+import logging
+import time
+from pathlib import Path
+
+from apscheduler.schedulers.blocking import BlockingScheduler
+
+from delve.core.logging import setup_logging
+
+log = logging.getLogger("delve.worker")
+HEARTBEAT_FILE = Path("/tmp/delve-worker-heartbeat")  # read by the compose healthcheck
+
+
+def heartbeat() -> None:
+    HEARTBEAT_FILE.touch()
+    log.info("worker heartbeat", extra={"job": "heartbeat", "ts_unix": int(time.time())})
+
+
+def main() -> None:
+    setup_logging()
+    scheduler = BlockingScheduler(timezone="Asia/Kolkata")
+    scheduler.add_job(heartbeat, "interval", minutes=5, id="heartbeat")
+    log.info("worker started", extra={"jobs": [j.id for j in scheduler.get_jobs()]})
+    heartbeat()
+    scheduler.start()
+
+
+if __name__ == "__main__":
+    main()
