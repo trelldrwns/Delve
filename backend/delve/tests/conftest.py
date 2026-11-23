@@ -13,6 +13,15 @@ TEST_DB = os.environ.get(
 )
 os.environ["DATABASE_URL"] = TEST_DB  # must be set before delve.db.session creates the engine
 os.environ.setdefault("SECRET_KEY", "test-only-secret-key-at-least-32-bytes-long")
+# ingestion tests use their own MinIO buckets and fake credentials
+os.environ.update(
+    MINIO_ENDPOINT=os.environ.get("TEST_MINIO_ENDPOINT", "localhost:9010"),  # .env says minio:9000
+    BRONZE_BUCKET="test-bronze",
+    SILVER_BUCKET="test-silver",
+    OPENALEX_API_KEY="test-oa-key",
+    SEMANTIC_SCHOLAR_API_KEY="test-s2-key",
+    CONTACT_EMAIL="tests@example.org",
+)
 
 
 def _ensure_database() -> None:
@@ -34,13 +43,19 @@ def _schema() -> None:
 
 @pytest.fixture(autouse=True)
 def _clean(_schema: None):
+    from delve.core import ratelimit
+
+    ratelimit.reset()
+    truncate_all()
+    yield
+
+
+def truncate_all() -> None:
     from sqlalchemy import text
 
-    from delve.core import ratelimit
     from delve.db.reference import seed_reference
     from delve.db.session import SessionLocal
 
-    ratelimit.reset()
     with SessionLocal() as db:
         tables = db.scalars(
             text(
@@ -51,7 +66,6 @@ def _clean(_schema: None):
         db.execute(text(f"truncate {', '.join(tables)} restart identity cascade"))
         db.commit()
         seed_reference(db)
-    yield
 
 
 @pytest.fixture

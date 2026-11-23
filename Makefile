@@ -2,7 +2,8 @@ SHELL := /bin/bash
 COMPOSE := docker compose
 API := $(COMPOSE) run --rm api
 
-.PHONY: api-types up down dev logs migrate seed ingest synth jobs eval test lint reset-demo report-figures env
+.PHONY: api-types up down dev logs migrate seed ingest snapshot corpus synth jobs eval test lint reset-demo report-figures env
+SOURCE ?= snapshot
 
 env:
 	@test -f .env || (cp .env.example .env && echo "created .env from .env.example")
@@ -24,7 +25,7 @@ migrate: ## schema + reference data (schools, topics)
 	$(API) sh -c 'alembic upgrade head && python -m delve.db.reference'
 
 test: ## pytest (needs the db container) + front-end typecheck and lint
-	$(COMPOSE) up -d --wait db
+	$(COMPOSE) up -d --wait db minio
 	cd backend && uv run pytest -q
 	cd backend && uv run ruff check . && uv run ruff format --check .
 	cd frontend && npm run typecheck && npm run lint
@@ -35,7 +36,19 @@ api-types: ## regenerate front-end API types from FastAPI's OpenAPI schema
 	cd backend && uv run python -c 'import json; from delve.main import app; print(json.dumps(app.openapi()))' > ../frontend/src/api/openapi.json
 	cd frontend && npx -y openapi-typescript@7.13.0 src/api/openapi.json -o src/api/schema.d.ts
 
-seed ingest synth jobs eval report-figures:
+seed: ## load the seed corpus: SOURCE=snapshot (default, offline) or SOURCE=live (needs API keys)
+	$(API) python -m delve.ingest seed --source $(SOURCE)
+
+ingest: ## incremental refresh from live sources (only new or changed records)
+	$(API) python -m delve.ingest incremental
+
+snapshot: ## write bronze to data/snapshots/seed_corpus (after a live pull)
+	$(API) python -m delve.ingest snapshot
+
+corpus: ## corpus counts, citation edges and corpus hash
+	$(API) python -m delve.ingest stats
+
+synth jobs eval report-figures:
 	@echo "make $@: not built yet (see PROGRESS.md for the phase that adds it)"; exit 1
 
 reset-demo:

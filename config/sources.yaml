@@ -1,0 +1,29 @@
+# Ingestion budgets (F4). Target corpus: 1,500-3,000 papers with abstracts.
+# 44 topics x 40 OpenAlex works + arXiv categories + one-hop expansion, minus overlaps.
+
+openalex:
+  per_topic: 40      # relevance-ranked works per topic (has_abstract, published >= 2018)
+  expansion: 800     # most-cited-by-our-corpus works we don't hold yet (one hop via referenced_works)
+
+arxiv:
+  per_category: 25   # newest submissions per category; 1 request / 3 s
+  categories:        # Engineering and Sciences topics -> arXiv category
+    machine learning: cs.LG
+    natural language processing: cs.CL
+    computer vision: cs.CV
+    data mining: cs.DB
+    distributed systems: cs.DC
+    robotics: cs.RO
+    quantum computing: quant-ph
+    condensed matter physics: cond-mat.mtrl-sci
+    graph theory: math.CO
+    statistics: stat.ME
+    climate science: physics.ao-ph
+    applied mathematics: math.NA
+    genomics: q-bio.GN
+    bioinformatics: q-bio.QM
+    neuroscience: q-bio.NC
+    computational social science: cs.SI
+
+semantic_scholar:
+  enrich_limit: 500  # papers with a DOI or arXiv ID and no S2 record yet, most cited first

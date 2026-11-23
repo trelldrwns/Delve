@@ -16,12 +16,27 @@ dependencies = [
   "argon2-cffi>=25.1.0",
   "pyjwt>=2.15.1",
   "pyyaml>=6.0.4",
+  "httpx>=0.28",
+  "tenacity>=9.0",
+  "minio>=7.2",
+  "pyarrow>=18.0",
+  "feedparser>=6.0.11",
+  "sentence-transformers>=3.3",
+  "torch>=2.5",
 ]
+
+# CPU-only torch wheel keeps the image small (no CUDA libraries)
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [dependency-groups]
 dev = [
   "pytest>=8.3",
-  "httpx>=0.28",
   "ruff>=0.8",
 ]
 

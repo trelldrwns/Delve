@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Research News</title>
+    <language>en-gb</language>
+    <item>
+      <title>New &lt;b&gt;battery&lt;/b&gt; chemistry</title>
+      <link>https://news.example.org/battery</link>
+      <guid>https://news.example.org/battery</guid>
+      <description>&lt;p&gt;Researchers found a &lt;a href="x"&gt;cheaper&lt;/a&gt; cathode.&lt;/p&gt;&lt;script&gt;evil()&lt;/script&gt;</description>
+      <pubDate>Mon, 16 Nov 2026 10:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Policy for AI in courts</title>
+      <link>https://news.example.org/ai-courts</link>
+      <guid>https://news.example.org/ai-courts</guid>
+      <description>A short note.</description>
+      <pubDate>Tue, 17 Nov 2026 10:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

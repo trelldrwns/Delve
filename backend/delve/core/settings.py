@@ -20,6 +20,21 @@ class Settings(BaseSettings):
     access_ttl_minutes: int = 15
     refresh_ttl_days: int = 14
 
+    # ingestion (F4)
+    openalex_api_key: str = ""
+    semantic_scholar_api_key: str = ""
+    contact_email: str = ""
+    bronze_bucket: str = "bronze"
+    silver_bucket: str = "silver"
+    snapshot_dir: str = "../data/snapshots/seed_corpus"
+    models_dir: str = "../data/models"  # /models (compose volume) in containers
+    embed_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+
+    @property
+    def secrets(self) -> list[str]:
+        """Values that must never reach bronze metadata, logs or run errors."""
+        return [s for s in (self.openalex_api_key, self.semantic_scholar_api_key) if s]
+
     @model_validator(mode="after")
     def _no_default_secret_outside_dev(self) -> "Settings":
         if self.app_env != "dev" and self.secret_key == "change-me":

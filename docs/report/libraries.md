@@ -17,7 +17,15 @@ Every library, service image and pretrained model used by Delve: what it does in
 | PyJWT | Signed access (15 min) and refresh (14 days) tokens in httpOnly cookies | Small, standard JWT library; HS256 with the server secret |
 | PyYAML | Reads `config/*.yaml` (schools, topics, feeds) | Config files stay human-editable |
 | APScheduler 3 | Runs the nightly job chain in the `worker` service | In-process cron without extra infrastructure (no Celery/Redis needed) |
-| pytest, httpx | Tests; FastAPI test client | Standard Python test stack |
+| httpx | HTTP client for every ingestion connector; `MockTransport` replays recorded fixtures in tests | Sync + async API, timeouts, a mock transport, and it already backs FastAPI's TestClient |
+| tenacity | Retries for connector requests: exponential backoff with jitter on 429/5xx and network errors | Declarative retry policy instead of hand-rolled loops; jitter avoids synchronised retries |
+| minio (Python SDK) | Writes and reads bronze (raw responses) and silver (Parquet) objects in MinIO | Official, small S3 client for MinIO; lighter than boto3 for the four calls we need |
+| pyarrow | Silver layer: explicit Parquet schemas for works, authorships, references, articles | Typed columnar files that DuckDB reads directly for the gold layer (phase 9) |
+| feedparser | Parses arXiv Atom responses and the curated RSS/Atom feeds | Handles RSS 0.9x/1.0/2.0 and Atom quirks; arXiv's own API docs recommend it |
+| sentence-transformers | Embeddings service: batch-encodes paper text and RAG chunks on the CPU | Standard wrapper for the model below; normalised vectors make cosine a dot product |
+| `all-MiniLM-L6-v2` (model) | 384-d text embeddings for papers, chunks, posts, topics and member interests | Small (≈90 MB), fast on a laptop CPU, good quality for semantic search; locked in MAIN_PROMPT §2 |
+| PyTorch (CPU wheel) | Runtime for the embedding model | The CPU-only wheel from download.pytorch.org avoids ~3 GB of CUDA libraries in the image |
+| pytest | Tests | Standard Python test stack |
 | ruff | Lint and format | One fast tool replaces flake8, isort and black |
 
 ## Front end (TypeScript, React)

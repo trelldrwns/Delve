@@ -1,0 +1,45 @@
+# Curated RSS/Atom feeds (F4). We store each item's title, summary and link only (headline use),
+# fetched with a conditional GET at most nightly. `terms` records why the feed is OK to use;
+# re-check each one before the first live pull and drop any feed whose terms forbid this use.
+
+feeds:
+  - name: PLOS ONE
+    url: https://journals.plos.org/plosone/feed/atom
+    schools: [biosciences, natural-sciences]
+    terms: Articles CC BY 4.0; public feed offered for syndication
+  - name: eLife
+    url: https://elifesciences.org/rss/recent.xml
+    schools: [biosciences]
+    terms: Content CC BY 4.0; public RSS
+  - name: The Conversation (Global)
+    url: https://theconversation.com/global/articles.atom
+    schools: [law, arts, management]
+    terms: Articles CC BY-ND 4.0, republishing explicitly encouraged
+  - name: LSE Impact of Social Sciences
+    url: https://blogs.lse.ac.uk/impactofsocialsciences/feed/
+    schools: [arts, law]
+    terms: Blog posts CC BY 3.0
+  - name: MIT News (research)
+    url: https://news.mit.edu/rss/research
+    schools: [engineering, natural-sciences]
+    terms: Feeds offered for personal, non-commercial use with attribution
+  - name: Berkeley AI Research blog
+    url: https://bair.berkeley.edu/blog/feed.xml
+    schools: [engineering]
+    terms: Public feed; headline + summary + link only
+  - name: Hugging Face blog
+    url: https://huggingface.co/blog/feed.xml
+    schools: [engineering]
+    terms: Public feed; headline + summary + link only
+  - name: Quanta Magazine
+    url: https://www.quantamagazine.org/feed/
+    schools: [natural-sciences, biosciences]
+    terms: Public feed; headline + summary + link only (no full text)
+  - name: Nature (news and research)
+    url: https://www.nature.com/nature.rss
+    schools: [biosciences, natural-sciences]
+    terms: Springer Nature permits RSS use for non-commercial purposes with a link back
+  - name: Google Research blog
+    url: https://research.google/blog/rss/
+    schools: [engineering]
+    terms: Public feed; headline + summary + link only

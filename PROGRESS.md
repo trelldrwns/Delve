@@ -1,6 +1,6 @@
 # Delve: Progress
 
-**Deadline:** 28-11-2026 · **Current phase:** 1 (built; awaiting user check) · **Last updated:** 23-11-2026
+**Deadline:** 28-11-2026 · **Current phase:** 2 (pipeline built and tested on fixtures; live pull waits for `.env` keys) · **Last updated:** 23-11-2026
 
 > Claude Code: update this file at the end of every task. Tick the boxes, fill in the evaluation results table, and add to the Decisions log whenever you make a non-trivial choice. Keep entries short.
 
@@ -26,14 +26,14 @@
 - [x] Auth tests
 
 ### Phase 2: Ingestion and seed corpus, F4 (target Tue 24)
-- [ ] Shared connector base (rate limit, retry, bronze write, key stripping)
-- [ ] OpenAlex, arXiv, Semantic Scholar, RSS connectors
-- [ ] bronze → silver Parquet → Postgres load; exact-ID canonicalisation
-- [ ] Embeddings service; RAG chunks
-- [ ] Watermarks, content hashes, manifest, run log; APScheduler worker
-- [ ] Live pull with citation-neighbourhood expansion (1,500–3,000 papers); edge count logged
-- [ ] Snapshot committed; `make seed SOURCE=snapshot` works offline
-- [ ] Idempotency + incremental tests
+- [x] Shared connector base (rate limit, retry, bronze write, key stripping)
+- [x] OpenAlex, arXiv, Semantic Scholar, RSS connectors (tested on recorded-style fixtures; RSS feed terms to re-check at the live pull)
+- [x] bronze → silver Parquet → Postgres load; exact-ID canonicalisation (MinHash hook: `dedup/canonicalise.py::near_duplicate`)
+- [x] Embeddings service; RAG chunks
+- [x] Watermarks, content hashes, manifest, run log; APScheduler worker (`ingest_nightly`, 02:00 IST)
+- [ ] Live pull with citation-neighbourhood expansion (1,500–3,000 papers); edge count logged (**blocked: `OPENALEX_API_KEY`, `CONTACT_EMAIL`**)
+- [ ] Snapshot committed; `make seed SOURCE=snapshot` works offline (code + round-trip test done; snapshot file comes from the live pull)
+- [x] Idempotency + incremental tests
 
 ### Phase 3: Synthetic university and ground truth (target Tue 24)
 - [ ] Members (~120, 6 schools, roles), interests, member–author links
@@ -157,3 +157,15 @@
 | 23-11 | Error shape `{error: {code, message}}` via global handlers | MAIN_PROMPT §10 |
 | 23-11 | `saves` unique on (user, paper, collection) with NULLS NOT DISTINCT; `comments.post_id` FK added with use_alter (posts↔comments cycle) | One "unfiled" save per paper; avoids a circular create order |
 | 23-11 | openapi-typescript run via pinned `npx` (7.13.0), not installed | It peer-requires TypeScript 5; the project uses 6 |
+| 23-11 | Object storage via the `minio` SDK (not boto3); silver as pyarrow Parquet with explicit schemas; silver key mirrors the bronze key | Smallest client for the job; re-transforming an object overwrites instead of duplicating |
+| 23-11 | Only 2xx bodies go to bronze (a 304 stores nothing; retried 429/5xx attempts aren't stored); sidecar keeps URL/params/headers minus `api_key`, `x-api-key`, cookies | Bronze = the data we actually parsed; keys never land in storage, logs or run errors (`redact`) |
+| 23-11 | Content hash = sha256 of every loaded field + author names (excludes fetch time and OpenAlex `updated_date`) | `updated_date` changes without visible changes; hashing loaded fields makes "unchanged" mean unchanged |
+| 23-11 | Field merge priority OpenAlex > S2 > arXiv > RSS: a richer source overwrites, a poorer one only fills gaps; `cited_by_count` = max | Deterministic canonical record whatever the arrival order |
+| 23-11 | Exact-ID bridge merge: a record whose IDs match two canonical papers merges them (older wins, `merged_into`, sources repointed) | e.g. an S2 record carrying both the DOI and the arXiv ID |
+| 23-11 | Authors (until phase 5): hard IDs (OpenAlex/S2 author ID, ORCID) first; name-only sources (arXiv, RSS) match an exact normalised alias; first source with authors owns `paper_authors` | Simple and explainable; phase 5 entity resolution re-clusters from all sources |
+| 23-11 | Incremental: OpenAlex `from_updated_date`, arXiv `submittedDate` range, RSS ETag/Last-Modified, S2 = papers without an S2 record; watermark = run date, advanced only if the source's runs didn't fail | Matches MAIN_PROMPT §F4; a failed night re-fetches from the old watermark. Verify OpenAlex accepts `from_updated_date` with a free key at the live pull |
+| 23-11 | Citations rebuilt each run from all silver `references` (in-corpus edges only, insert-or-ignore) | An edge can appear when the cited paper arrives in a later run; ~100k refs is cheap at this scale |
+| 23-11 | Snapshot = one deterministic `bronze.tar.xz` (mtime 0, sorted keys) + `manifest.json` with sha256 per object; restore verifies every object | stdlib only; xz keeps the committed file small; tampering or corruption fails loudly |
+| 23-11 | One-hop expansion = the 800 OpenAlex IDs our corpus cites most but doesn't hold, fetched 100 per call with `has_abstract:true` | Maximises in-corpus citation edges per API call; keeps the corpus abstract-complete |
+| 23-11 | Tests use real MinIO test buckets (`test-bronze`, `test-silver`) and a hash-based fake embedder; `make test` starts db + minio | Same "real services, no fakes" rule as the DB; the 90 MB model isn't needed for pipeline tests |
+| 23-11 | Dockerfile sets `UV_NO_CACHE=1` | uv's download cache added 1.4 GB to the image (4.25 → 2.45 GB) |

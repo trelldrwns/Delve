@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title>ArXiv Query</title>
+  <entry>
+    <id>http://arxiv.org/abs/2401.00001v2</id>
+    <updated>2024-02-01T00:00:00Z</updated>
+    <published>2024-01-10T00:00:00Z</published>
+    <title>Attention-based graph networks
+      for molecules</title>
+    <summary>  We propose attention
+      for graphs. </summary>
+    <author><name>Anil Kumar</name></author>
+    <author><name>Meera Rao</name></author>
+    <arxiv:doi>10.1000/gnn.1</arxiv:doi>
+    <link href="http://arxiv.org/abs/2401.00001v2" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2401.00001v2" rel="related" type="application/pdf"/>
+    <arxiv:primary_category term="cs.LG"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.00002v1</id>
+    <updated>2024-02-05T00:00:00Z</updated>
+    <published>2024-02-05T00:00:00Z</published>
+    <title>Robots that learn to fold laundry</title>
+    <summary>We teach robots. It works. Mostly.</summary>
+    <author><name>Kumar, Anil</name></author>
+    <link href="http://arxiv.org/abs/2402.00002v1" rel="alternate" type="text/html"/>
+    <arxiv:primary_category term="cs.RO"/>
+  </entry>
+</feed>

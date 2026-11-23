@@ -1,0 +1,69 @@
+{
+  "meta": {"count": 3, "per_page": 100, "next_cursor": null},
+  "results": [
+    {
+      "id": "https://openalex.org/W1001",
+      "doi": "https://doi.org/10.1000/GNN.1",
+      "title": "Attention-based <i>graph</i> networks for molecules",
+      "display_name": "Attention-based graph networks for molecules",
+      "publication_year": 2024,
+      "publication_date": "2024-01-15",
+      "updated_date": "2026-11-01T00:00:00",
+      "language": "en",
+      "type": "article",
+      "cited_by_count": 42,
+      "primary_location": {
+        "landing_page_url": "https://doi.org/10.1000/gnn.1",
+        "pdf_url": null,
+        "source": {"display_name": "Journal of Machine Learning"}
+      },
+      "best_oa_location": {"pdf_url": "https://arxiv.org/pdf/2401.00001v2"},
+      "locations": [
+        {"landing_page_url": "https://doi.org/10.1000/gnn.1"},
+        {"landing_page_url": "http://arxiv.org/abs/2401.00001v2"}
+      ],
+      "authorships": [
+        {"author_position": "first", "raw_author_name": "Anil Kumar",
+         "author": {"id": "https://openalex.org/A1", "display_name": "Anil Kumar",
+                    "orcid": "https://orcid.org/0000-0001-0000-0001"}},
+        {"author_position": "last", "raw_author_name": "Meera Rao",
+         "author": {"id": "https://openalex.org/A2", "display_name": "Meera Rao", "orcid": null}}
+      ],
+      "abstract_inverted_index": {"We": [0], "propose": [1], "attention": [2], "for": [3], "graphs.": [4]},
+      "referenced_works": ["https://openalex.org/W1002", "https://openalex.org/W1009"]
+    },
+    {
+      "id": "https://openalex.org/W1002",
+      "doi": "https://doi.org/10.1000/b",
+      "title": "Message passing revisited",
+      "publication_year": 2022,
+      "publication_date": "2022-05-01",
+      "updated_date": "2026-10-01T00:00:00",
+      "language": "en",
+      "cited_by_count": 10,
+      "primary_location": {"landing_page_url": "https://doi.org/10.1000/b", "source": {"display_name": "NeurIPS"}},
+      "locations": [],
+      "authorships": [
+        {"raw_author_name": "Anil Kumar", "author": {"id": "https://openalex.org/A1", "display_name": "Anil Kumar"}}
+      ],
+      "abstract_inverted_index": {"Message": [0], "passing": [1], "works.": [2]},
+      "referenced_works": ["https://openalex.org/W1003"]
+    },
+    {
+      "id": "https://openalex.org/W1003",
+      "doi": null,
+      "title": "Graph kernels",
+      "publication_year": 2019,
+      "publication_date": "2019-03-01",
+      "updated_date": "2026-09-01T00:00:00",
+      "language": "en",
+      "cited_by_count": 5,
+      "primary_location": null,
+      "authorships": [
+        {"raw_author_name": "Wei Zhang", "author": {"id": "https://openalex.org/A3", "display_name": "Wei Zhang"}}
+      ],
+      "abstract_inverted_index": {"Kernels": [0], "on": [1], "graphs.": [2]},
+      "referenced_works": ["https://openalex.org/W1001"]
+    }
+  ]
+}

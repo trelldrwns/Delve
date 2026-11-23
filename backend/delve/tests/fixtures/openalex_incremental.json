@@ -1,0 +1,52 @@
+{
+  "meta": {"count": 3, "per_page": 100, "next_cursor": null},
+  "results": [
+    {
+      "id": "https://openalex.org/W1002",
+      "doi": "https://doi.org/10.1000/b",
+      "title": "Message passing revisited",
+      "publication_year": 2022,
+      "publication_date": "2022-05-01",
+      "updated_date": "2026-11-20T00:00:00",
+      "language": "en",
+      "cited_by_count": 10,
+      "primary_location": {"landing_page_url": "https://doi.org/10.1000/b", "source": {"display_name": "NeurIPS"}},
+      "locations": [],
+      "authorships": [
+        {"raw_author_name": "Anil Kumar", "author": {"id": "https://openalex.org/A1", "display_name": "Anil Kumar"}}
+      ],
+      "abstract_inverted_index": {"Message": [0], "passing": [1], "works": [2], "even": [3], "better.": [4]},
+      "referenced_works": ["https://openalex.org/W1003"]
+    },
+    {
+      "id": "https://openalex.org/W1003",
+      "doi": null,
+      "title": "Graph kernels",
+      "publication_year": 2019,
+      "publication_date": "2019-03-01",
+      "updated_date": "2026-11-21T00:00:00",
+      "language": "en",
+      "cited_by_count": 5,
+      "primary_location": null,
+      "authorships": [
+        {"raw_author_name": "Wei Zhang", "author": {"id": "https://openalex.org/A3", "display_name": "Wei Zhang"}}
+      ],
+      "abstract_inverted_index": {"Kernels": [0], "on": [1], "graphs.": [2]},
+      "referenced_works": ["https://openalex.org/W1001"]
+    },
+    {
+      "id": "https://openalex.org/W1004",
+      "doi": "https://doi.org/10.1000/new",
+      "title": "A brand new result",
+      "publication_year": 2026,
+      "publication_date": "2026-11-19",
+      "updated_date": "2026-11-21T00:00:00",
+      "language": "en",
+      "cited_by_count": 0,
+      "primary_location": {"source": {"display_name": "arXiv"}},
+      "authorships": [],
+      "abstract_inverted_index": {"New": [0], "things.": [1]},
+      "referenced_works": ["https://openalex.org/W1002"]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "meta": {"count": 1, "per_page": 100, "next_cursor": null},
+  "results": [
+    {
+      "id": "https://openalex.org/W1009",
+      "doi": "https://doi.org/10.1000/classic",
+      "title": "A classic graph paper",
+      "publication_year": 2018,
+      "publication_date": "2018-02-01",
+      "language": "en",
+      "cited_by_count": 900,
+      "primary_location": {"source": {"display_name": "JMLR"}},
+      "authorships": [
+        {"raw_author_name": "Wei Zhang", "author": {"id": "https://openalex.org/A3", "display_name": "Wei Zhang"}}
+      ],
+      "abstract_inverted_index": {"Classic": [0], "results.": [1]},
+      "referenced_works": ["https://openalex.org/W1001"]
+    }
+  ]
+}

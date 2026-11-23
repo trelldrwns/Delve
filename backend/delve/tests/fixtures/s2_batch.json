@@ -1,0 +1,15 @@
+[
+  {
+    "paperId": "s2aaa111",
+    "externalIds": {"DOI": "10.1000/GNN.1", "ArXiv": "2401.00001", "CorpusId": 1},
+    "title": "Attention-based graph networks for molecules",
+    "abstract": null,
+    "year": 2024,
+    "venue": "J. Mach. Learn.",
+    "citationCount": 99,
+    "url": "https://www.semanticscholar.org/paper/s2aaa111",
+    "openAccessPdf": null,
+    "authors": [{"authorId": "9001", "name": "A. Kumar"}]
+  },
+  null
+]

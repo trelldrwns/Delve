@@ -7,6 +7,9 @@ from pathlib import Path
 from apscheduler.schedulers.blocking import BlockingScheduler
 
 from delve.core.logging import setup_logging
+from delve.db.session import SessionLocal
+from delve.ingest.bronze import get_store
+from delve.ingest.pipeline import ingest_incremental
 
 log = logging.getLogger("delve.worker")
 HEARTBEAT_FILE = Path("/tmp/delve-worker-heartbeat")  # read by the compose healthcheck
@@ -17,10 +20,20 @@ def heartbeat() -> None:
     log.info("worker heartbeat", extra={"job": "heartbeat", "ts_unix": int(time.time())})
 
 
+def ingest_nightly() -> None:
+    """Incremental ingestion; later phases chain embeddings -> BM25 -> dedup -> PageRank -> ..."""
+    try:
+        with SessionLocal() as db:
+            ingest_incremental(db, get_store())
+    except Exception:  # keep the scheduler alive; the run row records the failure
+        log.exception("nightly ingest failed")
+
+
 def main() -> None:
     setup_logging()
     scheduler = BlockingScheduler(timezone="Asia/Kolkata")
     scheduler.add_job(heartbeat, "interval", minutes=5, id="heartbeat")
+    scheduler.add_job(ingest_nightly, "cron", hour=2, minute=0, id="ingest_nightly")
     log.info("worker started", extra={"jobs": [j.id for j in scheduler.get_jobs()]})
     heartbeat()
     scheduler.start()

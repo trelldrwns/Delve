@@ -8,7 +8,7 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 |---|---|---|
 | 0: Foundations, dock + search morph | Done; verified by the user on a real phone | `d64be0f`, fix `850c467` |
 | 1: Data model and auth | Done; verified by the user | `9419eb5` |
-| 2: Ingestion and seed corpus (F4) | **Next** | |
+| 2: Ingestion and seed corpus (F4) | **In progress**: steps 1–6, 9 done on fixtures; 7–8 wait for `.env` keys | see `git log` |
 
 `make test` is green: 13 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
 
@@ -63,6 +63,13 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 10. **Docs:** a row in `docs/report/libraries.md` for each new library (tenacity, minio or boto3, pyarrow/pandas, feedparser, sentence-transformers, torch CPU). A decisions log entry in `PROGRESS.md` for each non-trivial choice.
 
 **Blocked until `.env` is filled:** step 7 (live pull) needs `OPENALEX_API_KEY` and `CONTACT_EMAIL`. Steps 1–6 and 9 can be built and tested first, against recorded fixture responses.
+
+## Phase 2 status (23-11)
+
+- Code: `backend/delve/ingest/` (`sources/{base,openalex,arxiv,semantic_scholar,rss}.py`, `bronze.py`, `schema.py`, `silver.py`, `load.py`, `state.py`, `pipeline.py`, `snapshot.py`, `resolver.py`, CLI `python -m delve.ingest`), `dedup/canonicalise.py`, `text/{normalise,chunks,embeddings}.py`. Budgets in `config/sources.yaml`, feeds in `config/feeds.yaml`.
+- Make targets: `make seed [SOURCE=live]`, `make ingest`, `make snapshot`, `make corpus`.
+- Tests: `test_ingest_units.py`, `test_ingest_pipeline.py` (fixtures in `tests/fixtures/`, real MinIO test buckets). 45 tests green.
+- **Remaining:** fill `.env` → `make up` → `make seed SOURCE=live` → check counts (`make corpus`: 1,500–3,000 papers, citations, avg degree) → `make snapshot` → commit `data/snapshots/seed_corpus/` → `make seed` on a fresh DB must give the same `corpus_hash`. Re-check `config/feeds.yaml` terms, and that OpenAlex accepts `from_updated_date` with a free key (else switch to `from_created_date` in `sources/openalex.py`).
 
 ## TODO for the user: fill in `.env`
 
