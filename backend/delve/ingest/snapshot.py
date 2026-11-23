@@ -21,6 +21,8 @@ def write(store: Store, directory: Path) -> dict:
     objects = []
     with tarfile.open(directory / ARCHIVE, "w:xz") as tar:
         for key in store.keys(bucket):
+            if source_of(key) == "user":  # member submissions and synth plantings aren't seed data
+                continue
             data = store.get(bucket, key)
             info = tarfile.TarInfo(key)
             info.size, info.mtime, info.mode = len(data), 0, 0o644  # mtime 0: byte-stable archive

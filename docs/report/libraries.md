@@ -25,6 +25,8 @@ Every library, service image and pretrained model used by Delve: what it does in
 | sentence-transformers | Embeddings service: batch-encodes paper text and RAG chunks on the CPU | Standard wrapper for the model below; normalised vectors make cosine a dot product |
 | `all-MiniLM-L6-v2` (model) | 384-d text embeddings for papers, chunks, posts, topics and member interests | Small (≈90 MB), fast on a laptop CPU, good quality for semantic search; locked in MAIN_PROMPT §2 |
 | PyTorch (CPU wheel) | Runtime for the embedding model | The CPU-only wheel from download.pytorch.org avoids ~3 GB of CUDA libraries in the image |
+| NumPy | Topic assignment (paper vs topic-name cosine matrix); numeric work in later phases | The array library every ML package here already depends on; now a direct dependency |
+| Matplotlib | Report figures: synthetic-data sanity plots (`docs/report/figures/synth_*.png`), evaluation curves later | Standard static plotting for PNG figures in a written report; headless `Agg` backend |
 | pytest | Tests | Standard Python test stack |
 | ruff | Lint and format | One fast tool replaces flake8, isort and black |
 

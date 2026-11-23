@@ -46,12 +46,13 @@ def mark_bm25_dirty(db: Session) -> None:
 
 
 def corpus_stats(db: Session) -> dict:
-    """Row counts plus a corpus hash over every (source, source_id, content_hash), independent of
-    generated UUIDs, so two loads of the same data hash identically."""
+    """Row counts plus a corpus hash over every real (source, source_id, content_hash),
+    independent of generated UUIDs, so two loads of the same data hash identically. Synthetic
+    plantings are counted but not hashed, so the seed hash survives `make synth`."""
     rows = db.execute(
-        select(PaperSource.source, PaperSource.source_id, PaperSource.content_hash).order_by(
-            PaperSource.source, PaperSource.source_id
-        )
+        select(PaperSource.source, PaperSource.source_id, PaperSource.content_hash)
+        .where(~PaperSource.is_synthetic)
+        .order_by(PaperSource.source, PaperSource.source_id)
     ).all()
     h = hashlib.sha256("\n".join(f"{s}|{i}|{c}" for s, i, c in rows).encode()).hexdigest()
 
@@ -78,5 +79,8 @@ def corpus_stats(db: Session) -> dict:
             .where(Paper.canonical, Paper.embedding.isnot(None))
         ),
         "rag_chunks": count(select(func.count()).select_from(RagChunk)),
+        "synthetic_sources": count(
+            select(func.count()).select_from(PaperSource).where(PaperSource.is_synthetic)
+        ),
         "corpus_hash": h,
     }

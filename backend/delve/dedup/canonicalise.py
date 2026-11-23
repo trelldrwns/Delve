@@ -4,7 +4,7 @@ or S2 ID means the same paper. Step 2 (MinHash + LSH) plugs into `near_duplicate
 from sqlalchemy import delete, or_, select, update
 from sqlalchemy.orm import Session
 
-from delve.db.models import Citation, Paper, PaperSource, RagChunk
+from delve.db.models import Citation, Paper, PaperSource, PaperTopic, RagChunk
 
 ID_FIELDS = ("doi", "arxiv_id", "openalex_id", "s2_id")
 FIELDS = ("title", "abstract", "year", "venue", "language", *ID_FIELDS, "url", "pdf_url")
@@ -56,6 +56,7 @@ def merge_into(db: Session, dup: Paper, keep: Paper) -> None:
 
 
 def reset_text_derivatives(db: Session, paper: Paper) -> None:
-    """Title or abstract changed: the embedding job recomputes the vector and the RAG chunks."""
+    """Title or abstract changed: the embedding job recomputes the vector, chunks and topics."""
     paper.embedding = None
     db.execute(delete(RagChunk).where(RagChunk.paper_id == paper.id))
+    db.execute(delete(PaperTopic).where(PaperTopic.paper_id == paper.id))

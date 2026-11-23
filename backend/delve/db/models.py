@@ -146,7 +146,7 @@ class FollowTopic(Timestamps, Synthetic, Base):
 # ---------- papers and the library ----------
 
 
-class Paper(Timestamps, Base):
+class Paper(Timestamps, Synthetic, Base):
     """The canonical record. Duplicates keep their row with canonical=false and merged_into set."""
 
     __tablename__ = "papers"
@@ -172,7 +172,7 @@ class Paper(Timestamps, Base):
     merged_into: Mapped[uuid.UUID | None] = fk("papers.id", nullable=True, ondelete="SET NULL")
 
 
-class PaperSource(Timestamps, Base):
+class PaperSource(Timestamps, Synthetic, Base):
     __tablename__ = "paper_sources"
     __table_args__ = (UniqueConstraint("source", "source_id"),)
     id: Mapped[uuid.UUID] = uuid_pk()

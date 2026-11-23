@@ -56,8 +56,8 @@ class Store:
         objs = self.client.list_objects(bucket_name=bucket, prefix=prefix, recursive=True)
         return sorted(o.object_name for o in objs)
 
-    def remove_all(self, bucket: str) -> None:
-        for k in self.keys(bucket):
+    def remove_all(self, bucket: str, prefix: str = "") -> None:
+        for k in self.keys(bucket, prefix):
             self.client.remove_object(bucket_name=bucket, object_name=k)
 
 

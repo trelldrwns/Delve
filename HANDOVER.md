@@ -1,4 +1,4 @@
-# Handover (after phase 1, 23-11-2026)
+# Handover (after phase 3, 24-11-2026)
 
 Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.md` and `PROGRESS.md`.
 
@@ -8,9 +8,10 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 |---|---|---|
 | 0: Foundations, dock + search morph | Done; verified by the user on a real phone | `d64be0f`, fix `850c467` |
 | 1: Data model and auth | Done; verified by the user | `9419eb5` |
-| 2: Ingestion and seed corpus (F4) | **In progress**: steps 1–6, 9 done on fixtures; 7–8 wait for `.env` keys | see `git log` |
+| 2: Ingestion and seed corpus (F4) | Done | `11facfa` |
+| 3: Synthetic university and ground truth | Done | see `git log` (`phase 3: ...`) |
 
-`make test` is green: 13 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
+`make test` is green: 54 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
 
 ## What exists
 
@@ -71,6 +72,15 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 - Seed corpus: `data/snapshots/seed_corpus/` (committed). 2,690 papers, 5,755 citation edges, avg degree 4.279, `corpus_hash` `9cdeefcd13d107c7174a90d0f52475ef7e5184ac8de74f18cf6d7375af0e2c2a`. `make seed` (offline) reproduces the hash.
 - Live API vs fixtures (fixed): OpenAlex `from_updated_date`/`from_created_date` are paid-plan only, so incremental uses `from_publication_date`; RSS feeds ship full articles / whole archives (now newest 30, summary clipped to 600 chars); arXiv is slow (~30 s) and 429s in bursts (1 req / 5 s, 90 s timeout, failed category skipped); keyless S2 needs long backoff.
 - Keys: OpenAlex key rotated 23-11 (old one was logged by `httpx`; logger now silenced). S2 key replaced 23-11 and accepted (free tier, 429s often; 120 s backoff covers it). The seed pull itself ran S2 keyless.
+
+## Phase 3 status (24-11): done
+
+- Code: `backend/delve/synth/` (`corpus.py` plants duplicates / author variants / homonym traps through ingestion as one `user`-source bronze object; `university.py` simulates members, follows and sessions; `report.py` writes `ground_truth/` + figures; `run.py` clear/generate/insert; CLI `python -m delve.synth [--seed] [--clear]`). New `user` source parser `ingest/sources/user.py`.
+- Migration `7a1c2e9d4b10`: `is_synthetic` on `papers` and `paper_sources`. `corpus_hash` ignores synthetic sources, so it is still `9cdeefcd…` after synth.
+- Ingestion `finalize` now also fills `paper_topics` (`load.assign_topics`: topic-name embedding cosine, best topic + up to 2 within 85%).
+- `make synth` (seed 42, ~13 s): 121 members, 916 posts + 2,201 comments, 27,447 events, 1,565 saves, 80 duplicates, 100 author variants + 15 homonym traps, 8 spam accounts, 5 spikes (observed ratio 3.3–10.8x). Two container runs give byte-identical ground truth.
+- For phase 5: only `different_source_id` dups are merged at load; the other 68 are separate `is_synthetic` papers. Homonym-trap names currently merge into the real author (exact-alias resolver): that is the trap. Near-dup merge must keep the older (real) record as `keep`, or `clear` would delete real sources.
+- Skipped: optional `--llm-enrich` (spec says optional). Post/comment/user embeddings are left to the phase 5/6 jobs.
 
 ## TODO for the user: fill in `.env`
 

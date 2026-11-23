@@ -38,8 +38,21 @@ To test on a phone, open `http://<your-laptop-LAN-IP>:5173` on a phone on the sa
 | `make up` / `make down` | Start / stop the stack |
 | `make dev` | Back end in Docker, front end via Vite |
 | `make migrate` | Run Alembic migrations |
+| `make seed` | Load the seed corpus from the committed snapshot (offline) |
+| `make synth` | Generate the synthetic university and `ground_truth/` (deterministic, `SEED=42`) |
 | `make test` | pytest, ruff, TypeScript typecheck, ESLint and Prettier |
 | `make logs` | Follow service logs |
+
+## Demo accounts
+
+Created by `make synth`. Every synthetic account uses the password in `SEED_PASSWORD` (`.env`).
+
+| Email | Role | Use it to show |
+|---|---|---|
+| `admin@delve.example.org` | admin | admin dashboard, moderation queue |
+| `faculty@delve.example.org` | faculty | a busy faculty profile, linked corpus authors |
+| `student@delve.example.org` | student | a student with six months of history |
+| `newstudent@delve.example.org` | student | cold start: no history, onboarding not done |
 
 ## Pre-commit hooks
 

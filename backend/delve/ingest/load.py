@@ -5,12 +5,23 @@ import logging
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 
+import numpy as np
 import pyarrow as pa
 from sqlalchemy import exists, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from delve.db.models import Author, AuthorAlias, Citation, Paper, PaperAuthor, PaperSource, RagChunk
+from delve.db.models import (
+    Author,
+    AuthorAlias,
+    Citation,
+    Paper,
+    PaperAuthor,
+    PaperSource,
+    PaperTopic,
+    RagChunk,
+    Topic,
+)
 from delve.dedup.canonicalise import FIELDS, find_canonical, reset_text_derivatives
 from delve.text import embeddings
 from delve.text.chunks import paper_chunks
@@ -22,6 +33,7 @@ log = logging.getLogger("delve.ingest.load")
 PRIORITY = {"openalex": 4, "semantic_scholar": 3, "arxiv": 2, "rss": 1, "user": 0}
 AUTHOR_ID_COL = {"openalex": Author.openalex_id, "semantic_scholar": Author.s2_id}
 EMBED_BATCH = 256
+TOPICS_PER_PAPER, TOPIC_REL, TOPIC_MIN = 3, 0.85, 0.2
 
 
 @dataclass
@@ -49,7 +61,12 @@ def load_works(db: Session, works: list[dict], auths: list[dict], counts: Counts
             continue
         paper = db.get(Paper, ps.paper_id) if ps else find_canonical(db, w)
         if paper is None:
-            paper = Paper(kind=w["kind"], title=w["title"], cited_by_count=0)
+            paper = Paper(
+                kind=w["kind"],
+                title=w["title"],
+                cited_by_count=0,
+                is_synthetic=bool(w.get("is_synthetic")),
+            )
             db.add(paper)
             db.flush()
         merge_fields(db, paper, w)
@@ -69,6 +86,7 @@ def load_works(db: Session, works: list[dict], auths: list[dict], counts: Counts
                     bronze_key=w["bronze_key"],
                     content_hash=w["content_hash"],
                     fetched_at=w["fetched_at"],
+                    is_synthetic=bool(w.get("is_synthetic")),
                 )
             )
             counts.new += 1
@@ -216,3 +234,35 @@ def chunk_missing(db: Session) -> int:
             done += len(texts)
         db.commit()
     return done
+
+
+def assign_topics(db: Session) -> int:
+    """paper_topics for embedded canonical papers that have none: cosine of the paper vector
+    against each topic-name vector. The best topic always; up to 3 within 85% of the best."""
+    missing = db.scalars(select(Topic).where(Topic.embedding.is_(None)).order_by(Topic.slug)).all()
+    for t, v in zip(missing, embeddings.embed([t.name for t in missing]), strict=True):
+        t.embedding = v
+    db.flush()
+    topics = db.execute(select(Topic.id, Topic.embedding).order_by(Topic.slug)).all()
+    if not topics:
+        return 0
+    tids = [t for t, _ in topics]
+    mat = np.array([e for _, e in topics], dtype=np.float32)
+    none = ~exists().where(PaperTopic.paper_id == Paper.id)
+    papers = db.execute(
+        select(Paper.id, Paper.embedding)
+        .where(Paper.canonical, Paper.embedding.isnot(None), none)
+        .order_by(Paper.id)
+    ).all()
+    rows = []
+    for pid, e in papers:
+        sims = mat @ np.asarray(e, dtype=np.float32)
+        order = np.argsort(-sims, kind="stable")[:TOPICS_PER_PAPER]
+        floor = max(TOPIC_MIN, TOPIC_REL * float(sims[order[0]]))
+        for k, i in enumerate(order):
+            if k == 0 or sims[i] >= floor:
+                rows.append({"paper_id": pid, "topic_id": tids[i], "score": float(sims[i])})
+    for i in range(0, len(rows), 5000):
+        db.execute(insert(PaperTopic).values(rows[i : i + 5000]).on_conflict_do_nothing())
+    db.commit()
+    return len(papers)

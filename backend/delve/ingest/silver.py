@@ -15,18 +15,18 @@ import pyarrow.parquet as pq
 from delve.core.settings import get_settings
 from delve.ingest.bronze import Store, meta_key, source_of
 from delve.ingest.schema import AUTHORSHIPS, REFERENCES, WORKS
-from delve.ingest.sources import arxiv, openalex, rss, semantic_scholar
+from delve.ingest.sources import arxiv, openalex, rss, semantic_scholar, user
 
 PARSERS = {
     "openalex": openalex.parse,
     "arxiv": arxiv.parse,
     "semantic_scholar": semantic_scholar.parse,
     "rss": rss.parse,
+    "user": user.parse,
 }
 # `updated` is excluded: OpenAlex bumps it without changing anything we load
-HASHED = [
-    f for f in WORKS.names if f not in ("bronze_key", "fetched_at", "content_hash", "updated")
-]
+UNHASHED = ("bronze_key", "fetched_at", "content_hash", "updated", "is_synthetic")
+HASHED = [f for f in WORKS.names if f not in UNHASHED]
 
 
 def content_hash(w: dict, author_names: list[str]) -> str:

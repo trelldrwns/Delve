@@ -4,6 +4,7 @@ API := $(COMPOSE) run --rm api
 
 .PHONY: api-types up down dev logs migrate seed ingest snapshot corpus synth jobs eval test lint reset-demo report-figures env
 SOURCE ?= snapshot
+SEED ?= 42
 
 env:
 	@test -f .env || (cp .env.example .env && echo "created .env from .env.example")
@@ -48,7 +49,10 @@ snapshot: ## write bronze to data/snapshots/seed_corpus (after a live pull)
 corpus: ## corpus counts, citation edges and corpus hash
 	$(API) python -m delve.ingest stats
 
-synth jobs eval report-figures:
+synth: ## synthetic university + ground_truth/ + docs/report/figures/synth_*.png (SEED=42)
+	$(API) sh -c 'alembic upgrade head && python -m delve.synth --seed $(SEED)'
+
+jobs eval report-figures:
 	@echo "make $@: not built yet (see PROGRESS.md for the phase that adds it)"; exit 1
 
 reset-demo:

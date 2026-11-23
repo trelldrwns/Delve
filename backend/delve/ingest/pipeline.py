@@ -95,17 +95,24 @@ def run(db: Session, store: Store, source: str, mode: str, fetch: Callable[[str]
 
 
 def finalize(db: Session, store: Store) -> dict:
-    """Corpus-wide passes after loading: citations, embeddings, chunks, BM25 dirty flag."""
+    """Corpus-wide passes after loading: citations, embeddings, chunks, topics, BM25 flag."""
     edges = load.rebuild_citations(db, silver.all_references(store))
     db.commit()
     embedded = load.embed_missing(db)
     chunks = load.chunk_missing(db)
+    tagged = load.assign_topics(db)
     state.mark_bm25_dirty(db)
     db.commit()
     stats = state.corpus_stats(db)
     log.info(
         "corpus",
-        extra={"new_edges": edges, "embedded": embedded, "new_chunks": chunks, **stats},
+        extra={
+            "new_edges": edges,
+            "embedded": embedded,
+            "new_chunks": chunks,
+            "topic_tagged": tagged,
+            **stats,
+        },
     )
     return stats
 

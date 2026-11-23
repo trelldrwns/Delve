@@ -26,6 +26,7 @@ WORKS = pa.schema(
         ("bronze_key", pa.string()),
         ("fetched_at", pa.timestamp("us", tz="UTC")),
         ("content_hash", pa.string()),
+        ("is_synthetic", pa.bool_()),  # planted by the synthetic generator (phase 3)
     ]
 )
 
@@ -47,7 +48,7 @@ Parsed = tuple[list[dict], list[dict], list[dict]]  # works, authorships, refere
 
 def work(**fields) -> dict:
     row = dict.fromkeys(WORKS.names)
-    row.update(kind="paper", cited_by_count=0)
+    row.update(kind="paper", cited_by_count=0, is_synthetic=False)
     row.update(fields)
     return row
 

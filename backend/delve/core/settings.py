@@ -30,6 +30,11 @@ class Settings(BaseSettings):
     models_dir: str = "../data/models"  # /models (compose volume) in containers
     embed_model: str = "sentence-transformers/all-MiniLM-L6-v2"
 
+    # synthetic university (phase 3)
+    seed_password: str = "change-me"  # every synthetic demo account
+    ground_truth_dir: str = "../ground_truth"
+    figures_dir: str = "../docs/report/figures"
+
     @property
     def secrets(self) -> list[str]:
         """Values that must never reach bronze metadata, logs or run errors."""

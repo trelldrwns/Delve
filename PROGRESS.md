@@ -1,6 +1,6 @@
 # Delve: Progress
 
-**Deadline:** 28-11-2026 · **Current phase:** 2 done (seed corpus snapshot committed); next: 3 · **Last updated:** 23-11-2026
+**Deadline:** 28-11-2026 · **Current phase:** 3 done (synthetic university + ground truth); next: 4 · **Last updated:** 24-11-2026
 
 > Claude Code: update this file at the end of every task. Tick the boxes, fill in the evaluation results table, and add to the Decisions log whenever you make a non-trivial choice. Keep entries short.
 
@@ -38,11 +38,13 @@
 - [x] Idempotency + incremental tests
 
 ### Phase 3: Synthetic university and ground truth (target Tue 24)
-- [ ] Members (~120, 6 schools, roles), interests, member–author links
-- [ ] Follows (members and topics)
-- [ ] Posts, comments, votes, saves, collections, events over 6 months with weekly seasonality
-- [ ] Planted: duplicates, author variants (+ homonym traps), spam accounts, topic spikes
-- [ ] `ground_truth/*.csv` + README; sanity figures
+- [x] Members (~120, 6 schools, roles), interests, member–author links
+  - 121 = 118 members (81 students, 25 faculty, 13 researchers incl. 8 spam) + 2 admins + 1 cold-start student; 152 member–author links
+- [x] Follows (members and topics)
+- [x] Posts, comments, votes, saves, collections, events over 6 months with weekly seasonality
+  - seed 42: 916 posts + 2,201 comments, 27,447 events, 1,565 saves, 3,786 votes, 855 follows; 40% of questions resolved
+- [x] Planted: duplicates, author variants (+ homonym traps), spam accounts, topic spikes
+- [x] `ground_truth/*.csv` + README; sanity figures (`docs/report/figures/synth_*.png`)
 
 ### Phase 4: Core social app, F1–F3 (target Tue 24 to Wed 25)
 - [ ] Onboarding (4 steps)
@@ -177,3 +179,12 @@
 | 23-11 | arXiv connector: 1 request / 5 s, 90 s timeout, backoff up to 120 s (per-connector `timeout` / `max_wait`) | Live API 429s at 1 / 3 s and takes ~30 s per response; a 30 s read timeout aborted the whole arXiv run on the first pull |
 | 23-11 | An arXiv category that exhausts its retries is skipped (warning logged); fetched pages still load; arXiv watermark not advanced | arXiv 429s come in bursts; on the second pull one category aborted the whole source. Loading every page written to bronze also keeps a live load and its snapshot replay identical |
 | 23-11 | Seed pull ran S2 without a key (public pool) | The configured S2 key gets 403 `Forbidden` on every request; keyless requests work. Bronze content is identical either way |
+| 24-11 | `is_synthetic` added to `papers` and `paper_sources` (migration `7a1c2e9d4b10`) | Planted duplicates and homonym papers go through ingestion, so paper rows need the same removable flag as member tables; `corpus_hash` skips synthetic sources |
+| 24-11 | Plantings enter as one `user`-source bronze object (`bronze/user/2026/11/15/synth/00000.json`), parsed by `ingest/sources/user.py`; `make snapshot` skips `user/` | "Through the ingestion path" (MAIN_PROMPT phase 3) without faking OpenAlex responses in bronze; fixed key makes `clear` exact |
+| 24-11 | Author variants ride on the duplicate records; homonym traps are 15 synthetic working papers by a different person with a real author's exact name, in another school's field | Variants then arise the realistic way (another source's record of the same paper); traps need different co-authors and topics to be separable |
+| 24-11 | Ground-truth IDs are `source:source_id` for papers and `openalex:A…` / `synth:homonym-NN` for authors | DB UUIDs change on every seed; stable keys keep `ground_truth/` byte-identical |
+| 24-11 | `paper_topics` filled in ingestion `finalize` by cosine of paper vs topic-name embeddings (best + up to 2 within 85%, floor 0.2) | Nothing assigned topics yet; synth, trends and the warehouse all need them |
+| 24-11 | Synthetic accounts use `@delve.example.org` | Reserved example domain: no real person's address |
+| 24-11 | Spike volume floored at 5% of daily sessions; `spikes.csv` records `observed_ratio` (window mean / prior 28-day mean) | Niche topics have ~1 event/day, so x8 on that base vanished in noise; evaluation should use what actually landed |
+| 24-11 | Synthetic UUIDs drawn from the seeded RNG; one argon2 hash shared by all synthetic accounts | Deterministic rows and a fast generator (~13 s); same password anyway |
+| 24-11 | NumPy and Matplotlib added | Topic assignment; report figures |
