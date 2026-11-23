@@ -296,7 +296,8 @@ export function Dock({ open, onOpenChange }: Props) {
               )}
             </motion.div>
 
-            <AnimatePresence initial={false}>
+            {/* popLayout: the exiting toggle leaves the flow at once, so the dock measures its true closed width */}
+            <AnimatePresence mode="popLayout" initial={false}>
               {open && (
                 <motion.div
                   key="mode"
