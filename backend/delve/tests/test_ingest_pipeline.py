@@ -45,6 +45,7 @@ class FakeApi:
         self.arxiv = "arxiv.xml"
         self.etag = '"rss-v1"'
         self.fail_first = 0
+        self.arxiv_down = ""  # arXiv category that always answers 429
         self.requests: list[httpx.Request] = []
 
     def __call__(self, req: httpx.Request) -> httpx.Response:
@@ -62,6 +63,8 @@ class FakeApi:
                 ).read_bytes(),
             )
         if host == "export.arxiv.org":
+            if self.arxiv_down and self.arxiv_down in req.url.params["search_query"]:
+                return httpx.Response(429)
             return httpx.Response(200, content=(FIX / self.arxiv).read_bytes())
         if host == "api.semanticscholar.org":
             return httpx.Response(200, content=(FIX / "s2_batch.json").read_bytes())
@@ -121,7 +124,7 @@ def test_seed_live_loads_dedups_and_links(env):
         # W1001->W1002, W1001->W1009, W1002->W1003, W1003->W1001, W1009->W1001
         assert stats["citations"] == 5
         assert stats["embedded"] == 7 and stats["rag_chunks"] == 7
-        assert stats["papers_with_abstract"] == 7
+        assert stats["papers_with_abstract"] == 6  # RSS "A short note." is below MIN_SUMMARY
 
         # exact-ID dedup: one paper, three sources (OpenAlex, arXiv via arXiv ID, S2 via DOI)
         w1 = db.scalar(select(Paper).where(Paper.openalex_id == "W1001"))
@@ -182,7 +185,7 @@ def test_incremental_fetches_only_new_or_changed(env):
         stats = pipeline.ingest_incremental(db, env.store, env.client)
 
         oa = env.api.to("api.openalex.org")
-        assert oa and all(f"from_updated_date:{today}" in r.url.params["filter"] for r in oa)
+        assert oa and all(f"from_publication_date:{today}" in r.url.params["filter"] for r in oa)
         assert all(
             "submittedDate:[" in r.url.params["search_query"]
             for r in env.api.to("export.arxiv.org")
@@ -253,3 +256,24 @@ def test_ids_that_bridge_two_papers_merge_them(env):
         assert (keep.doi, keep.arxiv_id, keep.s2_id) == ("10.1000/x", "2401.1", "s2x")
         sources = db.scalars(select(PaperSource.paper_id)).all()
         assert sources == [keep.id] * 3
+
+
+def test_arxiv_category_that_keeps_429ing_is_skipped(env, monkeypatch):
+    cfg = {**TEST_CONFIG["sources.yaml"]}
+    cfg["arxiv"] = {"per_category": 10, "categories": {"ml": "cs.LG", "ro": "cs.RO"}}
+    monkeypatch.setattr(
+        pipeline, "_config", lambda n: cfg if n == "sources.yaml" else TEST_CONFIG[n]
+    )
+    env.api.arxiv_down = "cs.RO"
+    with SessionLocal() as db:
+        pipeline.seed_live(db, env.store, env.client)
+        # cs.LG (2 fixture entries) still loads; the watermark stays unset so cs.RO is retried
+        assert (
+            db.scalar(
+                select(func.count()).select_from(PaperSource).where(PaperSource.source == "arxiv")
+            )
+            == 2
+        )
+        assert runs(db, "arxiv")[-1].status != "failed"
+        assert pipeline.state.get_state(db, "arxiv").watermark is None
+        assert pipeline.state.get_state(db, "openalex").watermark is not None

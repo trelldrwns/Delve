@@ -25,7 +25,7 @@ from delve.ingest import load, silver, snapshot, state
 from delve.ingest.bronze import Store, bronze_objects, source_of
 from delve.ingest.load import Counts
 from delve.ingest.sources.arxiv import Arxiv
-from delve.ingest.sources.base import redact
+from delve.ingest.sources.base import RetryableStatus, redact
 from delve.ingest.sources.openalex import OpenAlex
 from delve.ingest.sources.rss import Rss
 from delve.ingest.sources.semantic_scholar import SemanticScholar
@@ -142,13 +142,23 @@ def _openalex(db, store, client, mode, since, cfg) -> bool:
 
 
 def _arxiv(db, store, client, mode, since, cfg) -> bool:
+    """arXiv 429s in bursts: a category that exhausts its retries is skipped, the pages already
+    in bronze still load, and the watermark stays put so the next run retries the window."""
+    failed: list[str] = []
+
     def fetch(run_id: str) -> list[str]:
         ax = Arxiv(store, run_id, client)
         for cat in sorted(set(cfg["categories"].values())):
-            ax.search(f"cat:{cat}", cfg["per_category"], since)
+            try:
+                ax.search(f"cat:{cat}", cfg["per_category"], since)
+            except (httpx.HTTPError, RetryableStatus) as e:
+                failed.append(cat)
+                log.warning(
+                    "arxiv category skipped", extra={"category": cat, "error": redact(repr(e))}
+                )
         return ax.keys
 
-    return _ok(run(db, store, "arxiv", mode, fetch))
+    return _ok(run(db, store, "arxiv", mode, fetch)) and not failed
 
 
 def _semantic_scholar(db, store, client, mode, cfg) -> bool:

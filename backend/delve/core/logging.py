@@ -26,3 +26,5 @@ def setup_logging(level: str = "INFO") -> None:
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(JsonFormatter())
     logging.basicConfig(level=level, handlers=[handler], force=True)
+    # httpx logs every request URL at INFO, query string included (OpenAlex api_key)
+    logging.getLogger("httpx").setLevel(logging.WARNING)

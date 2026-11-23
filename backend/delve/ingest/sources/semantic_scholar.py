@@ -16,6 +16,7 @@ BATCH = 100  # the endpoint allows 500; smaller batches keep one failure cheap
 class SemanticScholar(Connector):
     source = "semantic_scholar"
     rate = 1.0  # the free key's dedicated limit; the shared public pool may 429 (retried)
+    max_wait = 120  # the keyless public pool 429s for minutes at a time
 
     def auth_headers(self) -> dict:
         key = get_settings().semantic_scholar_api_key

@@ -155,3 +155,19 @@ def test_token_bucket_waits_for_refill():
     bucket.acquire()
     bucket.acquire()
     assert slept == [0.5, 0.5, 0.5]
+
+
+def test_httpx_request_urls_not_logged():
+    # httpx INFO lines carry the full URL, query string (api_key) included
+    import logging
+
+    from delve.core.logging import setup_logging
+
+    setup_logging()
+    assert not logging.getLogger("httpx").isEnabledFor(logging.INFO)
+
+
+def test_rss_summary_is_clipped_never_full_text():
+    long = "<p>" + "word " * 400 + "</p>"
+    assert len(rss._summary(long)) <= rss.MAX_SUMMARY + 2
+    assert rss._summary("<p>Read more</p>") is None

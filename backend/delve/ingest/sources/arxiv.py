@@ -16,7 +16,9 @@ PAGE = 100
 class Arxiv(Connector):
     source = "arxiv"
     ext = "xml"
-    rate = 1 / 3
+    rate = 1 / 5  # documented limit is 1 per 3 s, but the live API 429s at that pace
+    timeout = 90.0  # slow under load: 30 s read timeouts killed the first live pull
+    max_wait = 120
 
     def search(self, query: str, limit: int, since: str | None = None) -> int:
         """`query` is an arXiv search_query (e.g. 'cat:cs.LG'); `since` is YYYY-MM-DD."""

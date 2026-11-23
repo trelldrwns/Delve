@@ -12,6 +12,10 @@ from delve.ingest.schema import Parsed, authorship, work
 from delve.ingest.sources.base import Connector
 from delve.text.normalise import squash, strip_html
 
+MAX_ITEMS = 30  # newest items per feed; some feeds ship their whole archive (Hugging Face: 900+)
+MAX_SUMMARY = 600  # headline use only: never store a full article
+MIN_SUMMARY = 25  # shorter "summaries" are boilerplate (Google Research: ~18 chars)
+
 
 class Rss(Connector):
     source = "rss"
@@ -33,15 +37,25 @@ def _date(st: time.struct_time | None) -> date | None:
     return date(st.tm_year, st.tm_mon, st.tm_mday) if st else None
 
 
+def _summary(html: str | None) -> str | None:
+    text = strip_html(html)
+    if not text or len(text) < MIN_SUMMARY:
+        return None
+    if len(text) <= MAX_SUMMARY:
+        return text
+    return text[:MAX_SUMMARY].rsplit(" ", 1)[0] + " …"
+
+
 def parse(raw: bytes) -> Parsed:
     feed = feedparser.parse(raw)
     venue = squash(feed.feed.get("title"))
     works, auths = [], []
-    for e in feed.entries:
+    for e in feed.entries[:MAX_ITEMS]:
         sid = e.get("id") or e.get("link")
         if not sid or not e.get("title"):
             continue
-        body = e.content[0].value if e.get("content") else e.get("summary")
+        # summary first: MIT News, BAIR and The Conversation put the full article in content
+        body = e.get("summary") or (e.content[0].value if e.get("content") else None)
         # dict.get: feedparser's own .get maps a missing `updated` to `published` (and warns)
         updated = _date(dict.get(e, "updated_parsed"))
         published = _date(dict.get(e, "published_parsed")) or updated
@@ -50,7 +64,7 @@ def parse(raw: bytes) -> Parsed:
                 source_id=sid,
                 kind="article",
                 title=strip_html(e.title) or "(untitled)",
-                abstract=strip_html(body),
+                abstract=_summary(body),
                 year=published.year if published else None,
                 published=published,
                 updated=updated,

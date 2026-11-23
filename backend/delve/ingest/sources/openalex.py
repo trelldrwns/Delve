@@ -22,10 +22,9 @@ class OpenAlex(Connector):
         return {"api_key": key} if key else {}
 
     def search(self, query: str, limit: int, since: str | None = None) -> int:
-        """Cursor-page a relevance search. `since` (YYYY-MM-DD) keeps only records updated since."""
-        filt = f"has_abstract:true,from_publication_date:{FROM_PUBLICATION}"
-        if since:
-            filt += f",from_updated_date:{since}"
+        """Cursor-page a relevance search. `since` (YYYY-MM-DD) keeps only works published since."""
+        # from_updated_date / from_created_date need a paid plan (403 on a free key, 23-11-2026)
+        filt = f"has_abstract:true,from_publication_date:{max(FROM_PUBLICATION, since or '')}"
         cursor, got = "*", 0
         while cursor and got < limit:
             data = self.request(

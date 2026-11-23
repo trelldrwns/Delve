@@ -74,6 +74,8 @@ class Connector:
     source: str
     ext = "json"
     rate = 1.0  # requests per second
+    timeout = 30.0  # seconds per request
+    max_wait = 30  # longest backoff between retries, seconds
 
     def __init__(
         self,
@@ -83,9 +85,9 @@ class Connector:
         retry_wait: Callable | None = None,
     ) -> None:
         self.store, self.run_id = store, run_id
-        self.client = client or httpx.Client(timeout=30, follow_redirects=True)
+        self.client = client or httpx.Client(timeout=self.timeout, follow_redirects=True)
         self.client.headers["User-Agent"] = user_agent()
-        self.retry_wait = retry_wait or wait_random_exponential(multiplier=1, max=30)
+        self.retry_wait = retry_wait or wait_random_exponential(multiplier=1, max=self.max_wait)
         self.bucket = _buckets.setdefault(self.source, TokenBucket(self.rate))
         self.keys: list[str] = []  # bronze keys written by this connector, in fetch order
 

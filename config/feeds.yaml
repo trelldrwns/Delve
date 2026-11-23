@@ -22,7 +22,7 @@ feeds:
   - name: MIT News (research)
     url: https://news.mit.edu/rss/research
     schools: [engineering, natural-sciences]
-    terms: Feeds offered for personal, non-commercial use with attribution
+    terms: "news.mit.edu/terms-of-use: RSS offered for syndication; credit MIT News and link the original (checked 23-11-2026)"
   - name: Berkeley AI Research blog
     url: https://bair.berkeley.edu/blog/feed.xml
     schools: [engineering]
@@ -38,7 +38,7 @@ feeds:
   - name: Nature (news and research)
     url: https://www.nature.com/nature.rss
     schools: [biosciences, natural-sciences]
-    terms: Springer Nature permits RSS use for non-commercial purposes with a link back
+    terms: "Public feed; headline + summary + link only. Terms page unreachable 23-11-2026 (410 / login wall), nothing found forbidding this use"
   - name: Google Research blog
     url: https://research.google/blog/rss/
     schools: [engineering]

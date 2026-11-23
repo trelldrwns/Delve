@@ -64,12 +64,13 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 
 **Blocked until `.env` is filled:** step 7 (live pull) needs `OPENALEX_API_KEY` and `CONTACT_EMAIL`. Steps 1–6 and 9 can be built and tested first, against recorded fixture responses.
 
-## Phase 2 status (23-11)
+## Phase 2 status (23-11): done
 
 - Code: `backend/delve/ingest/` (`sources/{base,openalex,arxiv,semantic_scholar,rss}.py`, `bronze.py`, `schema.py`, `silver.py`, `load.py`, `state.py`, `pipeline.py`, `snapshot.py`, `resolver.py`, CLI `python -m delve.ingest`), `dedup/canonicalise.py`, `text/{normalise,chunks,embeddings}.py`. Budgets in `config/sources.yaml`, feeds in `config/feeds.yaml`.
 - Make targets: `make seed [SOURCE=live]`, `make ingest`, `make snapshot`, `make corpus`.
-- Tests: `test_ingest_units.py`, `test_ingest_pipeline.py` (fixtures in `tests/fixtures/`, real MinIO test buckets). 45 tests green.
-- **Remaining:** fill `.env` → `make up` → `make seed SOURCE=live` → check counts (`make corpus`: 1,500–3,000 papers, citations, avg degree) → `make snapshot` → commit `data/snapshots/seed_corpus/` → `make seed` on a fresh DB must give the same `corpus_hash`. Re-check `config/feeds.yaml` terms, and that OpenAlex accepts `from_updated_date` with a free key (else switch to `from_created_date` in `sources/openalex.py`).
+- Seed corpus: `data/snapshots/seed_corpus/` (committed). 2,690 papers, 5,755 citation edges, avg degree 4.279, `corpus_hash` `9cdeefcd13d107c7174a90d0f52475ef7e5184ac8de74f18cf6d7375af0e2c2a`. `make seed` (offline) reproduces the hash.
+- Live API vs fixtures (fixed): OpenAlex `from_updated_date`/`from_created_date` are paid-plan only, so incremental uses `from_publication_date`; RSS feeds ship full articles / whole archives (now newest 30, summary clipped to 600 chars); arXiv is slow (~30 s) and 429s in bursts (1 req / 5 s, 90 s timeout, failed category skipped); keyless S2 needs long backoff.
+- **Open:** the Semantic Scholar key in `.env` gets 403 on every request (seed pull ran keyless); fix it. Rotate the OpenAlex key (it was logged by `httpx` on the first pull; logger now silenced).
 
 ## TODO for the user: fill in `.env`
 
