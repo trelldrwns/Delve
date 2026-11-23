@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from delve.api import health
+from delve.api import admin, auth, health
+from delve.core.errors import install_error_handlers
 from delve.core.logging import setup_logging
 from delve.core.settings import get_settings
 
@@ -17,7 +18,9 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    app.include_router(health.router, prefix="/api")
+    install_error_handlers(app)
+    for r in (health.router, auth.router, admin.router):
+        app.include_router(r, prefix="/api")
     return app
 
 

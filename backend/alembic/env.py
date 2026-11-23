@@ -4,6 +4,7 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from delve.core.settings import get_settings
+from delve.db import models  # noqa: F401  (registers tables)
 from delve.db.session import Base
 
 config = context.config

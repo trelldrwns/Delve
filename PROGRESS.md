@@ -1,6 +1,6 @@
 # Delve: Progress
 
-**Deadline:** 28-11-2026 · **Current phase:** 0 (built; awaiting phone verification) · **Last updated:** 23-11-2026
+**Deadline:** 28-11-2026 · **Current phase:** 1 (built; awaiting user check) · **Last updated:** 23-11-2026
 
 > Claude Code: update this file at the end of every task. Tick the boxes, fill in the evaluation results table, and add to the Decisions log whenever you make a non-trivial choice. Keep entries short.
 
@@ -13,17 +13,17 @@
 - [x] docker-compose (db, minio + init, api, worker, web, ollama profile) with healthchecks; Makefile
 - [x] FastAPI skeleton, settings, `/api/health`, Alembic configured
 - [x] Vite + React + TS + Tailwind v4; tokens (light/dark); fonts self-hosted; theme provider
-- [ ] AppShell + router; **floating dock + search morph prototype** (verified on a real iOS and Android phone)
-  - built and checked in headless Chromium (mobile + desktop, light + dark); **real iOS/Android check pending (user)**
+- [x] AppShell + router; **floating dock + search morph prototype** (verified on a real iOS and Android phone)
+  - verified by the user on a real phone (23-11); close-morph glitch fixed in 850c467
 - [x] PWA manifest stub
 - [x] `docs/report/` skeleton + `libraries.md`
 
 ### Phase 1: Data model and auth (target Mon 23)
-- [ ] All tables, indexes and HNSW via Alembic
-- [ ] Schools and topics seeded from config
-- [ ] Auth: register, login, refresh, logout, me; argon2; cookies; rate limit; role guard
-- [ ] Sign in / Sign up screens
-- [ ] Auth tests
+- [x] All tables, indexes and HNSW via Alembic
+- [x] Schools and topics seeded from config
+- [x] Auth: register, login, refresh, logout, me; argon2; cookies; rate limit; role guard
+- [x] Sign in / Sign up screens
+- [x] Auth tests
 
 ### Phase 2: Ingestion and seed corpus, F4 (target Tue 24)
 - [ ] Shared connector base (rate limit, retry, bronze write, key stripping)
@@ -150,16 +150,10 @@
 | 23-11 | Secret check = `scripts/check-secrets.sh` grep hook (no gitleaks) | gitleaks not installed; MAIN_PROMPT allows a simple grep hook |
 | 23-11 | Resolved versions: React 19.3, React Router 8, Motion 14, Vite 8, TypeScript 6, Tailwind 4.3, FastAPI 0.165, SQLAlchemy 2.1 | Current releases at build time; lockfiles committed |
 | 23-11 | Search bar = the dock itself; input always mounted (0 width, transparent); keyboard offset via visualViewport → CSS vars written outside React | iOS opens the keyboard only on synchronous focus() in the tap handler; no re-render during keyboard animation |
-
----
-
-## Open questions
-
-- Laptop RAM/GPU, which decides `OLLAMA_MODEL`. The default is `llama3.2:3b`.
-- Confirm the current Gemini Flash model ID and its free-tier quota in AI Studio, then pin `GEMINI_MODEL`.
-- Curated RSS feed list (`config/feeds.yaml`): check each feed's terms.
-- After the first build: fonts, desktop dock vs left rail, and component refinements (the user will send these).
-
-## Blockers
-
-_None yet._
+| 23-11 | Tests use a separate `delve_test` DB on the compose Postgres, migrated once per run, truncated per test | Real Postgres (pgvector, enums, NULLS NOT DISTINCT) instead of SQLite fakes |
+| 23-11 | Auth: argon2id; JWT access 15 min (cookie path `/`) + refresh 14 days (path `/api/auth`); httpOnly, SameSite=Lax, Secure outside dev; admins can't self-register | MAIN_PROMPT §F1; refresh cookie never sent to other endpoints |
+| 23-11 | Refresh tokens are stateless (no revocation list) | Simplest; logout clears cookies. Add a `token_version` column if revocation is needed |
+| 23-11 | Rate limit = in-process sliding window (login: 20/5 min per IP and 8/5 min per email; register 10/h per IP) | Single API process; no Redis needed |
+| 23-11 | Error shape `{error: {code, message}}` via global handlers | MAIN_PROMPT §10 |
+| 23-11 | `saves` unique on (user, paper, collection) with NULLS NOT DISTINCT; `comments.post_id` FK added with use_alter (posts↔comments cycle) | One "unfiled" save per paper; avoids a circular create order |
+| 23-11 | openapi-typescript run via pinned `npx` (7.13.0), not installed | It peer-requires TypeScript 5; the project uses 6 |

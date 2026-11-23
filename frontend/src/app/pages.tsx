@@ -1,5 +1,7 @@
 // Phase 0 placeholder screens. Each moves into its own features/* folder when its phase builds it.
-import { Link, useRouteError } from 'react-router'
+import { Link, useNavigate, useRouteError } from 'react-router'
+import { Button } from '../components/Field'
+import { useLogout, useMe } from '../features/auth/useAuth'
 import { EmptyState, PostSkeleton } from '../components/EmptyState'
 import { SegmentedControl } from '../components/SegmentedControl'
 import { useTheme, type ThemePref } from '../design/theme'
@@ -57,9 +59,31 @@ const THEMES = [
 
 export function SettingsPage() {
   const { pref, setPref } = useTheme()
+  const { data: me } = useMe()
+  const logout = useLogout()
+  const navigate = useNavigate()
   return (
     <>
       <Title>Settings</Title>
+      {me && (
+        <div className="flex items-center justify-between border-b border-hairline py-4">
+          <div className="min-w-0">
+            <p className="truncate type-body font-medium">{me.name}</p>
+            <p className="truncate type-meta text-muted">
+              @{me.handle} · {me.role}
+            </p>
+          </div>
+          <Button
+            variant="secondary"
+            loading={logout.isPending}
+            onClick={() =>
+              logout.mutate(undefined, { onSettled: () => navigate('/signin', { replace: true }) })
+            }
+          >
+            Sign out
+          </Button>
+        </div>
+      )}
       <div className="flex items-center justify-between border-b border-hairline py-4">
         <span className="type-body">Theme</span>
         <SegmentedControl<ThemePref>

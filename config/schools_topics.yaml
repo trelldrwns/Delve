@@ -1,0 +1,28 @@
+# Schools (exact names from the brief) and their research topics. Topics double as tags.
+# Cross-school overlaps (AI governance, bioinformatics, computational social science, ...) are deliberate:
+# they make the collaboration analytics interesting. Seeded by `make migrate` (idempotent).
+
+schools:
+  - slug: engineering
+    name: School of Engineering
+    topics: [machine learning, natural language processing, computer vision, data mining,
+             distributed systems, robotics, VLSI design, renewable energy systems]
+  - slug: management
+    name: School of Management Sciences
+    topics: [operations research, supply chain management, behavioural finance, marketing analytics,
+             organisational behaviour, fintech]
+  - slug: law
+    name: School of Law, Governance and Public Policy
+    topics: [AI governance, data protection law, public policy evaluation, constitutional law,
+             climate policy, competition law]
+  - slug: biosciences
+    name: School of Biosciences
+    topics: [genomics, bioinformatics, microbiology, immunology, synthetic biology, neuroscience]
+  - slug: natural-sciences
+    name: School of Natural Sciences and Mathematics
+    topics: [quantum computing, condensed matter physics, graph theory, statistics, climate science,
+             applied mathematics]
+  - slug: arts
+    name: School of Arts, Humanities and Social Sciences
+    topics: [digital humanities, computational social science, linguistics, Indian philosophy,
+             development economics, history of science]

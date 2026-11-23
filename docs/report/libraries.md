@@ -12,6 +12,10 @@ Every library, service image and pretrained model used by Delve: what it does in
 | SQLAlchemy 2 | ORM and query layer for Postgres | Mature, typed 2.0 API, works with Alembic |
 | Alembic | Schema migrations | The standard migration tool for SQLAlchemy; reproducible schema from empty |
 | psycopg 3 | Postgres driver | Current-generation driver; binary wheels need no system libs |
+| pgvector (Python) | SQLAlchemy `Vector(384)` column type for embeddings | Official pgvector binding; HNSW indexes declared in the models |
+| argon2-cffi | Password hashing (argon2id) | Current OWASP-recommended password hash; memory-hard |
+| PyJWT | Signed access (15 min) and refresh (14 days) tokens in httpOnly cookies | Small, standard JWT library; HS256 with the server secret |
+| PyYAML | Reads `config/*.yaml` (schools, topics, feeds) | Config files stay human-editable |
 | APScheduler 3 | Runs the nightly job chain in the `worker` service | In-process cron without extra infrastructure (no Celery/Redis needed) |
 | pytest, httpx | Tests; FastAPI test client | Standard Python test stack |
 | ruff | Lint and format | One fast tool replaces flake8, isort and black |
@@ -24,6 +28,8 @@ Every library, service image and pretrained model used by Delve: what it does in
 | Vite | Dev server (HMR) and production build | Fast builds; first-class React + Tailwind plugins |
 | TypeScript (strict) | Static types for all front-end code | Catches API and prop mismatches before runtime |
 | React Router | Client routing, route error boundaries | Locked stack; data-router API with nested layouts (AppShell) |
+| TanStack Query | Server state: caching, refetch, optimistic updates | Locked stack; keeps server state out of component state |
+| openapi-fetch + openapi-typescript | Typed API client generated from FastAPI's OpenAPI (`make api-types`) | Front-end types never drift from the API. The generator runs via pinned `npx` because it peer-requires TypeScript 5 |
 | Tailwind CSS v4 | Styling; utilities mapped onto the design tokens | Tokens stay in CSS variables, so restyling never touches components |
 | Motion (motion.dev) | Layout animations: dock-to-search morph, sliding indicators, presence | Layout and shared-element animation with springs; respects reduced motion |
 | lucide-react | Icon set | Consistent 1.75 stroke icons, tree-shakeable |

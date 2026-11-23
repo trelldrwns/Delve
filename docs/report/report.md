@@ -56,3 +56,7 @@ See [libraries.md](libraries.md).
 ### Phase 0
 - MinIO stopped publishing images to Docker Hub and Quay in 2025; the stack uses Chainguard's from-source MinIO build (`cgr.dev/chainguard/minio`), pinned by digest. It ships `mc`, so one image serves the server, its healthcheck and bucket creation.
 - The search bar is the dock itself: the input is always in the DOM (zero width, transparent) so that `focus()` inside the tap handler opens the iOS keyboard. Keyboard avoidance reads `window.visualViewport` and writes CSS variables directly to the DOM so the bar rides above the keyboard without React re-renders.
+
+### Phase 1
+- Schema: 33 tables from MAIN_PROMPT §5.1 in one Alembic migration (round-trip tested, `alembic check` clean). HNSW cosine indexes on all six embedding columns. Member-generated tables carry `is_synthetic`, so synthetic data can be replaced without a schema change.
+- Auth: argon2id hashes, short-lived access JWT plus a refresh JWT scoped to `/api/auth`, both httpOnly cookies. Roles are checked server-side; `/api/admin/*` returns 403 for non-admins. Login and sign-up are rate-limited.

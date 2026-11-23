@@ -2,7 +2,7 @@ SHELL := /bin/bash
 COMPOSE := docker compose
 API := $(COMPOSE) run --rm api
 
-.PHONY: up down dev logs migrate seed ingest synth jobs eval test lint reset-demo report-figures env
+.PHONY: api-types up down dev logs migrate seed ingest synth jobs eval test lint reset-demo report-figures env
 
 env:
 	@test -f .env || (cp .env.example .env && echo "created .env from .env.example")
@@ -20,15 +20,20 @@ dev: env ## back end in docker, front end via Vite (HMR, reachable on your LAN f
 logs:
 	$(COMPOSE) logs -f --tail=100
 
-migrate:
-	$(API) alembic upgrade head
+migrate: ## schema + reference data (schools, topics)
+	$(API) sh -c 'alembic upgrade head && python -m delve.db.reference'
 
-test: ## pytest + front-end typecheck and lint
+test: ## pytest (needs the db container) + front-end typecheck and lint
+	$(COMPOSE) up -d --wait db
 	cd backend && uv run pytest -q
 	cd backend && uv run ruff check . && uv run ruff format --check .
 	cd frontend && npm run typecheck && npm run lint
 
 lint: test
+
+api-types: ## regenerate front-end API types from FastAPI's OpenAPI schema
+	cd backend && uv run python -c 'import json; from delve.main import app; print(json.dumps(app.openapi()))' > ../frontend/src/api/openapi.json
+	cd frontend && npx -y openapi-typescript@7.13.0 src/api/openapi.json -o src/api/schema.d.ts
 
 seed ingest synth jobs eval report-figures:
 	@echo "make $@: not built yet (see PROGRESS.md for the phase that adds it)"; exit 1
