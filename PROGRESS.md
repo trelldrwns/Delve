@@ -125,6 +125,8 @@
 - [ ] Accessibility pass
 - [ ] Performance pass (code splitting, prefetch, virtualisation)
 - [ ] `make reset-demo` from a clean clone
+- [ ] Ask Delve: status line while waiting ("Searching the library…", "Gemini is slow, trying the local model…"); needs a `provider` SSE event when a provider is skipped or times out (user saw ~30 s of bare skeleton on a Gemini → Ollama fallback, 24-11)
+- [ ] Ask Delve: prompt tells the model not to write "According to passage [n]" (llama3.2:3b does); bump `PROMPT_VERSION`, then re-run `make eval EVAL=rag` (~60 Gemini calls, cache expires)
 
 ### Phase 11: Final evaluation, report, README, demo (target Sat 28)
 - [ ] Clean `make eval`; results committed
