@@ -121,3 +121,13 @@ export function useResolve() {
     mutationFn: (input: string) => must(api.POST('/api/library/resolve', { body: { input } })),
   })
 }
+
+/** "For you" papers (F6) with their reasons. Not refetched on save, so a card saved from the
+ * rail stays put (shown as saved) instead of vanishing under the finger. */
+export function useRecPapers(limit = 10) {
+  return useQuery({
+    queryKey: ['recs', 'papers', limit],
+    queryFn: () => must(api.GET('/api/recs/papers', { params: { query: { limit } } })),
+    staleTime: 5 * 60_000,
+  })
+}

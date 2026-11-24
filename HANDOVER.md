@@ -1,4 +1,4 @@
-# Handover (after phase 5, 24-11-2026)
+# Handover (after phase 6, 24-11-2026)
 
 Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.md` and `PROGRESS.md`.
 
@@ -11,9 +11,10 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 | 2: Ingestion and seed corpus (F4) | Done | `11facfa` |
 | 3: Synthetic university and ground truth | Done | `51e0b5c` |
 | 4: Core social app (F1–F3) | Done | `ce7368a` |
-| 5: Search, dedup, author linking, PageRank (F5) | Done | see `git log` (`phase 5: ...`) |
+| 5: Search, dedup, author linking, PageRank (F5) | Done | `903216f`, `48f1105` |
+| 6: Recommendations (F6) | Done | see `git log` (`phase 6: ...`) |
 
-`make test` is green: 83 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
+`make test` is green: 85 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
 
 ## What exists
 
@@ -103,6 +104,15 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 - Cut: live federated search. Not built: typeahead `suggest`, desktop ↑/↓ in results.
 - For phase 6: `users.interest_embedding` is filled from bio + interests + topic names (`search/embed.py`); phase 6 profile vectors may replace it. `users.community_id` (Louvain) is ready for people recs. Tests share an autouse fake embedder in `conftest.py`.
 - Dev DB note: it was swept at the old verify threshold (0.5), so it holds one extra natural merge; `make seed && make synth` (or phase 10's `reset-demo`) rebuilds it at 0.7.
+
+## Phase 6 status (24-11): done
+
+- Code: `recs/papers.py` (World = shared arrays from a list of saves; profile vector; content, item-item, rules, social, topic popularity scorers; blend; reasons; also-saved), `recs/rules.py` (FP-Growth, `mlxtend`), `recs/people.py` (online), `recs/posts.py` (feed), `recs/job.py` (nightly: `recs_cache` papers/posts/people, `paper_also_saved`). Router `api/recs.py` (`GET /recs/papers`, `GET /recs/people`). Onboarding suggestions now use `recs/people.py`.
+- Jobs: `make jobs` order is now embeddings → dedup → authors → pagerank → recs. The dev DB had member vectors missing; run `make jobs JOBS="embeddings recs"` after any `make synth`.
+- Weights: WARM in `recs/papers.py` comes from `eval/results/recs.json` (`production_matches_tuned` must be true). Re-run `make eval EVAL=recs` and copy `warm_tuned` if synth changes.
+- Front end: Library "For you" rail (Saved tab), `components/SuggestedPeople.tsx` on your own profile and under an empty Home feed.
+- Not built: `/recs/posts` endpoint (feed serves them), desktop right panel (cut #6). Reasons for warm members are mostly "Popular in X" because popularity carries the largest weight.
+- Not verified in a browser this session: `.env` reads were denied, so no demo-account login for screenshots. Logic checked in the API container for a cold and an active member.
 
 ## TODO for the user: fill in `.env`
 

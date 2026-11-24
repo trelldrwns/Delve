@@ -32,6 +32,32 @@ git `903216f` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:47:55+00:00
 | Citation (papers) | 2690 | 5732 | 0.001 | – | Quantum theory, the Church–Turing principle and the universal quantum computer |
 | Member | 121 | 4014 | 0.276 | 9 | kavyakaur |
 
+## recs
+
+git `48f1105` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T07:27:18+00:00
+
+| method | Hit@10 | nDCG@10 | coverage | ILD |
+|---|---|---|---|---|
+| random | 0.011 | 0.002 | 0.285 | 0.930 |
+| popularity (global) | 0.078 | 0.016 | 0.006 | 0.892 |
+| content | 0.056 | 0.013 | 0.172 | 0.448 |
+| itemitem | 0.067 | 0.025 | 0.162 | 0.855 |
+| rules | 0.156 | 0.043 | 0.051 | 0.914 |
+| social | 0.111 | 0.025 | 0.081 | 0.894 |
+| popularity | 0.400 | 0.102 | 0.069 | 0.811 |
+| blend | 0.356 | 0.105 | 0.096 | 0.794 |
+| blend @ 0 saves | 0.262 | 0.072 | – | – |
+| popularity (global) @ 0 saves | 0.092 | 0.019 | – | – |
+| blend @ 1 saves | 0.323 | 0.091 | – | – |
+| popularity (global) @ 1 saves | 0.092 | 0.019 | – | – |
+| blend @ 3 saves | 0.292 | 0.086 | – | – |
+| popularity (global) @ 3 saves | 0.092 | 0.019 | – | – |
+| blend @ 5 saves | 0.354 | 0.100 | – | – |
+| popularity (global) @ 5 saves | 0.092 | 0.019 | – | – |
+| leave-one-out: random | 0.000 | 0.000 | 0.336 | 0.927 |
+| leave-one-out: popularity (global) | 0.091 | 0.043 | 0.007 | 0.941 |
+| leave-one-out: blend | 0.164 | 0.099 | 0.110 | 0.798 |
+
 ## search
 
 git `903216f` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:47:51+00:00

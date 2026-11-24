@@ -37,6 +37,7 @@ from delve.db.models import (
     UserTopic,
 )
 from delve.db.repositories import school_by_slug
+from delve.recs import people as people_recs
 from delve.search.embed import embed_user
 
 router = APIRouter(tags=["users"])
@@ -277,10 +278,8 @@ class OnboardingIn(BaseModel):
     follow_topic_ids: list[uuid.UUID] = Field(default_factory=list, max_length=30)
 
 
-def suggest_people(
-    db: Db, me: User, topic_ids: list[uuid.UUID], limit: int, school_fill: bool = True
-) -> list[PersonOut]:
-    """Members sharing the most interests, then same-school members; most-followed first."""
+def suggest_people(db: Db, me: User, topic_ids: list[uuid.UUID], limit: int) -> list[PersonOut]:
+    """Members sharing the most of these topics, most-followed first (topic pages)."""
     followed = set(
         db.scalars(select(FollowUser.followee_id).where(FollowUser.follower_id == me.id))
     )
@@ -300,13 +299,6 @@ def suggest_people(
         .all()
     )
     score = {uid: n * 10 for uid, n in shared}
-    if school_fill and me.school_id:
-        for uid in db.scalars(
-            select(User.id).where(
-                User.school_id == me.school_id, User.id != me.id, User.role != "admin"
-            )
-        ):
-            score[uid] = score.get(uid, 0) + 3
     ranked = sorted(score, key=lambda u: (-score[u], -popularity.get(u, 0), str(u)))[:limit]
     users = {u.id: u for u in db.scalars(select(User).where(User.id.in_(ranked)))}
     shared_n = dict(shared)
@@ -324,6 +316,19 @@ def suggest_people(
     return out
 
 
+def recommended_people(
+    db: Db, me: User, topic_ids: list[uuid.UUID] | None, limit: int
+) -> list[PersonOut]:
+    """F6 people recommendations with their reasons (`recs/people.py`)."""
+    recs = people_recs.recommend(db, me, topic_ids, limit)
+    users = {u.id: u for u in db.scalars(select(User).where(User.id.in_([i for i, _ in recs])))}
+    why = dict(recs)
+    return [
+        PersonOut(user=b, reason=why[b.id], is_following=False)
+        for b in briefs(db, [users[i] for i, _ in recs])
+    ]
+
+
 @router.get("/onboarding/suggestions")
 def follow_suggestions(
     db: Db, me: CurrentUser, topic_ids: Annotated[list[uuid.UUID] | None, Query()] = None
@@ -335,7 +340,7 @@ def follow_suggestions(
             select(Topic).where(Topic.school_id == me.school_id).order_by(Topic.name)
         ).all()
     return Suggestions(
-        people=suggest_people(db, me, ids, 12),
+        people=recommended_people(db, me, topic_ids or None, 12),
         topics=[TopicBrief(id=t.id, slug=t.slug, name=t.name) for t in topics],
     )
 

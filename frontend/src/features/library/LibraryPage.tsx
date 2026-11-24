@@ -1,11 +1,11 @@
 import { Lock, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
-import type { ChanakyaItem, SavedItem } from '../../api/types'
+import type { ChanakyaItem, RecPaper, SavedItem } from '../../api/types'
 import { Button, TextField } from '../../components/Field'
 import { EmptyState, ErrorState, Skeletons } from '../../components/EmptyState'
 import { InfiniteList } from '../../components/InfiniteList'
-import { PaperCard } from '../../components/PaperCard'
+import { PaperCard, SaveToggle } from '../../components/PaperCard'
 import { Sheet } from '../../components/Sheet'
 import { Pills, Tabs } from '../../components/Tabs'
 import { useToast } from '../../components/Toast'
@@ -17,6 +17,7 @@ import {
   useCollections,
   useCreateCollection,
   useFile,
+  useRecPapers,
   useResolve,
   useSaves,
 } from './hooks'
@@ -54,29 +55,68 @@ export function LibraryPage() {
   )
 }
 
+/** Horizontal "For you" rail (F6): recommended papers with the reason each was picked. */
+function ForYou() {
+  const recs = useRecPapers(10)
+  if (recs.isError || (recs.data && recs.data.length === 0)) return null
+  return (
+    <section aria-label="Recommended for you" className="pt-4">
+      <h2 className="mb-2 type-micro text-muted">For you</h2>
+      <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:-mx-6 md:px-6 lg:-mx-8 lg:px-8">
+        {recs.data
+          ? recs.data.map((r) => <RailCard key={r.paper.id} rec={r} />)
+          : Array.from({ length: 3 }, (_, i) => (
+              <li key={i} aria-hidden className="skeleton h-36 w-64 shrink-0 rounded-2xl" />
+            ))}
+      </ul>
+    </section>
+  )
+}
+
+function RailCard({ rec }: { rec: RecPaper }) {
+  const p = rec.paper
+  return (
+    <li className="flex w-64 shrink-0 snap-start flex-col rounded-2xl border border-hairline p-3">
+      <Link to={`/paper/${p.id}`} className="min-w-0 flex-1 space-y-1">
+        <p className="line-clamp-3 type-paper-title !text-[15px] !leading-5">{p.title}</p>
+        <p className="truncate type-meta text-muted">
+          {[p.venue, p.year].filter(Boolean).join(' · ')}
+        </p>
+      </Link>
+      <div className="mt-1 flex items-end justify-between gap-1">
+        <p className="line-clamp-2 type-meta text-gold-text">{rec.reason}</p>
+        <SaveToggle paper={p} />
+      </div>
+    </li>
+  )
+}
+
 function Saved({ onAdd }: { onAdd: () => void }) {
   const saves = useSaves()
   return (
-    <InfiniteList<SavedItem>
-      query={saves}
-      skeleton="paper"
-      rowKey={(s) => s.save_id}
-      render={(s) => (
-        <div>
-          <PaperCard paper={s.paper} />
-          {s.note && (
-            <p className="-mt-2 flex gap-1.5 border-b border-hairline pb-3 type-meta text-muted">
-              <Lock size={13} className="mt-0.5 shrink-0" aria-label="Private note" /> {s.note}
-            </p>
-          )}
-        </div>
-      )}
-      empty={
-        <EmptyState action={<Button onClick={onAdd}>Paste a DOI</Button>}>
-          Save papers from search or paste a DOI.
-        </EmptyState>
-      }
-    />
+    <>
+      <ForYou />
+      <InfiniteList<SavedItem>
+        query={saves}
+        skeleton="paper"
+        rowKey={(s) => s.save_id}
+        render={(s) => (
+          <div>
+            <PaperCard paper={s.paper} />
+            {s.note && (
+              <p className="-mt-2 flex gap-1.5 border-b border-hairline pb-3 type-meta text-muted">
+                <Lock size={13} className="mt-0.5 shrink-0" aria-label="Private note" /> {s.note}
+              </p>
+            )}
+          </div>
+        )}
+        empty={
+          <EmptyState action={<Button onClick={onAdd}>Paste a DOI</Button>}>
+            Save papers from search or paste a DOI.
+          </EmptyState>
+        }
+      />
+    </>
   )
 }
 

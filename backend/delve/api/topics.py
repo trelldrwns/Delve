@@ -139,4 +139,4 @@ def topic_papers(slug: str, db: Db, me: CurrentUser) -> list[PaperCard]:
 @router.get("/{slug}/people")
 def topic_people(slug: str, db: Db, me: CurrentUser) -> list[PersonOut]:
     t = topic_by_slug(db, slug)
-    return suggest_people(db, me, [t.id], 20, school_fill=False)
+    return suggest_people(db, me, [t.id], 20)

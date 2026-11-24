@@ -8,6 +8,7 @@ import { EmptyState, ErrorState, Skeletons } from '../../components/EmptyState'
 import { InfiniteList } from '../../components/InfiniteList'
 import { Markdown } from '../../components/Markdown'
 import { FollowButton } from '../../components/PersonRow'
+import { SuggestedPeople } from '../../components/SuggestedPeople'
 import { PostItem } from '../../components/PostItem'
 import { Sheet } from '../../components/Sheet'
 import { Tabs } from '../../components/Tabs'
@@ -84,6 +85,7 @@ export function ProfilePage() {
           )}
         </div>
       </header>
+      {p.is_me && <SuggestedPeople />}
       <div className="mt-4">
         <Tabs
           label="Profile"

@@ -21,6 +21,7 @@ from delve.graph import pagerank
 from delve.ingest import load, silver
 from delve.ingest.bronze import Store, get_store
 from delve.ingest.sources.base import redact
+from delve.recs import job as recs_job
 from delve.search import embed
 
 log = logging.getLogger("delve.jobs")
@@ -46,6 +47,7 @@ JOBS: dict[str, Callable[[Session, Store], dict]] = {
     "dedup": _dedup,
     "authors": authors.resolve,
     "pagerank": lambda db, store: pagerank.run(db),
+    "recs": recs_job.run,
 }
 
 

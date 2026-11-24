@@ -1,6 +1,6 @@
 # Delve: Progress
 
-**Deadline:** 28-11-2026 · **Current phase:** 5 done (search, dedup, author linking, PageRank); next: 6 · **Last updated:** 24-11-2026
+**Deadline:** 28-11-2026 · **Current phase:** 6 done (recommendations); next: 7 · **Last updated:** 24-11-2026
 
 > Claude Code: update this file at the end of every task. Tick the boxes, fill in the evaluation results table, and add to the Decisions log whenever you make a non-trivial choice. Keep entries short.
 
@@ -78,11 +78,15 @@
   - `make eval` (`EVAL="search"` for one); also a `graph` stats runner
 
 ### Phase 6: Recommendations, F6 (target Thu 26)
-- [ ] Profile vectors; content-based; item-item; FP-Growth; blend with reasons
-- [ ] People recommendations; post recommendations for the feed
-- [ ] Cold start path
-- [ ] Nightly job → `recs_cache`, `paper_also_saved`; UI wired
-- [ ] Recommendations evaluation runner incl. cold-start breakdown
+- [x] Profile vectors; content-based; item-item; FP-Growth; blend with reasons
+  - `recs/papers.py` (World, five scorers, blend, reasons), `recs/rules.py` (FP-Growth); 395 itemsets / 464 rules at the test cut
+- [x] People recommendations; post recommendations for the feed
+  - people online (`/api/recs/people`, onboarding suggestions); posts nightly into `recs_cache`, merged by `/feed`
+- [x] Cold start path
+  - weights slide from COLD (topic popularity + content) to WARM over the first 3 saves; onboarding topics + school seed the profile
+- [x] Nightly job → `recs_cache`, `paper_also_saved`; UI wired
+  - `make jobs JOBS=recs`; Library "For you" rail, People you may know (own profile, empty Home feed), onboarding suggestions, paper "also saved". Desktop right panel still cut (#6). No `/recs/posts` endpoint (the feed serves them)
+- [x] Recommendations evaluation runner incl. cold-start breakdown
 
 ### Phase 7: Trends, spikes and spam, F7 (target Thu 26)
 - [ ] Daily topic counts; trending score
@@ -132,8 +136,8 @@
 | Dedup | F1 (P / R) | Exact title: 0.208 (0.14 / 0.44) | MinHash+LSH+verify J≥0.7: 0.866 (0.76 / 1.00) | best J≥0.8: 0.883; 80/80 incl. exact IDs; most FPs are real OpenAlex dup records |
 | Author linking | Pairwise F1 | Exact name: 0.624 | Rule: 0.992 · LogReg: 0.992 | homonym traps kept apart: 15/15 (exact name 0/15) |
 | Graphs | nodes / edges | – | citation 2,690 / 5,732 · member 121 / 4,014 | 9 Louvain communities |
-| Recommendations | Hit@10 / nDCG@10 | Random: – · Popularity: – | Blend: – | coverage: – |
-| Recommendations: cold start | Hit@10 at 0/1/3/5 saves | – | – | |
+| Recommendations | Hit@10 / nDCG@10 | Random: 0.011 / 0.002 · Global popularity: 0.078 / 0.016 · Topic popularity: 0.400 / 0.102 · Rules: 0.156 / 0.043 | Blend: 0.356 / 0.105 | 90 test members, 268 held-out saves (last 4 weeks); coverage 0.096, ILD 0.794; LOO blend 0.164 vs popularity 0.091 |
+| Recommendations: cold start | Hit@10 at 0/1/3/5 saves | Global popularity: 0.092 at every size | Blend: 0.262 / 0.323 / 0.292 / 0.354 | same 65 members, history cut to the latest k saves |
 | Spikes | Precision / Recall / Delay | Fixed: – | z: – · EWMA: – | CMS error: – |
 | Spam | PR-AUC / F1 | Rules: – | IForest: – | |
 | RAG | Recall@6 / Citation precision | No-retrieval: – | Gemini: – · Local: – | faithfulness: – |
@@ -223,4 +227,14 @@
 | 24-11 | Live federated search cut (MAIN_PROMPT §13 #2) | Schedule: phases 6-11 remain in 4 days; corpus search covers the demo |
 | 24-11 | Search result → push navigation; search reopens on Back via a `delveSearch` history entry; query/panel/scroll kept in module state | Dock unmounts on post pages, so state can't live in it |
 | 24-11 | Eval latency loop stubs `log_event` | Eval traffic must not reach `events` (trends, phase 7) |
+| 24-11 | `mlxtend` (+ pandas) added for FP-Growth | MAIN_PROMPT §8.5 names it |
+| 24-11 | Recs code in `recs/{papers,rules,people,posts,job}.py` (not the six files in MAIN_PROMPT §4) | Content, item-item, popularity and the blend share one World and one profile; separate files would pass the same arrays around |
+| 24-11 | FP-Growth baskets = members + collections, `min_support` = 3 baskets, max itemset 3, keep lift > 1 | A collection is a subset of its owner's basket, so 2 baskets could be one person (first run gave cross-topic rules from single members) |
+| 24-11 | Blend = Σ w·score, each scorer scaled to [0, 1] per member; WARM tuned on validation by grid {0, 0.5, 1, 2}^5 (content 1, item-item 2, rules 1, social 1, popularity 2); COLD fixed (content 0.4, popularity 0.6) per the spec's cold-start rule; linear slide over the first 3 saves | MAIN_PROMPT §8.5; eval checks `production_matches_tuned` |
+| 24-11 | Popularity scorer = recency-decayed saves (half-life 30 d, log) 0.7 + PageRank 0.3, ×0.25 outside the member's topics (school topics when none) | "School and topic popularity plus trending" until phase 7 trends exist; it is also the reason "Popular in X" |
+| 24-11 | Reason = largest weighted term (honest, so warm members mostly see "Popular in X") | DESIGN.md: plain-language reasons; no fudging to vary them |
+| 24-11 | `/recs/papers` serves `recs_cache` unless the member saved or onboarded after it; then recomputes online on a World cached 10 min in the API process + the member's saves read now, and writes the row back | "Computed nightly, blended online with fresh saves"; World build is 0.6 s, one member < 10 ms |
+| 24-11 | Recs eval: time split (validation = weeks −8..−4, test = last 4 weeks), synthetic saves only | Real dev-account saves made the window end today instead of 15-11; synthetic-only keeps `make eval` reproducible |
+| 24-11 | People recs exclude members already followed (onboarding suggestions too) | MAIN_PROMPT §8.5; phase 4 test updated |
+| 24-11 | Topic popularity alone beats the blend on Hit@10 (0.400 vs 0.356); the blend wins nDCG@10 (0.105 vs 0.102), coverage and the cold-start curve | Synthetic saves are drawn Zipf-within-topic, which is exactly the popularity scorer; reported as a limitation |
 

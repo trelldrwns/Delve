@@ -81,10 +81,10 @@ def test_onboarding_requires_school_then_seeds_interests_and_follows():
     assert prof["user"]["role"] == "researcher" and prof["following"] == 1
     assert {x["slug"] for x in prof["topics"]} == {"machine-learning", "graph-theory"}
     assert c.get("/api/auth/me").json()["onboarded_at"]
-    # the followed member got a notification; suggestions now include them as followed
+    # the followed member got a notification; suggestions leave out members already followed
     assert a.get("/api/notifications/unread-count").json()["unread"] == 1
     people = c.get("/api/onboarding/suggestions").json()["people"]
-    assert any(p["user"]["id"] == a.me["id"] and p["is_following"] for p in people)
+    assert all(p["user"]["id"] != a.me["id"] for p in people)
 
 
 def test_follow_unfollow_and_profile_counts():

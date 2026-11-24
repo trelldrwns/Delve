@@ -31,6 +31,7 @@ dependencies = [
   "rapidfuzz>=3.14.6",
   "networkx>=3.7",
   "scikit-learn>=1.9.1",
+  "mlxtend>=0.23",
 ]
 
 # CPU-only torch wheel keeps the image small (no CUDA libraries)

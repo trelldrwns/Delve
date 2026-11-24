@@ -9,6 +9,7 @@ from delve.api import (
     notifications,
     papers,
     posts,
+    recs,
     search,
     topics,
     users,
@@ -41,6 +42,7 @@ def create_app() -> FastAPI:
         papers.router,
         notifications.router,
         search.router,
+        recs.router,
     ):
         app.include_router(r, prefix="/api")
     return app

@@ -76,3 +76,11 @@ export function useOnboard() {
     onSuccess: () => qc.invalidateQueries(),
   })
 }
+
+export function useRecPeople(limit = 5) {
+  return useQuery({
+    queryKey: ['recs', 'people', limit],
+    queryFn: () => must(api.GET('/api/recs/people', { params: { query: { limit } } })),
+    staleTime: 5 * 60_000,
+  })
+}
