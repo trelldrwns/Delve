@@ -1,4 +1,4 @@
-# Handover (after phase 9, 24-11-2026)
+# Handover (after phase 10, 24-11-2026)
 
 Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.md` and `PROGRESS.md`.
 
@@ -16,6 +16,7 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 | 7: Trends, spikes and spam (F7) | Done | `42489d0` + results commit |
 | 8: Research assistant (F8) | Done | see `git log` (`phase 8: ...`) |
 | 9: Warehouse and admin dashboard (F9) | Done | see `git log` (`phase 9: ...`) |
+| 10: Polish, performance and resilience | Done (clean-clone `make reset-demo` run is the user's) | see `git log` (`phase 10: ...`) |
 
 `make test` is green: 104 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
 
@@ -145,6 +146,16 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 - Eval: `make eval EVAL=topics` → `topics.json`, `figures/topic_dendrogram.png`.
 - Not built: keyboard access to community-map nodes (mouse only; the matrix and drill-down lists are keyboard-reachable). Phase 10's accessibility pass can add it.
 - Also fixed this session: white flash on reload (`index.html` now paints the theme background before the CSS loads).
+
+## Phase 10 status (24-11): done
+
+- Ask Delve: `provider` SSE event → status line while waiting; prompt v2 (no "According to passage [n]"). RAG eval re-run hit Gemini 503s (24/30); results not committed, re-run in phase 11.
+- `make reset-demo`: drops the `public` schema, then migrate, seed (snapshot), synth, jobs, restarts api + worker. Destructive by design.
+- PWA: PNG icons + maskable + apple-touch-icon; `src/lib/pwa.ts` (install prompt store, online store); offline banner in `AppShell`; Install row in Settings.
+- Performance: route `lazy` chunks in `main.tsx`; `src/lib/prefetch.ts` + `features/papers/queries.ts` (`usePrefetchPaper`) + `usePrefetchPost`; `content-visibility` on feed items.
+- Accessibility: axe sweep script (Playwright + `axe-playwright-python`, run with `uv run --no-project --with ...`, not a project dependency) reported 0 violations on 17 pages × 2 themes. To sign in headless, mint an access token inside the api container with `delve.core.security.create_token` and set it as the `delve_access` cookie (tokens expire in minutes).
+- Motion: push slide in `AppShell`, `TabPanel` in `components/Tabs.tsx`. Reply composer is portalled.
+- Not built: see PROGRESS phase 10 notes (shared-element morphs, swipeable tabs, pull to refresh, new-posts pill, typeahead).
 
 ## TODO for the user: fill in `.env`
 

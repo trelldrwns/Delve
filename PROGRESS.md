@@ -1,6 +1,6 @@
 # Delve: Progress
 
-**Deadline:** 28-11-2026 · **Current phase:** 9 done (warehouse + admin dashboard); next: 10 · **Last updated:** 24-11-2026
+**Deadline:** 28-11-2026 · **Current phase:** 10 done (polish, performance, resilience); next: 11 · **Last updated:** 24-11-2026
 
 > Claude Code: update this file at the end of every task. Tick the boxes, fill in the evaluation results table, and add to the Decisions log whenever you make a non-trivial choice. Keep entries short.
 
@@ -124,13 +124,19 @@
   - Overview's drill-down card, `/admin?school=&topic=&member=`; heatmap cells, matrix rows and map nodes link into it
 
 ### Phase 10: Polish, performance and resilience (target Fri 27)
-- [ ] Motion pass (shared elements, sheets, tabs, staggers, reduced motion)
-- [ ] PWA icons, offline shell, install
-- [ ] Accessibility pass
-- [ ] Performance pass (code splitting, prefetch, virtualisation)
-- [ ] `make reset-demo` from a clean clone
-- [ ] Ask Delve: status line while waiting ("Searching the library…", "Gemini is slow, trying the local model…"); needs a `provider` SSE event when a provider is skipped or times out (user saw ~30 s of bare skeleton on a Gemini → Ollama fallback, 24-11)
-- [ ] Ask Delve: prompt tells the model not to write "According to passage [n]" (llama3.2:3b does); bump `PROMPT_VERSION`, then re-run `make eval EVAL=rag` (~60 Gemini calls, cache expires)
+- [x] Motion pass (shared elements, sheets, tabs, staggers, reduced motion)
+  - new: push-navigation slide (24 px from the right, from the left on Back, none on first load), tab panels crossfade with an 8 px shift toward the picked tab. Already there: tab/pill `layoutId`, sheet drag physics, toast swipe, list stagger, press feedback, dock morph and hide-on-scroll, reduced motion via `MotionConfig reducedMotion="user"` + CSS
+  - not built (cut list #6, time): shared-element paper/avatar morphs, the outgoing page's 8 px shift, swipeable tabs, pull to refresh, "N new posts" pill; search typeahead and desktop ↑/↓ result navigation (phase 5 deferrals)
+- [x] PWA icons, offline shell, install
+  - PNG 192/512 + maskable 512 + apple-touch-icon from `icon.svg`; Workbox precaches the shell and every route chunk; offline banner (`role=status`); "Install Delve" row in Settings when the browser offers `beforeinstallprompt`
+- [x] Accessibility pass
+  - axe-core over 17 pages × light/dark: 0 violations; WCAG contrast computed for every text token; keyboard community map; post/feed heading order; focusable scroll regions; labelled table headers
+- [x] Performance pass (code splitting, prefetch, virtualisation)
+  - route-level `lazy` chunks (entry 747 → 404 kB); data + chunk prefetch on pointer-enter / focus for paper and post links; `content-visibility: auto` on feed items instead of a virtualisation library
+- [x] `make reset-demo` (drop schema, migrate, seed snapshot, synth, jobs, restart api/worker)
+  - clean-clone run left to the user (copying `.env.example` is blocked for Claude by a deny rule); see HANDOVER
+- [x] Ask Delve: status line while waiting ("Searching the library…", "Asking Gemini…", "Gemini isn't answering, asking the local model…") from a new `provider` SSE event `{provider, previous}`
+- [x] Ask Delve: prompt v2 tells the model to write the answer without "According to passage [n]"; `PROMPT_VERSION` = v2. Re-run on 24-11 failed: Gemini 503 "high demand" on 24/30 (Ollama 30/30, faithfulness 3.00, p50 17.8 s), so the phase 8 results stay committed; re-run `make eval EVAL=rag` in phase 11
 
 ### Phase 11: Final evaluation, report, README, demo (target Sat 28)
 - [ ] Clean `make eval`; results committed
@@ -290,3 +296,9 @@
 | 24-11 | Overview KPIs are "as of" the newest event, not the wall clock; deltas vs the previous window | Synthetic activity ends mid-November; real dev activity since then keeps "7 days" honest (it shows the drop) |
 | 24-11 | Community map = seeded spring layout of the member graph's largest component; top 1,200 ties drawn | Two isolated members pushed everyone else into a corner; 4k edges is a hairball |
 | 24-11 | Drill-down lives on the Overview page (URL state) rather than a ninth page | University is the root level; heatmap cells, matrix rows and map nodes all deep-link into it |
+| 24-11 | `provider` SSE event `{provider, previous}` before each provider is tried; skipped providers (no key, offline) send nothing | The UI can say what is happening during a slow fallback without guessing from timing |
+| 24-11 | Text and placeholders move from `text-faint` (2.7:1 light) to `text-muted` (≥4.8:1); `faint` stays for decorative separators and chart strokes; light `--gold-text` #8a6a00 → #806200 (4.9:1 on `gold-soft`) | WCAG AA 4.5:1 for 11–14 px text, checked with axe and computed ratios |
+| 24-11 | Heat cells skip 73–87% gold (jump 72 → 88%) and carry their text colour | In dark mode neither text colour reaches 4.5:1 in that band |
+| 24-11 | `content-visibility: auto` on feed items instead of `@tanstack/react-virtual` | Feeds page 20 rows at a time; no new dependency, no scroll-position bookkeeping |
+| 24-11 | Route pages load through React Router `lazy`; Home, sign-in and Settings stay in the entry chunk | Home is the first paint; everything else is precached by the service worker after the first visit |
+| 24-11 | Push transition is enter-only, keyed by pathname; the post reply composer is portalled to `body` | An exit animation needs a frozen outlet; a `fixed` child of a transformed wrapper would pin to the wrapper |
