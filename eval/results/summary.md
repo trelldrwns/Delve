@@ -77,3 +77,49 @@ git `903216f` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:47:51+00:00
 | Library | + save prior (μ=0.005) | 0.699 | 0.763 | 0.801 | 0.972 | 29 |
 | Library | Tuned (λ=0.01, μ=0.01) | 0.680 | 0.737 | 0.804 | 0.972 | 29 |
 | All four panels | API latency (ms) | – | – | – | – | – |
+
+## sketches
+
+git `42489d0` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T08:28:16+00:00
+
+| sketch | keys | mean_abs_error | mean_rel_error | top1pct_rel_error | within_eps_N | bytes | exact_bytes |
+|---|---|---|---|---|---|---|---|
+| Count-Min 5x28 per topic-day (ε=0.0971) | 4342 | 541.020 | 228.745 | 33.787 | 1.000 | 1120 | 607544 |
+| Count-Min 5x136 per topic-day (ε=0.0200) | 4342 | 95.760 | 40.527 | 5.926 | 1.000 | 5440 | 607544 |
+| Count-Min 5x272 per topic-day (ε=0.0100) | 4342 | 41.770 | 17.711 | 2.673 | 1.000 | 10880 | 607544 |
+| Count-Min 5x1088 per topic-day (ε=0.0025) | 4342 | 5.690 | 2.372 | 0.365 | 1.000 | 43520 | 607544 |
+| Count-Min 5x2176 per topic-day (ε=0.0012) | 4342 | 1.430 | 0.593 | 0.080 | 1.000 | 87040 | 607544 |
+| Count-Min 5x4352 per topic-day (ε=0.0006) | 4342 | 0.220 | 0.095 | 0.013 | 1.000 | 174080 | 607544 |
+| Count-Min 5x272 per topic (ε=0.0100) | 38 | 0.000 | 0.000 | 0.000 | 1.000 | 10880 | 4838 |
+| HyperLogLog p=6 (distinct members per topic) | 38 | – | 0.085 | – | – | 2432 | 140371 |
+| HyperLogLog p=8 (distinct members per topic) | 38 | – | 0.041 | – | – | 9728 | 140371 |
+| HyperLogLog p=10 (distinct members per topic) | 38 | – | 0.015 | – | – | 38912 | 140371 |
+| HyperLogLog p=12 (distinct members per topic) | 38 | – | 0.010 | – | – | 155648 | 140371 |
+
+## spam
+
+git `42489d0` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T08:28:21+00:00
+
+| method | split | precision | recall | f1 | roc_auc | pr_auc | flagged |
+|---|---|---|---|---|---|---|---|
+| Rules (baseline) | test | 0.667 | 1.000 | 0.800 | 0.987 | 0.750 | 6 |
+| Isolation Forest (dev threshold 0.547) | test | 0.800 | 1.000 | 0.889 | 0.996 | 0.950 | 5 |
+| Rules (baseline) | all | 0.800 | 1.000 | 0.889 | 0.993 | 0.850 | 10 |
+| Isolation Forest (production ≥ 0.5) | all | 0.571 | 1.000 | 0.727 | 0.998 | 0.970 | 14 |
+| IForest without rate features | all | 0.615 | 1.000 | 0.762 | 0.991 | 0.906 | 13 |
+| IForest without content features | all | 0.533 | 1.000 | 0.696 | 0.994 | 0.929 | 15 |
+| IForest without social features | all | 0.462 | 0.750 | 0.571 | 0.964 | 0.785 | 13 |
+| IForest without profile features | all | 0.667 | 1.000 | 0.800 | 0.995 | 0.947 | 12 |
+
+## spikes
+
+git `42489d0` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T08:28:15+00:00
+
+| method | precision | recall | delay_days | false_alarms_per_month | episodes |
+|---|---|---|---|---|---|
+| Fixed threshold (baseline) | 0.062 | 1.000 | 0.600 | 13.690 | 81 |
+| z-score (production) | 0.194 | 1.000 | 0.600 | 5.220 | 36 |
+| EWMA control chart | 0.300 | 1.000 | 0.800 | 2.520 | 20 |
+| Fixed threshold on raw event counts | 0.111 | 1.000 | 0.600 | 8.650 | 54 |
+| z-score on raw event counts | 0.053 | 1.000 | 0.400 | 22.510 | 132 |
+| EWMA control chart on raw event counts | 0.072 | 1.000 | 0.600 | 13.870 | 83 |

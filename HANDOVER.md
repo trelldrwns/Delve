@@ -1,4 +1,4 @@
-# Handover (after phase 6, 24-11-2026)
+# Handover (after phase 7, 24-11-2026)
 
 Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.md` and `PROGRESS.md`.
 
@@ -13,8 +13,9 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 | 4: Core social app (F1–F3) | Done | `ce7368a` |
 | 5: Search, dedup, author linking, PageRank (F5) | Done | `903216f`, `48f1105` |
 | 6: Recommendations (F6) | Done | see `git log` (`phase 6: ...`) |
+| 7: Trends, spikes and spam (F7) | Done | `42489d0` + results commit |
 
-`make test` is green: 85 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
+`make test` is green: 94 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
 
 ## What exists
 
@@ -113,6 +114,15 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 - Front end: Library "For you" rail (Saved tab), `components/SuggestedPeople.tsx` on your own profile and under an empty Home feed.
 - Not built: `/recs/posts` endpoint (feed serves them), desktop right panel (cut #6). Reasons for warm members are mostly "Popular in X" because popularity carries the largest weight.
 - Not verified in a browser this session: `.env` reads were denied, so no demo-account login for screenshots. Logic checked in the API container for a cold and an active member.
+
+## Phase 7 status (24-11): done
+
+- Code: `trends/{counts,detect,sketches,job}.py`, `spam/{features,model,job,check}.py`; admin router `api/admin.py` (flags, alerts); `GET /topics/trending`; `TopicOut.trend_score`. Migration `b3f8d1c47e20` (`topic_daily`; unique keys on `trend_alerts` and `flags`).
+- Jobs: `make jobs` = embeddings → dedup → authors → spam → pagerank → recs → trends (~37 s). After `make synth`, run `make jobs` (all of it).
+- Eval: `make eval EVAL="spikes spam"` → `eval/results/{spikes,sketches,spam}.json`, `figures/{spikes,spam_pr}.png`.
+- Known: related topics spike together (climate-science alerts during the climate-policy ramp: papers carry both topics), counted as false alarms. The flag queue lists one row per (member, model), so a spammer can appear twice (IForest and rules); phase 9's Moderation page can group them.
+- For phase 9: admin UI for the queue/alerts is not built (API only). `topic_daily` is ready for the Trends page charts.
+- For phase 8: nothing new; `rag_chunks` exist from phase 2.
 
 ## TODO for the user: fill in `.env`
 

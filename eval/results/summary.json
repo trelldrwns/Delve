@@ -367,5 +367,273 @@
         "p95": 48.8
       }
     ]
+  },
+  "sketches": {
+    "meta": {
+      "git_sha": "42489d0",
+      "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+      "seed": 42,
+      "timestamp": "2026-11-24T08:28:16+00:00"
+    },
+    "table": [
+      {
+        "sketch": "Count-Min 5x28 per topic-day (\u03b5=0.0971)",
+        "keys": 4342,
+        "mean_abs_error": 541.02,
+        "mean_rel_error": 228.745,
+        "top1pct_rel_error": 33.787,
+        "within_eps_N": 1.0,
+        "bytes": 1120,
+        "exact_bytes": 607544
+      },
+      {
+        "sketch": "Count-Min 5x136 per topic-day (\u03b5=0.0200)",
+        "keys": 4342,
+        "mean_abs_error": 95.76,
+        "mean_rel_error": 40.527,
+        "top1pct_rel_error": 5.926,
+        "within_eps_N": 1.0,
+        "bytes": 5440,
+        "exact_bytes": 607544
+      },
+      {
+        "sketch": "Count-Min 5x272 per topic-day (\u03b5=0.0100)",
+        "keys": 4342,
+        "mean_abs_error": 41.77,
+        "mean_rel_error": 17.711,
+        "top1pct_rel_error": 2.673,
+        "within_eps_N": 1.0,
+        "bytes": 10880,
+        "exact_bytes": 607544
+      },
+      {
+        "sketch": "Count-Min 5x1088 per topic-day (\u03b5=0.0025)",
+        "keys": 4342,
+        "mean_abs_error": 5.69,
+        "mean_rel_error": 2.372,
+        "top1pct_rel_error": 0.365,
+        "within_eps_N": 1.0,
+        "bytes": 43520,
+        "exact_bytes": 607544
+      },
+      {
+        "sketch": "Count-Min 5x2176 per topic-day (\u03b5=0.0012)",
+        "keys": 4342,
+        "mean_abs_error": 1.43,
+        "mean_rel_error": 0.593,
+        "top1pct_rel_error": 0.08,
+        "within_eps_N": 1.0,
+        "bytes": 87040,
+        "exact_bytes": 607544
+      },
+      {
+        "sketch": "Count-Min 5x4352 per topic-day (\u03b5=0.0006)",
+        "keys": 4342,
+        "mean_abs_error": 0.22,
+        "mean_rel_error": 0.095,
+        "top1pct_rel_error": 0.013,
+        "within_eps_N": 1.0,
+        "bytes": 174080,
+        "exact_bytes": 607544
+      },
+      {
+        "sketch": "Count-Min 5x272 per topic (\u03b5=0.0100)",
+        "keys": 38,
+        "mean_abs_error": 0.0,
+        "mean_rel_error": 0.0,
+        "top1pct_rel_error": 0.0,
+        "within_eps_N": 1.0,
+        "bytes": 10880,
+        "exact_bytes": 4838
+      },
+      {
+        "sketch": "HyperLogLog p=6 (distinct members per topic)",
+        "keys": 38,
+        "mean_abs_error": null,
+        "mean_rel_error": 0.085,
+        "top1pct_rel_error": null,
+        "within_eps_N": null,
+        "bytes": 2432,
+        "exact_bytes": 140371
+      },
+      {
+        "sketch": "HyperLogLog p=8 (distinct members per topic)",
+        "keys": 38,
+        "mean_abs_error": null,
+        "mean_rel_error": 0.041,
+        "top1pct_rel_error": null,
+        "within_eps_N": null,
+        "bytes": 9728,
+        "exact_bytes": 140371
+      },
+      {
+        "sketch": "HyperLogLog p=10 (distinct members per topic)",
+        "keys": 38,
+        "mean_abs_error": null,
+        "mean_rel_error": 0.015,
+        "top1pct_rel_error": null,
+        "within_eps_N": null,
+        "bytes": 38912,
+        "exact_bytes": 140371
+      },
+      {
+        "sketch": "HyperLogLog p=12 (distinct members per topic)",
+        "keys": 38,
+        "mean_abs_error": null,
+        "mean_rel_error": 0.01,
+        "top1pct_rel_error": null,
+        "within_eps_N": null,
+        "bytes": 155648,
+        "exact_bytes": 140371
+      }
+    ]
+  },
+  "spam": {
+    "meta": {
+      "git_sha": "42489d0",
+      "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+      "seed": 42,
+      "timestamp": "2026-11-24T08:28:21+00:00"
+    },
+    "table": [
+      {
+        "method": "Rules (baseline)",
+        "split": "test",
+        "precision": 0.667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "roc_auc": 0.987,
+        "pr_auc": 0.75,
+        "flagged": 6
+      },
+      {
+        "method": "Isolation Forest (dev threshold 0.547)",
+        "split": "test",
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.889,
+        "roc_auc": 0.996,
+        "pr_auc": 0.95,
+        "flagged": 5
+      },
+      {
+        "method": "Rules (baseline)",
+        "split": "all",
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.889,
+        "roc_auc": 0.993,
+        "pr_auc": 0.85,
+        "flagged": 10
+      },
+      {
+        "method": "Isolation Forest (production \u2265 0.5)",
+        "split": "all",
+        "precision": 0.571,
+        "recall": 1.0,
+        "f1": 0.727,
+        "roc_auc": 0.998,
+        "pr_auc": 0.97,
+        "flagged": 14
+      },
+      {
+        "method": "IForest without rate features",
+        "split": "all",
+        "precision": 0.615,
+        "recall": 1.0,
+        "f1": 0.762,
+        "roc_auc": 0.991,
+        "pr_auc": 0.906,
+        "flagged": 13
+      },
+      {
+        "method": "IForest without content features",
+        "split": "all",
+        "precision": 0.533,
+        "recall": 1.0,
+        "f1": 0.696,
+        "roc_auc": 0.994,
+        "pr_auc": 0.929,
+        "flagged": 15
+      },
+      {
+        "method": "IForest without social features",
+        "split": "all",
+        "precision": 0.462,
+        "recall": 0.75,
+        "f1": 0.571,
+        "roc_auc": 0.964,
+        "pr_auc": 0.785,
+        "flagged": 13
+      },
+      {
+        "method": "IForest without profile features",
+        "split": "all",
+        "precision": 0.667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "roc_auc": 0.995,
+        "pr_auc": 0.947,
+        "flagged": 12
+      }
+    ]
+  },
+  "spikes": {
+    "meta": {
+      "git_sha": "42489d0",
+      "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+      "seed": 42,
+      "timestamp": "2026-11-24T08:28:15+00:00"
+    },
+    "table": [
+      {
+        "method": "Fixed threshold (baseline)",
+        "precision": 0.062,
+        "recall": 1.0,
+        "delay_days": 0.6,
+        "false_alarms_per_month": 13.69,
+        "episodes": 81
+      },
+      {
+        "method": "z-score (production)",
+        "precision": 0.194,
+        "recall": 1.0,
+        "delay_days": 0.6,
+        "false_alarms_per_month": 5.22,
+        "episodes": 36
+      },
+      {
+        "method": "EWMA control chart",
+        "precision": 0.3,
+        "recall": 1.0,
+        "delay_days": 0.8,
+        "false_alarms_per_month": 2.52,
+        "episodes": 20
+      },
+      {
+        "method": "Fixed threshold on raw event counts",
+        "precision": 0.111,
+        "recall": 1.0,
+        "delay_days": 0.6,
+        "false_alarms_per_month": 8.65,
+        "episodes": 54
+      },
+      {
+        "method": "z-score on raw event counts",
+        "precision": 0.053,
+        "recall": 1.0,
+        "delay_days": 0.4,
+        "false_alarms_per_month": 22.51,
+        "episodes": 132
+      },
+      {
+        "method": "EWMA control chart on raw event counts",
+        "precision": 0.072,
+        "recall": 1.0,
+        "delay_days": 0.6,
+        "false_alarms_per_month": 13.87,
+        "episodes": 83
+      }
+    ]
   }
 }

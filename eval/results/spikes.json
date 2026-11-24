@@ -1,0 +1,374 @@
+{
+  "meta": {
+    "git_sha": "42489d0",
+    "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+    "seed": 42,
+    "timestamp": "2026-11-24T08:28:15+00:00"
+  },
+  "table": [
+    {
+      "method": "Fixed threshold (baseline)",
+      "precision": 0.062,
+      "recall": 1.0,
+      "delay_days": 0.6,
+      "false_alarms_per_month": 13.69,
+      "episodes": 81
+    },
+    {
+      "method": "z-score (production)",
+      "precision": 0.194,
+      "recall": 1.0,
+      "delay_days": 0.6,
+      "false_alarms_per_month": 5.22,
+      "episodes": 36
+    },
+    {
+      "method": "EWMA control chart",
+      "precision": 0.3,
+      "recall": 1.0,
+      "delay_days": 0.8,
+      "false_alarms_per_month": 2.52,
+      "episodes": 20
+    },
+    {
+      "method": "Fixed threshold on raw event counts",
+      "precision": 0.111,
+      "recall": 1.0,
+      "delay_days": 0.6,
+      "false_alarms_per_month": 8.65,
+      "episodes": 54
+    },
+    {
+      "method": "z-score on raw event counts",
+      "precision": 0.053,
+      "recall": 1.0,
+      "delay_days": 0.4,
+      "false_alarms_per_month": 22.51,
+      "episodes": 132
+    },
+    {
+      "method": "EWMA control chart on raw event counts",
+      "precision": 0.072,
+      "recall": 1.0,
+      "delay_days": 0.6,
+      "false_alarms_per_month": 13.87,
+      "episodes": 83
+    }
+  ],
+  "planted": [
+    {
+      "topic": "fintech",
+      "start_day": "2026-07-12",
+      "duration_days": "2",
+      "magnitude": "8.0",
+      "shape": "step",
+      "start_weekday": "Sun",
+      "observed_ratio": "9.05"
+    },
+    {
+      "topic": "ai-governance",
+      "start_day": "2026-08-11",
+      "duration_days": "5",
+      "magnitude": "5.0",
+      "shape": "step",
+      "start_weekday": "Tue",
+      "observed_ratio": "9.21"
+    },
+    {
+      "topic": "quantum-computing",
+      "start_day": "2026-09-05",
+      "duration_days": "3",
+      "magnitude": "6.0",
+      "shape": "step",
+      "start_weekday": "Sat",
+      "observed_ratio": "6.32"
+    },
+    {
+      "topic": "genomics",
+      "start_day": "2026-10-14",
+      "duration_days": "4",
+      "magnitude": "4.0",
+      "shape": "step",
+      "start_weekday": "Wed",
+      "observed_ratio": "6.78"
+    },
+    {
+      "topic": "climate-policy",
+      "start_day": "2026-10-26",
+      "duration_days": "14",
+      "magnitude": "5.0",
+      "shape": "ramp",
+      "start_weekday": "Mon",
+      "observed_ratio": "5.73"
+    }
+  ],
+  "params": {
+    "floor": 5,
+    "z": 3.0,
+    "lambda": 0.3,
+    "L": 3.0,
+    "baseline_days": 28,
+    "fixed_quantile": 0.99,
+    "grace_days": 2
+  },
+  "days": [
+    "2026-05-17",
+    "2026-11-15"
+  ],
+  "members": {
+    "fixed": {
+      "episodes": 81,
+      "hit_episodes": 5,
+      "precision": 0.06172839506172839,
+      "recall": 1.0,
+      "delay_days": 0.6,
+      "false_alarms_per_month": 13.688994082840237,
+      "delay_per_spike": {
+        "fintech": 0,
+        "ai-governance": 0,
+        "quantum-computing": 0,
+        "genomics": 0,
+        "climate-policy": 3
+      }
+    },
+    "zscore": {
+      "episodes": 36,
+      "hit_episodes": 7,
+      "precision": 0.19444444444444445,
+      "recall": 1.0,
+      "delay_days": 0.6,
+      "false_alarms_per_month": 5.223431952662722,
+      "delay_per_spike": {
+        "fintech": 0,
+        "ai-governance": 0,
+        "quantum-computing": 0,
+        "genomics": 0,
+        "climate-policy": 3
+      }
+    },
+    "ewma": {
+      "episodes": 20,
+      "hit_episodes": 6,
+      "precision": 0.3,
+      "recall": 1.0,
+      "delay_days": 0.8,
+      "false_alarms_per_month": 2.5216568047337278,
+      "delay_per_spike": {
+        "fintech": 0,
+        "ai-governance": 1,
+        "quantum-computing": 0,
+        "genomics": 0,
+        "climate-policy": 3
+      }
+    }
+  },
+  "raw_counts": {
+    "fixed": {
+      "episodes": 54,
+      "hit_episodes": 6,
+      "precision": 0.1111111111111111,
+      "recall": 1.0,
+      "delay_days": 0.6,
+      "false_alarms_per_month": 8.645680473372781,
+      "delay_per_spike": {
+        "fintech": 0,
+        "ai-governance": 0,
+        "quantum-computing": 0,
+        "genomics": 0,
+        "climate-policy": 3
+      }
+    },
+    "zscore": {
+      "episodes": 132,
+      "hit_episodes": 7,
+      "precision": 0.05303030303030303,
+      "recall": 1.0,
+      "delay_days": 0.4,
+      "false_alarms_per_month": 22.514792899408285,
+      "delay_per_spike": {
+        "fintech": 0,
+        "ai-governance": 0,
+        "quantum-computing": 0,
+        "genomics": 0,
+        "climate-policy": 2
+      }
+    },
+    "ewma": {
+      "episodes": 83,
+      "hit_episodes": 6,
+      "precision": 0.07228915662650602,
+      "recall": 1.0,
+      "delay_days": 0.6,
+      "false_alarms_per_month": 13.869112426035503,
+      "delay_per_spike": {
+        "fintech": 0,
+        "ai-governance": 0,
+        "quantum-computing": 0,
+        "genomics": 0,
+        "climate-policy": 3
+      }
+    }
+  },
+  "floor_sweep": {
+    "3": {
+      "zscore": {
+        "episodes": 68,
+        "hit_episodes": 7,
+        "precision": 0.10294117647058823,
+        "recall": 1.0,
+        "delay_days": 0.6,
+        "false_alarms_per_month": 10.987218934911242,
+        "delay_per_spike": {
+          "fintech": 0,
+          "ai-governance": 0,
+          "quantum-computing": 0,
+          "genomics": 0,
+          "climate-policy": 3
+        }
+      },
+      "ewma": {
+        "episodes": 42,
+        "hit_episodes": 6,
+        "precision": 0.14285714285714285,
+        "recall": 1.0,
+        "delay_days": 0.8,
+        "false_alarms_per_month": 6.484260355029586,
+        "delay_per_spike": {
+          "fintech": 0,
+          "ai-governance": 1,
+          "quantum-computing": 0,
+          "genomics": 0,
+          "climate-policy": 3
+        }
+      }
+    },
+    "4": {
+      "zscore": {
+        "episodes": 46,
+        "hit_episodes": 7,
+        "precision": 0.15217391304347827,
+        "recall": 1.0,
+        "delay_days": 0.6,
+        "false_alarms_per_month": 7.024615384615385,
+        "delay_per_spike": {
+          "fintech": 0,
+          "ai-governance": 0,
+          "quantum-computing": 0,
+          "genomics": 0,
+          "climate-policy": 3
+        }
+      },
+      "ewma": {
+        "episodes": 26,
+        "hit_episodes": 6,
+        "precision": 0.23076923076923078,
+        "recall": 1.0,
+        "delay_days": 0.8,
+        "false_alarms_per_month": 3.6023668639053255,
+        "delay_per_spike": {
+          "fintech": 0,
+          "ai-governance": 1,
+          "quantum-computing": 0,
+          "genomics": 0,
+          "climate-policy": 3
+        }
+      }
+    },
+    "5": {
+      "zscore": {
+        "episodes": 36,
+        "hit_episodes": 7,
+        "precision": 0.19444444444444445,
+        "recall": 1.0,
+        "delay_days": 0.6,
+        "false_alarms_per_month": 5.223431952662722,
+        "delay_per_spike": {
+          "fintech": 0,
+          "ai-governance": 0,
+          "quantum-computing": 0,
+          "genomics": 0,
+          "climate-policy": 3
+        }
+      },
+      "ewma": {
+        "episodes": 20,
+        "hit_episodes": 6,
+        "precision": 0.3,
+        "recall": 1.0,
+        "delay_days": 0.8,
+        "false_alarms_per_month": 2.5216568047337278,
+        "delay_per_spike": {
+          "fintech": 0,
+          "ai-governance": 1,
+          "quantum-computing": 0,
+          "genomics": 0,
+          "climate-policy": 3
+        }
+      }
+    },
+    "6": {
+      "zscore": {
+        "episodes": 19,
+        "hit_episodes": 7,
+        "precision": 0.3684210526315789,
+        "recall": 1.0,
+        "delay_days": 0.8,
+        "false_alarms_per_month": 2.1614201183431954,
+        "delay_per_spike": {
+          "fintech": 1,
+          "ai-governance": 0,
+          "quantum-computing": 0,
+          "genomics": 0,
+          "climate-policy": 3
+        }
+      },
+      "ewma": {
+        "episodes": 13,
+        "hit_episodes": 6,
+        "precision": 0.46153846153846156,
+        "recall": 1.0,
+        "delay_days": 1.0,
+        "false_alarms_per_month": 1.2608284023668639,
+        "delay_per_spike": {
+          "fintech": 1,
+          "ai-governance": 1,
+          "quantum-computing": 0,
+          "genomics": 0,
+          "climate-policy": 3
+        }
+      }
+    },
+    "7": {
+      "zscore": {
+        "episodes": 10,
+        "hit_episodes": 5,
+        "precision": 0.5,
+        "recall": 1.0,
+        "delay_days": 1.2,
+        "false_alarms_per_month": 0.9005917159763314,
+        "delay_per_spike": {
+          "fintech": 1,
+          "ai-governance": 1,
+          "quantum-computing": 1,
+          "genomics": 0,
+          "climate-policy": 3
+        }
+      },
+      "ewma": {
+        "episodes": 10,
+        "hit_episodes": 6,
+        "precision": 0.6,
+        "recall": 1.0,
+        "delay_days": 1.2,
+        "false_alarms_per_month": 0.720473372781065,
+        "delay_per_spike": {
+          "fintech": 1,
+          "ai-governance": 1,
+          "quantum-computing": 1,
+          "genomics": 0,
+          "climate-policy": 3
+        }
+      }
+    }
+  }
+}

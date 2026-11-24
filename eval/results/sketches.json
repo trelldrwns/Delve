@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "git_sha": "42489d0",
+    "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+    "seed": 42,
+    "timestamp": "2026-11-24T08:28:16+00:00"
+  },
+  "table": [
+    {
+      "sketch": "Count-Min 5x28 per topic-day (\u03b5=0.0971)",
+      "keys": 4342,
+      "mean_abs_error": 541.02,
+      "mean_rel_error": 228.745,
+      "top1pct_rel_error": 33.787,
+      "within_eps_N": 1.0,
+      "bytes": 1120,
+      "exact_bytes": 607544
+    },
+    {
+      "sketch": "Count-Min 5x136 per topic-day (\u03b5=0.0200)",
+      "keys": 4342,
+      "mean_abs_error": 95.76,
+      "mean_rel_error": 40.527,
+      "top1pct_rel_error": 5.926,
+      "within_eps_N": 1.0,
+      "bytes": 5440,
+      "exact_bytes": 607544
+    },
+    {
+      "sketch": "Count-Min 5x272 per topic-day (\u03b5=0.0100)",
+      "keys": 4342,
+      "mean_abs_error": 41.77,
+      "mean_rel_error": 17.711,
+      "top1pct_rel_error": 2.673,
+      "within_eps_N": 1.0,
+      "bytes": 10880,
+      "exact_bytes": 607544
+    },
+    {
+      "sketch": "Count-Min 5x1088 per topic-day (\u03b5=0.0025)",
+      "keys": 4342,
+      "mean_abs_error": 5.69,
+      "mean_rel_error": 2.372,
+      "top1pct_rel_error": 0.365,
+      "within_eps_N": 1.0,
+      "bytes": 43520,
+      "exact_bytes": 607544
+    },
+    {
+      "sketch": "Count-Min 5x2176 per topic-day (\u03b5=0.0012)",
+      "keys": 4342,
+      "mean_abs_error": 1.43,
+      "mean_rel_error": 0.593,
+      "top1pct_rel_error": 0.08,
+      "within_eps_N": 1.0,
+      "bytes": 87040,
+      "exact_bytes": 607544
+    },
+    {
+      "sketch": "Count-Min 5x4352 per topic-day (\u03b5=0.0006)",
+      "keys": 4342,
+      "mean_abs_error": 0.22,
+      "mean_rel_error": 0.095,
+      "top1pct_rel_error": 0.013,
+      "within_eps_N": 1.0,
+      "bytes": 174080,
+      "exact_bytes": 607544
+    },
+    {
+      "sketch": "Count-Min 5x272 per topic (\u03b5=0.0100)",
+      "keys": 38,
+      "mean_abs_error": 0.0,
+      "mean_rel_error": 0.0,
+      "top1pct_rel_error": 0.0,
+      "within_eps_N": 1.0,
+      "bytes": 10880,
+      "exact_bytes": 4838
+    },
+    {
+      "sketch": "HyperLogLog p=6 (distinct members per topic)",
+      "keys": 38,
+      "mean_abs_error": null,
+      "mean_rel_error": 0.085,
+      "top1pct_rel_error": null,
+      "within_eps_N": null,
+      "bytes": 2432,
+      "exact_bytes": 140371
+    },
+    {
+      "sketch": "HyperLogLog p=8 (distinct members per topic)",
+      "keys": 38,
+      "mean_abs_error": null,
+      "mean_rel_error": 0.041,
+      "top1pct_rel_error": null,
+      "within_eps_N": null,
+      "bytes": 9728,
+      "exact_bytes": 140371
+    },
+    {
+      "sketch": "HyperLogLog p=10 (distinct members per topic)",
+      "keys": 38,
+      "mean_abs_error": null,
+      "mean_rel_error": 0.015,
+      "top1pct_rel_error": null,
+      "within_eps_N": null,
+      "bytes": 38912,
+      "exact_bytes": 140371
+    },
+    {
+      "sketch": "HyperLogLog p=12 (distinct members per topic)",
+      "keys": 38,
+      "mean_abs_error": null,
+      "mean_rel_error": 0.01,
+      "top1pct_rel_error": null,
+      "within_eps_N": null,
+      "bytes": 155648,
+      "exact_bytes": 140371
+    }
+  ],
+  "stream_events": 17219,
+  "count_min": {
+    "topic-day:28": {
+      "eps": 0.09708149387353733,
+      "bound": 1671.6462430084393,
+      "keys": 4342,
+      "mean_abs_error": 541.0200368493781,
+      "mean_rel_error": 228.7454738619979,
+      "top1pct_rel_error": 33.78703982390404,
+      "max_error": 680,
+      "within_bound": 1.0,
+      "bytes": 1120,
+      "exact_bytes": 607544
+    },
+    "topic-day:136": {
+      "eps": 0.01998736638572827,
+      "bound": 344.1624617958551,
+      "keys": 4342,
+      "mean_abs_error": 95.7563334868724,
+      "mean_rel_error": 40.526855688971054,
+      "top1pct_rel_error": 5.925974519703328,
+      "max_error": 154,
+      "within_bound": 1.0,
+      "bytes": 5440,
+      "exact_bytes": 607544
+    },
+    "topic-day:272": {
+      "eps": 0.009993683192864136,
+      "bound": 172.08123089792755,
+      "keys": 4342,
+      "mean_abs_error": 41.77406725011515,
+      "mean_rel_error": 17.7111705322377,
+      "top1pct_rel_error": 2.6733154514685546,
+      "max_error": 83,
+      "within_bound": 1.0,
+      "bytes": 10880,
+      "exact_bytes": 607544
+    },
+    "topic-day:1088": {
+      "eps": 0.002498420798216034,
+      "bound": 43.02030772448189,
+      "keys": 4342,
+      "mean_abs_error": 5.688162137263934,
+      "mean_rel_error": 2.3724028868191542,
+      "top1pct_rel_error": 0.3653582680635606,
+      "max_error": 26,
+      "within_bound": 1.0,
+      "bytes": 43520,
+      "exact_bytes": 607544
+    },
+    "topic-day:2176": {
+      "eps": 0.001249210399108017,
+      "bound": 21.510153862240944,
+      "keys": 4342,
+      "mean_abs_error": 1.4311377245508983,
+      "mean_rel_error": 0.5932675904535204,
+      "top1pct_rel_error": 0.0801413060350846,
+      "max_error": 16,
+      "within_bound": 1.0,
+      "bytes": 87040,
+      "exact_bytes": 607544
+    },
+    "topic-day:4352": {
+      "eps": 0.0006246051995540085,
+      "bound": 10.755076931120472,
+      "keys": 4342,
+      "mean_abs_error": 0.22362966374942422,
+      "mean_rel_error": 0.09453041582173412,
+      "top1pct_rel_error": 0.012936929157627963,
+      "max_error": 7,
+      "within_bound": 1.0,
+      "bytes": 174080,
+      "exact_bytes": 607544
+    },
+    "topic:272": {
+      "eps": 0.009993683192864136,
+      "bound": 172.08123089792755,
+      "keys": 38,
+      "mean_abs_error": 0.0,
+      "mean_rel_error": 0.0,
+      "top1pct_rel_error": 0.0,
+      "max_error": 0,
+      "within_bound": 1.0,
+      "bytes": 10880,
+      "exact_bytes": 4838
+    }
+  },
+  "hll": {
+    "6": {
+      "mean_rel_error": 0.0853661358671731,
+      "max_rel_error": 0.256280115769048,
+      "bytes": 64
+    },
+    "8": {
+      "mean_rel_error": 0.04078678942034509,
+      "max_rel_error": 0.09997647713597704,
+      "bytes": 256
+    },
+    "10": {
+      "mean_rel_error": 0.014753845174660675,
+      "max_rel_error": 0.04502325350199452,
+      "bytes": 1024
+    },
+    "12": {
+      "mean_rel_error": 0.009772140943268578,
+      "max_rel_error": 0.03252206187466099,
+      "bytes": 4096
+    }
+  }
+}
