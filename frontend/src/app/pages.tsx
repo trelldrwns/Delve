@@ -5,6 +5,7 @@ import { useLogout, useMe } from '../features/auth/useAuth'
 import { EmptyState } from '../components/EmptyState'
 import { SegmentedControl } from '../components/SegmentedControl'
 import { useTheme, type ThemePref } from '../design/theme'
+import { useInstall } from '../lib/pwa'
 
 function Title({ children }: { children: string }) {
   return <h1 className="pb-2 pt-4 type-title">{children}</h1>
@@ -21,6 +22,7 @@ export function SettingsPage() {
   const { data: me } = useMe()
   const logout = useLogout()
   const navigate = useNavigate()
+  const install = useInstall()
   return (
     <>
       <Title>Settings</Title>
@@ -61,6 +63,14 @@ export function SettingsPage() {
           onChange={setPref}
         />
       </div>
+      {install && (
+        <div className="flex items-center justify-between border-b border-hairline py-4">
+          <span className="type-body">Install Delve on this device</span>
+          <Button variant="secondary" onClick={() => void install()}>
+            Install
+          </Button>
+        </div>
+      )}
     </>
   )
 }

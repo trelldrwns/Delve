@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import type { PaperCard as Card } from '../api/types'
 import { spring } from '../design/motion'
 import { useToggleSave } from '../features/library/useSave'
+import { usePrefetchPaper } from '../features/papers/queries'
 import { plural, SOURCE_LABEL } from '../lib/format'
 
 export function SourceBadges({ sources }: { sources: string[] }) {
@@ -61,10 +62,11 @@ export function PaperCard({
   paper: Card
   variant?: 'full' | 'compact' | 'row'
 }) {
+  const warm = usePrefetchPaper()(paper.id)
   const meta = [paper.venue, paper.year].filter(Boolean).join(' · ')
   if (variant === 'row') {
     return (
-      <Link to={`/paper/${paper.id}`} className="flex items-start gap-2 py-2.5">
+      <Link to={`/paper/${paper.id}`} {...warm} className="flex items-start gap-2 py-2.5">
         <div className="min-w-0 flex-1">
           <p className="line-clamp-2 type-paper-title !text-[15px] !leading-5">{paper.title}</p>
           <p className="truncate type-meta text-muted">{meta || byline(paper)}</p>
@@ -78,7 +80,7 @@ export function PaperCard({
     <div
       className={`flex gap-2 ${compact ? 'mt-3 rounded-2xl border border-hairline p-3' : 'border-b border-hairline py-4'}`}
     >
-      <Link to={`/paper/${paper.id}`} className="min-w-0 flex-1 space-y-1">
+      <Link to={`/paper/${paper.id}`} {...warm} className="min-w-0 flex-1 space-y-1">
         <p className="line-clamp-2 type-paper-title">{paper.title}</p>
         {paper.authors.length > 0 && (
           <p className="truncate type-meta text-muted">{byline(paper)}</p>

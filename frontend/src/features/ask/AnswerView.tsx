@@ -3,6 +3,7 @@ import { Bookmark, BookmarkCheck, Cpu, RotateCcw } from 'lucide-react'
 import { Fragment, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useToggleSave } from '../library/useSave'
+import { usePrefetchPaper } from '../papers/queries'
 import { useAsk, type Passage } from './useAsk'
 
 const PROVIDER: Record<string, string> = {
@@ -192,6 +193,7 @@ function PassageCard({
 }) {
   const save = useToggleSave()
   const [saved, setSaved] = useState(false)
+  const warm = usePrefetchPaper()(p.paper_id)
   return (
     <article
       ref={refFn}
@@ -215,6 +217,7 @@ function PassageCard({
       <div className="mt-auto flex gap-2 pt-3">
         <Link
           to={`/paper/${p.paper_id}`}
+          {...warm}
           className="flex h-9 items-center rounded-lg border border-hairline px-3 type-meta font-medium"
         >
           Open paper

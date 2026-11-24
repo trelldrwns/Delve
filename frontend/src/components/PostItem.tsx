@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { Link, useNavigate } from 'react-router'
 import type { PostOut } from '../api/types'
 import { spring } from '../design/motion'
+import { usePrefetchPost } from '../features/posts/hooks'
 import { useVote } from '../features/posts/useVote'
 import { compact, relTime } from '../lib/format'
 import { Avatar, RoleBadge } from './Avatar'
@@ -106,9 +107,12 @@ export function TypeBadge({ post }: { post: Pick<PostOut, 'type' | 'is_resolved'
 export function PostItem({ post, full = false }: { post: PostOut; full?: boolean }) {
   const navigate = useNavigate()
   const href = `/post/${post.id}`
+  const warm = usePrefetchPost()(post.id)
   return (
     <article
-      className={`flex gap-3 border-b border-hairline py-4 ${full ? '' : 'cursor-pointer'}`}
+      {...(full ? {} : warm)}
+      // offscreen feed items skip layout and paint (stands in for list virtualisation)
+      className={`flex gap-3 border-b border-hairline py-4 ${full ? '' : 'cursor-pointer [contain-intrinsic-size:auto_180px] [content-visibility:auto]'}`}
       onClick={(e) => {
         if (full || (e.target as HTMLElement).closest('a,button')) return
         navigate(href)

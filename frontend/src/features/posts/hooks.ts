@@ -2,6 +2,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import { api, must } from '../../api/client'
 import type { components, operations } from '../../api/schema'
 import { nextCursor } from '../../components/InfiniteList'
+import { usePrefetch } from '../../lib/prefetch'
 
 export type CommonsParams = NonNullable<
   operations['commons_api_commons_get']['parameters']['query']
@@ -27,11 +28,17 @@ export function useCommons(params: Omit<CommonsParams, 'cursor'>) {
   })
 }
 
-export function usePost(id: string) {
-  return useQuery({
-    queryKey: ['post', id],
-    queryFn: () => must(api.GET('/api/posts/{post_id}', { params: { path: { post_id: id } } })),
-  })
+const postQuery = (id: string) => ({
+  queryKey: ['post', id],
+  queryFn: () => must(api.GET('/api/posts/{post_id}', { params: { path: { post_id: id } } })),
+})
+
+export const usePost = (id: string) => useQuery(postQuery(id))
+
+/** `{...prefetchPost(id)}` on an element that opens /post/:id */
+export function usePrefetchPost() {
+  const prefetch = usePrefetch(() => import('./PostPage'))
+  return (id: string) => prefetch(postQuery(id))
 }
 
 const refreshLists = (qc: ReturnType<typeof useQueryClient>) => {

@@ -1,8 +1,6 @@
-import { useQuery } from '@tanstack/react-query'
 import { ExternalLink, FolderPlus, MessageSquarePlus } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { api, must } from '../../api/client'
 import type { PaperCard as Card, PaperDetail } from '../../api/types'
 import { Button } from '../../components/Field'
 import { EmptyState, ErrorState, Skeletons } from '../../components/EmptyState'
@@ -12,18 +10,12 @@ import { PostItem } from '../../components/PostItem'
 import { Sheet } from '../../components/Sheet'
 import { useToast } from '../../components/Toast'
 import { compact, plural } from '../../lib/format'
+import { usePaper } from './queries'
 import { useCollections, useFile, useUnfile } from '../library/hooks'
 import { NewCollection } from '../library/LibraryPage'
 import { NoteEditor } from '../library/NoteEditor'
 import { useCompose } from '../posts/Compose'
 import { BackButton } from '../posts/PostPage'
-
-export function usePaper(id: string) {
-  return useQuery({
-    queryKey: ['paper', id],
-    queryFn: () => must(api.GET('/api/papers/{paper_id}', { params: { path: { paper_id: id } } })),
-  })
-}
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

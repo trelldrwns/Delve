@@ -5,11 +5,13 @@ import { Dock } from '../components/Dock'
 import { Header } from '../components/Header'
 import { dur, ease } from '../design/motion'
 import { ComposeProvider } from '../features/posts/Compose'
+import { useOnline } from '../lib/pwa'
 
 export function AppShell() {
   const [searchOpen, setSearchOpen] = useState(false)
   const onPost = useMatch('/post/:id') // the pinned reply composer replaces the dock here
   const location = useLocation()
+  const online = useOnline()
   // Opening a result pushes a new history entry, so search closes behind it; Back returns to
   // the entry search pushed when it opened (`delveSearch`), and search reopens there.
   const [seenKey, setSeenKey] = useState(location.key)
@@ -29,6 +31,14 @@ export function AppShell() {
       >
         <Header />
         <main className="mx-auto max-w-[680px] px-4 pb-32 md:px-6 lg:px-8">
+          {!online && (
+            <p
+              role="status"
+              className="mt-2 rounded-xl border border-hairline px-3 py-2 type-meta text-muted"
+            >
+              You’re offline. Showing what’s already loaded; changes will fail until you reconnect.
+            </p>
+          )}
           <Outlet />
         </main>
       </motion.div>

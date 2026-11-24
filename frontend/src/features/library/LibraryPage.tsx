@@ -10,6 +10,7 @@ import { Sheet } from '../../components/Sheet'
 import { Pills, Tabs } from '../../components/Tabs'
 import { useToast } from '../../components/Toast'
 import { plural } from '../../lib/format'
+import { usePrefetchPaper } from '../papers/queries'
 import { SCHOOLS } from '../people/schools'
 import { useTopics } from '../posts/hooks'
 import {
@@ -75,9 +76,10 @@ function ForYou() {
 
 function RailCard({ rec }: { rec: RecPaper }) {
   const p = rec.paper
+  const warm = usePrefetchPaper()(p.id)
   return (
     <li className="flex w-64 shrink-0 snap-start flex-col rounded-2xl border border-hairline p-3">
-      <Link to={`/paper/${p.id}`} className="min-w-0 flex-1 space-y-1">
+      <Link to={`/paper/${p.id}`} {...warm} className="min-w-0 flex-1 space-y-1">
         <p className="line-clamp-3 type-paper-title !text-[15px] !leading-5">{p.title}</p>
         <p className="truncate type-meta text-muted">
           {[p.venue, p.year].filter(Boolean).join(' · ')}
