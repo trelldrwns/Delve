@@ -62,7 +62,7 @@ report-figures:
 	@echo "make $@: not built yet (see PROGRESS.md for the phase that adds it)"; exit 1
 
 reset-demo: env ## DESTRUCTIVE: wipe the database, then migrate, seed (snapshot), synth, jobs
-	$(COMPOSE) up -d --wait db minio minio-init
+	$(COMPOSE) up -d --wait db minio  # minio-init runs via api's depends_on; --wait fails on a named one-shot
 	$(COMPOSE) exec -T db sh -c 'psql -q -v ON_ERROR_STOP=1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"'
 	$(MAKE) migrate
 	$(MAKE) seed SOURCE=snapshot
