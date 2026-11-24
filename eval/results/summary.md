@@ -4,7 +4,7 @@ Regenerate with `make eval`.
 
 ## authors
 
-git `2a6f84b` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:45:12+00:00
+git `903216f` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:47:54+00:00
 
 | method | precision | recall | f1 | homonym traps kept apart (test) | homonym traps kept apart (all) |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ git `2a6f84b` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:45:12+00:00
 
 ## dedup
 
-git `2a6f84b` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:45:10+00:00
+git `903216f` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:47:52+00:00
 
 | method | precision | recall | f1 | recall_all_80 | pairs |
 |---|---|---|---|---|---|
@@ -23,9 +23,18 @@ git `2a6f84b` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:45:10+00:00
 | MinHash+LSH + verify (production, J≥0.7) | 0.764 | 1.000 | 0.866 | 1.000 | 89 |
 | MinHash+LSH + verify (best F1, J≥0.8) | 0.791 | 1.000 | 0.883 | 1.000 | 86 |
 
+## graph
+
+git `903216f` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:47:55+00:00
+
+| graph | nodes | edges | density | communities | top PageRank |
+|---|---|---|---|---|---|
+| Citation (papers) | 2690 | 5732 | 0.001 | – | Quantum theory, the Church–Turing principle and the universal quantum computer |
+| Member | 121 | 4014 | 0.276 | 9 | kavyakaur |
+
 ## search
 
-git `2a6f84b` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:45:08+00:00
+git `903216f` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:47:51+00:00
 
 | panel | method | ndcg@10 | mrr | recall@10 | recall@50 | queries |
 |---|---|---|---|---|---|---|
@@ -42,12 +51,3 @@ git `2a6f84b` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:45:08+00:00
 | Library | + save prior (μ=0.005) | 0.699 | 0.763 | 0.801 | 0.972 | 29 |
 | Library | Tuned (λ=0.01, μ=0.01) | 0.680 | 0.737 | 0.804 | 0.972 | 29 |
 | All four panels | API latency (ms) | – | – | – | – | – |
-
-## graph
-
-git `2a6f84b` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:45:13+00:00
-
-| graph | nodes | edges | density | communities | top PageRank |
-|---|---|---|---|---|---|
-| Citation (papers) | 2690 | 5732 | 0.001 | – | Quantum theory, the Church–Turing principle and the universal quantum computer |
-| Member | 121 | 4014 | 0.276 | 9 | kavyakaur |

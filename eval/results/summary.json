@@ -1,10 +1,10 @@
 {
   "authors": {
     "meta": {
-      "git_sha": "2a6f84b",
+      "git_sha": "903216f",
       "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
       "seed": 42,
-      "timestamp": "2026-11-24T03:45:12+00:00"
+      "timestamp": "2026-11-24T03:47:54+00:00"
     },
     "table": [
       {
@@ -35,10 +35,10 @@
   },
   "dedup": {
     "meta": {
-      "git_sha": "2a6f84b",
+      "git_sha": "903216f",
       "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
       "seed": 42,
-      "timestamp": "2026-11-24T03:45:10+00:00"
+      "timestamp": "2026-11-24T03:47:52+00:00"
     },
     "table": [
       {
@@ -77,10 +77,10 @@
   },
   "graph": {
     "meta": {
-      "git_sha": "2a6f84b",
+      "git_sha": "903216f",
       "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
       "seed": 42,
-      "timestamp": "2026-11-24T03:45:13+00:00"
+      "timestamp": "2026-11-24T03:47:55+00:00"
     },
     "table": [
       {
@@ -103,10 +103,10 @@
   },
   "search": {
     "meta": {
-      "git_sha": "2a6f84b",
+      "git_sha": "903216f",
       "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
       "seed": 42,
-      "timestamp": "2026-11-24T03:45:08+00:00"
+      "timestamp": "2026-11-24T03:47:51+00:00"
     },
     "table": [
       {
@@ -220,8 +220,8 @@
       {
         "panel": "All four panels",
         "method": "API latency (ms)",
-        "p50": 44.1,
-        "p95": 50.2
+        "p50": 45.3,
+        "p95": 48.8
       }
     ]
   }

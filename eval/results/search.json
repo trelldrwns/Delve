@@ -1,9 +1,9 @@
 {
   "meta": {
-    "git_sha": "2a6f84b",
+    "git_sha": "903216f",
     "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
     "seed": 42,
-    "timestamp": "2026-11-24T03:45:08+00:00"
+    "timestamp": "2026-11-24T03:47:51+00:00"
   },
   "table": [
     {
@@ -117,8 +117,8 @@
     {
       "panel": "All four panels",
       "method": "API latency (ms)",
-      "p50": 44.1,
-      "p95": 50.2
+      "p50": 45.3,
+      "p95": 48.8
     }
   ],
   "tuned_on_dev": {
@@ -186,9 +186,9 @@
     }
   },
   "latency_ms": {
-    "p50": 44.1,
-    "p95": 50.2,
-    "max": 50.7,
+    "p50": 45.3,
+    "p95": 48.8,
+    "max": 52.2,
     "n": 50
   },
   "papers_test": {
