@@ -57,3 +57,9 @@ def restore(store: Store, directory: Path) -> int:
             store.put(bucket, member.name, data)
             added += 1
     return added
+
+
+def keys(directory: Path) -> list[str]:
+    """The raw (non-sidecar) bronze keys the snapshot holds."""
+    objects = json.loads((directory / MANIFEST).read_text())["objects"]
+    return sorted(o["key"] for o in objects if not o["key"].endswith(META_SUFFIX))

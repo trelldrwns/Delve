@@ -6,9 +6,11 @@ Replays the committed snapshot on a scratch `delve_eval` database with `eval-bro
 1. base         fresh database, every snapshot object except the newest 10% per source
 2. incremental  only the held-out 10% (what a nightly run sees), then the corpus passes
 3. replay       every object again with the manifest intact (re-running the same night)
-4. full         manifest cleared, every object re-parsed and re-loaded (the baseline)
+4. full         manifest cleared, every object re-parsed and re-loaded (warm database)
 
-Idempotent = stages 2, 3 and 4 end with identical counts and corpus hash.
+Idempotent = stages 2, 3 and 4 end with identical counts and corpus hash. Incremental time is
+compared with a fresh full load (stages 1 + 2, which embeds every paper) and with the warm
+reprocess (which re-embeds nothing, because content hashes are unchanged).
 """
 
 import math
@@ -109,12 +111,16 @@ def measure(edb: Session, store: Store, snapshot_dir: Path) -> dict:
     counted = [k for k in state.corpus_stats(edb) if k != "synthetic_sources"]
     ends = [{k: s[k] for k in counted} for s in stages[1:]]
     full, inc = stages[3], stages[1]
+    # a fresh load embeds everything; a warm reprocess re-embeds nothing (hashes unchanged)
+    fresh_s = stages[0]["total_s"] + inc["total_s"]
     return {
         "holdout": HOLDOUT,
         "stages": stages,
         "idempotent": all(e == ends[0] for e in ends),
         "full_reprocess_new_rows": full["new"],
-        "incremental_speedup": round(full["total_s"] / inc["total_s"], 2),
+        "fresh_load_s": round(fresh_s, 2),
+        "incremental_speedup_vs_fresh_load": round(fresh_s / inc["total_s"], 2),
+        "incremental_speedup_vs_warm_reprocess": round(full["total_s"] / inc["total_s"], 2),
         "rows_per_stage": {
             "bronze_objects": full["objects"],
             "silver_records": full["records"],

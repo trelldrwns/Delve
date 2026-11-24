@@ -64,6 +64,8 @@ reset-demo: env ## DESTRUCTIVE: wipe the database, then migrate, seed (snapshot)
 	$(COMPOSE) up -d --wait db minio  # minio-init runs via api's depends_on; --wait fails on a named one-shot
 	$(COMPOSE) exec -T db sh -c 'psql -q -v ON_ERROR_STOP=1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"'
 	$(MAKE) migrate
+	# silver is derived; stale objects from earlier live pulls would leak into the replay
+	$(API) python -c 'from delve.core.settings import get_settings as s; from delve.ingest.bronze import get_store; get_store().remove_all(s().silver_bucket)'
 	$(MAKE) seed SOURCE=snapshot
 	$(MAKE) synth
 	$(MAKE) jobs

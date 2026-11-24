@@ -23,7 +23,7 @@ from delve.core.settings import get_settings
 from delve.db.models import IngestRun, Paper, PaperSource
 from delve.dedup import authors, canonicalise
 from delve.ingest import load, silver, snapshot, state
-from delve.ingest.bronze import Store, bronze_objects, source_of
+from delve.ingest.bronze import Store, source_of
 from delve.ingest.load import Counts
 from delve.ingest.sources.arxiv import Arxiv
 from delve.ingest.sources.base import RetryableStatus, redact
@@ -243,8 +243,9 @@ def ingest_incremental(db: Session, store: Store, client: httpx.Client | None = 
 
 def seed_snapshot(db: Session, store: Store, directory: Path | None = None) -> dict:
     """Upload the committed snapshot into bronze, then process every object, source by source."""
-    snapshot.restore(store, directory or Path(get_settings().snapshot_dir))
-    keys = bronze_objects(store)
+    directory = directory or Path(get_settings().snapshot_dir)
+    snapshot.restore(store, directory)
+    keys = snapshot.keys(directory)  # only the snapshot: bronze may hold later live pulls
     for source in ORDER:
         mine = [k for k in keys if source_of(k) == source]
         if mine:

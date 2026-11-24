@@ -300,3 +300,22 @@ def test_ingest_eval_incremental_then_reprocess_is_idempotent(env, tmp_path):
     assert out["stages"][2]["records"] == 0  # replay: the manifest skips every object
     assert out["full_reprocess_new_rows"] == 0
     assert out["corpus_hash"] == live["corpus_hash"]
+
+
+def test_snapshot_replay_ignores_bronze_outside_the_snapshot(env, tmp_path):
+    from delve.ingest import state
+
+    with SessionLocal() as db:
+        pipeline.seed_live(db, env.store, env.client)
+    snapshot.write(env.store, tmp_path)
+    s = get_settings()
+    # a later live pull sitting in bronze must not leak into a snapshot replay
+    first = snapshot.keys(tmp_path)[0]
+    stem, ext = first.rsplit(".", 1)
+    extra = f"{stem}-later.{ext}"
+    env.store.put(s.bronze_bucket, extra, env.store.get(s.bronze_bucket, first))
+    truncate_all()
+    with SessionLocal() as db:
+        pipeline.seed_snapshot(db, env.store, tmp_path)
+        assert state.is_processed(db, first)
+        assert not state.is_processed(db, extra)
