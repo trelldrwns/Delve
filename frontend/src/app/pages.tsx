@@ -43,6 +43,15 @@ export function SettingsPage() {
           </Button>
         </div>
       )}
+      {me?.role === 'admin' && (
+        <Link
+          to="/admin"
+          className="flex items-center justify-between border-b border-hairline py-4 type-body"
+        >
+          Admin dashboard
+          <span className="type-meta text-muted">Analytics, moderation, pipeline</span>
+        </Link>
+      )}
       <div className="flex items-center justify-between border-b border-hairline py-4">
         <span className="type-body">Theme</span>
         <SegmentedControl<ThemePref>

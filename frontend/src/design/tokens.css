@@ -18,6 +18,13 @@
   --scrim: rgba(12, 12, 11, 0.4);
   --shadow-dock: 0 8px 24px rgba(0, 0, 0, 0.08);
   --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.12);
+  /* admin charts: grayscale ramp for context series (DESIGN.md §2); gold is the focus series */
+  --chart-1: #0c0c0b;
+  --chart-2: #3d3d3a;
+  --chart-3: #6b6b66;
+  --chart-4: #9a9a94;
+  --chart-5: #c4c3bc;
+  --chart-6: #e6e5df;
 }
 
 [data-theme='dark'] {
@@ -38,4 +45,10 @@
   --scrim: rgba(0, 0, 0, 0.55);
   --shadow-dock: 0 8px 24px rgba(0, 0, 0, 0.5);
   --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --chart-1: #f2f2ee;
+  --chart-2: #c4c3bc;
+  --chart-3: #9a9a94;
+  --chart-4: #6b6b66;
+  --chart-5: #45453f;
+  --chart-6: #2a2a27;
 }

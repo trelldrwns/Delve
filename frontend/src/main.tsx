@@ -6,7 +6,7 @@ import './index.css'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig } from 'motion/react'
-import { StrictMode } from 'react'
+import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import { AppShell } from './app/AppShell'
@@ -26,6 +26,9 @@ import { ThemeProvider } from './design/theme'
 import { SignInPage, SignUpPage } from './features/auth/AuthPages'
 import { RequireAuth } from './features/auth/RequireAuth'
 
+// admin is its own chunk: Recharts and the dashboard never load for members
+const AdminRoutes = lazy(() => import('./features/admin/AdminRoutes'))
+
 const router = createBrowserRouter([
   { path: '/signin', element: <SignInPage />, errorElement: <RouteError /> },
   { path: '/signup', element: <SignUpPage />, errorElement: <RouteError /> },
@@ -34,6 +37,17 @@ const router = createBrowserRouter([
     element: (
       <RequireAuth>
         <OnboardingPage />
+      </RequireAuth>
+    ),
+    errorElement: <RouteError />,
+  },
+  {
+    path: '/admin/*',
+    element: (
+      <RequireAuth>
+        <Suspense fallback={<div className="min-h-dvh bg-bg" aria-busy />}>
+          <AdminRoutes />
+        </Suspense>
       </RequireAuth>
     ),
     errorElement: <RouteError />,

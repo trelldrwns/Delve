@@ -117,6 +117,8 @@ def export(db: Session, store: Store) -> dict:
     )  # fmt: skip
 
     g = member_graph(db).to_undirected()
+    if len(g):  # largest component only: isolated members would squash the map into a corner
+        g = g.subgraph(max(nx.connected_components(g), key=len))
     pos = nx.spring_layout(g, weight="weight", seed=SEED) if len(g) else {}
     counts["member_layout"] = _rows(
         store, "member_layout",

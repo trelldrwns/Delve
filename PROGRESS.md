@@ -1,6 +1,6 @@
 # Delve: Progress
 
-**Deadline:** 28-11-2026 · **Current phase:** 8 done (research assistant); next: 9 · **Last updated:** 24-11-2026
+**Deadline:** 28-11-2026 · **Current phase:** 9 done (warehouse + admin dashboard); next: 10 · **Last updated:** 24-11-2026
 
 > Claude Code: update this file at the end of every task. Tick the boxes, fill in the evaluation results table, and add to the Decisions log whenever you make a non-trivial choice. Keep entries short.
 
@@ -114,10 +114,14 @@
   - `make eval EVAL=rag`; faithfulness sample in `eval/datasets/rag_faithfulness.csv` (graded by Claude, to be spot-checked)
 
 ### Phase 9: Warehouse and admin dashboard, F9 (target Fri 27)
-- [ ] Silver export of activity; DuckDB gold star schema job
-- [ ] Topic hierarchical clustering + silhouette
-- [ ] Admin pages: Overview, Topics, Collaboration, Library, Trends & alerts, Moderation, Pipeline, Evaluation
-- [ ] Drill-down university → school → topic → member (URL state)
+- [x] Silver export of activity; DuckDB gold star schema job
+  - `make jobs JOBS=warehouse` (last nightly job, ~7 s): Postgres → `silver/{entity}/part-0.parquet` (no notes, no text) → DuckDB via httpfs → `data/warehouse/delve.duckdb` + `gold/*.parquet`; 5 dims, 4 facts + `bridge_post_paper`, 4 views
+- [x] Topic hierarchical clustering + silhouette
+  - Ward on topic centroids (papers + posts); coarse k=8 (silhouette 0.101), fine k=14 (0.127); `make eval EVAL=topics` + `figures/topic_dendrogram.png`
+- [x] Admin pages: Overview, Topics, Collaboration, Library, Trends & alerts, Moderation, Pipeline, Evaluation
+  - `/admin/*` (lazy chunk, admins only; Settings links to it); API `api/dashboard.py`; every view's API ≤ 50 ms
+- [x] Drill-down university → school → topic → member (URL state)
+  - Overview's drill-down card, `/admin?school=&topic=&member=`; heatmap cells, matrix rows and map nodes link into it
 
 ### Phase 10: Polish, performance and resilience (target Fri 27)
 - [ ] Motion pass (shared elements, sheets, tabs, staggers, reduced motion)
@@ -155,7 +159,7 @@
 | Spam | PR-AUC / F1 (test) | Rules: 0.750 / 0.800 | IForest: 0.950 / 0.889 (dev threshold 0.547) | all members: PR-AUC 0.97 vs 0.85; production ≥0.5 flags 14 (8/8 spam); planted ranks 1–6, 8, 9; dropping social features costs most (PR-AUC 0.79) |
 | RAG | Recall@6 / citation precision / faithfulness (1–3) / abstention / p50 | No-retrieval (Gemini): abstention 0.931 (answers library-less questions from its own knowledge), 29/30 (one 503) · Extractive: cites expected 1.000, p50 135 ms | Recall@6 1.000 test (0.975 all) · Gemini flash-lite: citation precision 1.000, faithfulness 3.00 (9 rated), abstention 1.000, p50 4.6 s · Ollama llama3.2:3b: 0.917, 2.64 (11 rated; 2 hallucinations), p50 23.5 s | 30 test questions (24 answerable + 6 unanswerable); abstain at cosine 0.41 = dev-tuned, test balanced acc 1.000; questions paraphrase abstracts (optimistic); grades by Claude, to be spot-checked |
 | Ingestion | Incremental vs full time | Full: – | Incremental: – | idempotent: – |
-| Topic clusters | Silhouette | – | – | |
+| Topic clusters | Silhouette / ARI vs schools | Schools as clusters: 0.074 / 1.0 | Ward k=8: 0.101 / 0.48 · k=14: 0.127 / 0.32 | 38 topics; silhouette keeps rising up to k=14, so the coarse cut sits at the top of its 2–8 range; clusters read well (e.g. ML + vision + robotics + AI governance; NLP + linguistics) |
 
 ---
 
@@ -277,3 +281,12 @@
 | 24-11 | `rag_qa.jsonl`: 40 answerable questions written from one deterministic sample paper per topic (+2), 10 unanswerable; 20 dev / 30 test; generation evaluated on test only | Hand-written by Claude from the abstracts (to be spot-checked by the user); dev is only used for the threshold |
 | 24-11 | `GEMINI_MODEL` = `gemini-3.1-flash-lite` (was `gemini-3.8-flash`) | 3.8-flash free tier is 20 requests/day (`generate_content_free_tier_requests, limit: 20`): spent by smoke tests before the eval ran; also 503 "high demand" and 20 s+ timeouts. flash-lite answered a 6-passage prompt with first token in ~5 s. User's choice |
 | 24-11 | RAG eval waits up to 60 s for Gemini's first token (app keeps 8 s), 13 s between uncached calls; refusals detected in the answer's first sentence | On 24-11 flash-lite took 5–17 s to first token, so the app's 8 s fallback discarded answers the eval is meant to grade. "insufficient funds" inside a real answer was counted as a refusal |
+| 24-11 | Silver activity export = full snapshot per run (`silver/{entity}/part-0.parquet`), IST wall-clock timestamps, no notes / post text / emails | 27k events export in about a second; a snapshot can't double-count. Gold days match the trends job's IST days |
+| 24-11 | Gold reads silver through DuckDB `httpfs` (S3 secret, path-style, MinIO endpoint); the extension is baked into the Docker image; on any httpfs failure each file is mirrored to a temp dir (`gold_meta.silver_read` says which) | MAIN_PROMPT §5.2 asks for httpfs; offline runs and host tests must not break without it |
+| 24-11 | Gold built into a side file and swapped in with `os.replace`; API opens it read-only per request | Readers never see a half-built warehouse; DuckDB allows many read-only openers |
+| 24-11 | `fact_event.topic_id` = the entity's primary topic (paper: highest `paper_topics` score; post / comment: the post's first topic; search: nearest topic of the query) | One topic per fact row keeps the star schema single-valued; trends keeps the multi-topic attribution |
+| 24-11 | `fact_interaction` = reply, upvote, follow, co-save (both directions, one row per shared paper), admins excluded; co-saves are the largest kind (4.6k of 11.3k) | Matches PageRank's member graph edge kinds |
+| 24-11 | Topic clusters: Ward on unit centroids of papers + posts (name embedding if a topic has none); coarse cut = best silhouette k in 2–8, fine = best in 9–16; cluster named after the topic nearest its centroid | Spec: Ward + silhouette. Ranges fixed before looking at scores; silhouette rises with k here, which the report states |
+| 24-11 | Overview KPIs are "as of" the newest event, not the wall clock; deltas vs the previous window | Synthetic activity ends mid-November; real dev activity since then keeps "7 days" honest (it shows the drop) |
+| 24-11 | Community map = seeded spring layout of the member graph's largest component; top 1,200 ties drawn | Two isolated members pushed everyone else into a corner; 4k edges is a hairball |
+| 24-11 | Drill-down lives on the Overview page (URL state) rather than a ninth page | University is the root level; heatmap cells, matrix rows and map nodes all deep-link into it |

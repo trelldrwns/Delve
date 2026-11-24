@@ -248,6 +248,7 @@ class MapNode(BaseModel):
     handle: str
     name: str
     school: str | None
+    school_slug: str | None
     community: int | None
     pagerank: float | None
     x: float
@@ -291,7 +292,8 @@ def collaboration(
     kind_sql = "select kind, count(*)::int n from fact_interaction group by 1 order by 1"
     kinds = {r["kind"]: r["n"] for r in rows(con, kind_sql)}
     nodes = rows(con, """
-        select u.user_id id, u.handle, u.name, s.name school, u.community_id community,
+        select u.user_id id, u.handle, u.name, s.name school, s.slug school_slug,
+               u.community_id community,
                u.pagerank, u.x, u.y
         from dim_user u left join dim_school s using (school_id)
         where u.x is not null order by u.handle""")  # fmt: skip

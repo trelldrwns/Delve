@@ -20,7 +20,7 @@ Every library, service image and pretrained model used by Delve: what it does in
 | httpx | HTTP client for every ingestion connector; `MockTransport` replays recorded fixtures in tests | Sync + async API, timeouts, a mock transport, and it already backs FastAPI's TestClient |
 | tenacity | Retries for connector requests: exponential backoff with jitter on 429/5xx and network errors | Declarative retry policy instead of hand-rolled loops; jitter avoids synchronised retries |
 | minio (Python SDK) | Writes and reads bronze (raw responses) and silver (Parquet) objects in MinIO | Official, small S3 client for MinIO; lighter than boto3 for the four calls we need |
-| pyarrow | Silver layer: explicit Parquet schemas for works, authorships, references, articles | Typed columnar files that DuckDB reads directly for the gold layer (phase 9) |
+| pyarrow | Silver layer: explicit Parquet schemas for works, authorships, references, articles | Typed columnar files that DuckDB reads directly for the gold layer; also the member-activity silver export (phase 9) |
 | feedparser | Parses arXiv Atom responses and the curated RSS/Atom feeds | Handles RSS 0.9x/1.0/2.0 and Atom quirks; arXiv's own API docs recommend it |
 | sentence-transformers | Embeddings service: batch-encodes paper text and RAG chunks on the CPU | Standard wrapper for the model below; normalised vectors make cosine a dot product |
 | `all-MiniLM-L6-v2` (model) | 384-d text embeddings for papers, chunks, posts, topics and member interests | Small (≈90 MB), fast on a laptop CPU, good quality for semantic search; locked in MAIN_PROMPT §2 |
@@ -30,12 +30,13 @@ Every library, service image and pretrained model used by Delve: what it does in
 | bm25s + PyStemmer | BM25 (Lucene variant) indexes for the Papers, Library, People and Posts panels, with English stopwords and Snowball stemming | Pure-Python/NumPy, indexes 2.7k papers in well under a second, so the API keeps the indexes in memory and rebuilds them when rows change; no search server needed |
 | datasketch | MinHash (128 permutations) and LSH for near-duplicate papers and for the spam near-duplicate-rate feature; HyperLogLog for distinct members per topic (stream-sketch evaluation) | The standard MinHash/LSH implementation; picks bands × rows for a target Jaccard (14 × 9 for 0.7). Its HyperLogLog is the textbook algorithm with bias correction. The Count-Min Sketch is our own (`trends/sketches.py`, ~40 lines, stdlib BLAKE2b hashing) because the spec asks for it to be implemented and tested |
 | rapidfuzz | Jaro-Winkler similarity between author names (entity resolution) | Fast C++ string metrics with a small API; MIT licence |
-| NetworkX | PageRank on the citation and member graphs; Louvain communities | Graphs here are small (2.7k / 121 nodes), so a pure-Python library is fast enough and easy to explain |
-| scikit-learn | Logistic regression for author matching (evaluation); Isolation Forest spam scores (300 trees, fixed seed); ROC-AUC, PR-AUC and PR curves in the spam evaluation | The reference implementation of both; already a dependency of the stack |
-| SciPy | Average-rank percentiles for PageRank scores (`rankdata`); sparse member × paper save matrix for item-item recommendations | Comes with scikit-learn; ties handled correctly |
+| NetworkX | PageRank on the citation and member graphs; Louvain communities; seeded spring layout for the admin community map | Graphs here are small (2.7k / 121 nodes), so a pure-Python library is fast enough and easy to explain |
+| scikit-learn | Logistic regression for author matching (evaluation); Isolation Forest spam scores (300 trees, fixed seed); ROC-AUC, PR-AUC and PR curves in the spam evaluation; silhouette and adjusted Rand index for the topic clusters | The reference implementation of both; already a dependency of the stack |
+| SciPy | Average-rank percentiles for PageRank scores (`rankdata`); sparse member × paper save matrix for item-item recommendations; Ward linkage, tree cuts and dendrogram coordinates for the topic clusters | Comes with scikit-learn; ties handled correctly |
 | mlxtend | FP-Growth frequent itemsets and association rules (support, confidence, lift) on save baskets | The standard Python FP-Growth implementation taught in the course; returns every rule metric the report needs |
 | pandas | One-hot basket table that mlxtend's `fpgrowth` takes as input | Required by mlxtend; not used elsewhere |
 | google-genai | Ask Delve's default provider: streams Gemini Flash answers (`generate_content_stream`, thinking level low, temperature 0, SDK retries off so a failure falls back at once) | Google's current official SDK for the Gemini API (replaces `google-generativeai`); the spec names it. Ollama is called over its plain HTTP API with httpx instead of another client library |
+| DuckDB | Gold layer: builds the star schema (`data/warehouse/delve.duckdb` + Parquet) by reading silver Parquet straight from MinIO through the `httpfs` extension; the admin API queries it read-only | Locked stack. In-process columnar SQL over Parquet: no extra server, millisecond aggregates on this data. `httpfs` is installed into the Docker image at build time so runs stay offline; a local mirror is the fallback |
 | pytest | Tests | Standard Python test stack |
 | ruff | Lint and format | One fast tool replaces flake8, isort and black |
 
@@ -55,6 +56,7 @@ Every library, service image and pretrained model used by Delve: what it does in
 | lucide-react | Icon set | Consistent 1.75 stroke icons, tree-shakeable |
 | vite-plugin-pwa | Web app manifest and service worker | Installable PWA and offline shell with little config |
 | @fontsource-variable (Geist, Geist Mono, Newsreader) | Self-hosted fonts | App must run offline: no runtime Google Fonts |
+| Recharts | Admin dashboard charts (lines, bars, areas), themed with the design tokens | Locked stack; declarative React charts. Lazy-loaded with the admin chunk so members never download it. The heatmaps, dendrogram and community map are plain SVG/HTML |
 | ESLint + typescript-eslint + react-hooks, Prettier | Lint and format | Enforces strict TS, hook rules and a no-raw-hex rule for components |
 
 ## Services (Docker images)

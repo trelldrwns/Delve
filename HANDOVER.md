@@ -1,4 +1,4 @@
-# Handover (after phase 8, 24-11-2026)
+# Handover (after phase 9, 24-11-2026)
 
 Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.md` and `PROGRESS.md`.
 
@@ -15,8 +15,9 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 | 6: Recommendations (F6) | Done | see `git log` (`phase 6: ...`) |
 | 7: Trends, spikes and spam (F7) | Done | `42489d0` + results commit |
 | 8: Research assistant (F8) | Done | see `git log` (`phase 8: ...`) |
+| 9: Warehouse and admin dashboard (F9) | Done | see `git log` (`phase 9: ...`) |
 
-`make test` is green: 100 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
+`make test` is green: 104 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
 
 ## What exists
 
@@ -134,6 +135,16 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 - Abstain threshold `rag/retrieve.py::ABSTAIN_SIM` = 0.41 must equal `eval/results/rag.json` `abstain.tuned` (`production_matches_tuned`).
 - Skipped: cross-encoder rerank (optional), ⌘Enter to switch to Ask.
 - For phase 9: `rag_logs` (provider, model, latency, abstained, cached; eval rows have `user_id` NULL) is ready for an admin RAG panel.
+
+## Phase 9 status (24-11): done
+
+- Code: `warehouse/{export_silver,topic_clusters,build_gold}.py` (+ `run` in `__init__`), router `api/dashboard.py` (overview, topics, collaboration, library, drilldown, trends, pipeline, evaluation; flags/alerts stay in `api/admin.py`), eval runner `eval/topics.py`. Front end `features/admin/*` (lazy `/admin/*` chunk with its own shell; Settings shows "Admin dashboard" to admins).
+- Jobs: `warehouse` is the last job in `make jobs` (~7 s). Gold: `data/warehouse/delve.duckdb` (+ `gold/*.parquet`), mounted into api and worker. The API returns 503 until it's built.
+- httpfs: installed into the backend image at build time (`Dockerfile`). On the host, the first build downloads it once; with no internet it falls back to mirroring silver locally.
+- DuckDB 2.0 gotcha: a result must be fully fetched before the next `execute` on the same connection (`fetchone()` leaves it open; use `fetchall()`).
+- Eval: `make eval EVAL=topics` → `topics.json`, `figures/topic_dendrogram.png`.
+- Not built: keyboard access to community-map nodes (mouse only; the matrix and drill-down lists are keyboard-reachable). Phase 10's accessibility pass can add it.
+- Also fixed this session: white flash on reload (`index.html` now paints the theme background before the CSS loads).
 
 ## TODO for the user: fill in `.env`
 
