@@ -137,3 +137,13 @@ git `42489d0` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T08:28:15+00:00
 | Fixed threshold on raw event counts | 0.111 | 1.000 | 0.600 | 8.650 | 54 |
 | z-score on raw event counts | 0.053 | 1.000 | 0.400 | 22.510 | 132 |
 | EWMA control chart on raw event counts | 0.072 | 1.000 | 0.600 | 13.870 | 83 |
+
+## topics
+
+git `7f09b8b` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T17:04:48+00:00
+
+| grouping | silhouette | ARI vs schools |
+|---|---|---|
+| Ward k=8 (coarse, cluster_l1) | 0.101 | 0.480 |
+| Ward k=14 (fine, cluster_l2) | 0.127 | 0.323 |
+| Schools (reference) | 0.074 | 1.000 |

@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "git_sha": "7f09b8b",
+    "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+    "seed": 42,
+    "timestamp": "2026-11-24T17:04:48+00:00"
+  },
+  "table": [
+    {
+      "grouping": "Ward k=8 (coarse, cluster_l1)",
+      "silhouette": 0.1007427174929625,
+      "ARI vs schools": 0.47981171268354
+    },
+    {
+      "grouping": "Ward k=14 (fine, cluster_l2)",
+      "silhouette": 0.12668538148718342,
+      "ARI vs schools": 0.32269853047031594
+    },
+    {
+      "grouping": "Schools (reference)",
+      "silhouette": 0.07391002825312683,
+      "ARI vs schools": 1.0
+    }
+  ],
+  "topics": 38,
+  "silhouette_by_k": {
+    "2": 0.0794141201684675,
+    "3": 0.08253708061656466,
+    "4": 0.07830705346433264,
+    "5": 0.08573939868624812,
+    "6": 0.09969714283239245,
+    "7": 0.10003170869494915,
+    "8": 0.1007427174929625,
+    "9": 0.10849286338467798,
+    "10": 0.11227954423360746,
+    "11": 0.1179616379851098,
+    "12": 0.12290789648392163,
+    "13": 0.12428491712908545,
+    "14": 0.12668538148718342,
+    "15": 0.12425107367244227,
+    "16": 0.12110911172750799
+  },
+  "clusters": {
+    "machine learning +5": [
+      "AI governance",
+      "computer vision",
+      "data mining",
+      "machine learning",
+      "neuroscience",
+      "robotics"
+    ],
+    "quantum computing +5": [
+      "applied mathematics",
+      "condensed matter physics",
+      "distributed systems",
+      "graph theory",
+      "quantum computing",
+      "VLSI design"
+    ],
+    "operations research +5": [
+      "behavioural finance",
+      "fintech",
+      "marketing analytics",
+      "operations research",
+      "organisational behaviour",
+      "supply chain management"
+    ],
+    "genomics +4": [
+      "bioinformatics",
+      "genomics",
+      "immunology",
+      "microbiology",
+      "synthetic biology"
+    ],
+    "climate policy +2": [
+      "climate policy",
+      "climate science",
+      "renewable energy systems"
+    ],
+    "competition law +5": [
+      "competition law",
+      "constitutional law",
+      "data protection law",
+      "development economics",
+      "public policy evaluation",
+      "statistics"
+    ],
+    "digital humanities +3": [
+      "computational social science",
+      "digital humanities",
+      "history of science",
+      "Indian philosophy"
+    ],
+    "linguistics +1": [
+      "linguistics",
+      "natural language processing"
+    ]
+  },
+  "k_l1": 8,
+  "k_l2": 14
+}

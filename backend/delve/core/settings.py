@@ -44,6 +44,9 @@ class Settings(BaseSettings):
     ollama_model: str = "llama3.2:3b"
     llm_offline: bool = False  # true = skip hosted providers entirely
 
+    # warehouse (phase 9): gold DuckDB file; gold Parquet goes to a `gold/` dir beside it
+    warehouse_path: str = "../data/warehouse/delve.duckdb"
+
     # evaluation (phase 5+)
     eval_dir: str = "../eval"
     git_sha: str = ""  # passed in by `make eval` (containers have no .git)

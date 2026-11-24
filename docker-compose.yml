@@ -11,6 +11,7 @@ x-backend: &backend
     GROUND_TRUTH_DIR: /ground_truth
     FIGURES_DIR: /figures
     EVAL_DIR: /eval
+    WAREHOUSE_PATH: /data/warehouse/delve.duckdb
   depends_on:
     db: { condition: service_healthy }
     minio-init: { condition: service_completed_successfully }
@@ -71,6 +72,7 @@ services:
       - ./ground_truth:/ground_truth
       - ./docs/report/figures:/figures
       - ./eval:/eval
+      - ./data/warehouse:/data/warehouse
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request,json,sys; sys.exit(json.load(urllib.request.urlopen('http://localhost:8000/api/health'))['status']!='ok')"]
       interval: 10s
@@ -81,7 +83,8 @@ services:
   worker:
     <<: *backend
     command: ["python", "-m", "delve.jobs.worker"]
-    volumes: [models:/models, ./config:/config:ro, ./data/snapshots:/data/snapshots]
+    volumes:
+      [models:/models, ./config:/config:ro, ./data/snapshots:/data/snapshots, ./data/warehouse:/data/warehouse]
     healthcheck:
       # heartbeat job touches this file every 5 min
       test: ["CMD", "python", "-c", "import os,sys,time; sys.exit(time.time()-os.path.getmtime('/tmp/delve-worker-heartbeat')>600)"]

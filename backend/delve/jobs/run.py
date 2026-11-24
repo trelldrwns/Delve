@@ -15,6 +15,7 @@ from datetime import UTC, datetime
 
 from sqlalchemy.orm import Session
 
+from delve import warehouse
 from delve.db.models import IngestRun
 from delve.dedup import authors, canonicalise
 from delve.graph import pagerank
@@ -52,6 +53,7 @@ JOBS: dict[str, Callable[[Session, Store], dict]] = {
     "pagerank": lambda db, store: pagerank.run(db),
     "recs": recs_job.run,
     "trends": trends_job.run,
+    "warehouse": warehouse.run,  # last: gold snapshots everything the jobs above wrote
 }
 
 

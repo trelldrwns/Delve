@@ -11,6 +11,8 @@ RUN uv sync --frozen --no-dev --no-install-project
 
 COPY . .
 RUN uv sync --frozen --no-dev
+# DuckDB httpfs (gold build reads silver from MinIO): fetched at build time so runs stay offline
+RUN python -c "import duckdb; duckdb.connect().install_extension('httpfs')"
 
 EXPOSE 8000
 CMD ["uvicorn", "delve.main:app", "--host", "0.0.0.0", "--port", "8000"]

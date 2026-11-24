@@ -673,5 +673,30 @@
         "episodes": 83
       }
     ]
+  },
+  "topics": {
+    "meta": {
+      "git_sha": "7f09b8b",
+      "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+      "seed": 42,
+      "timestamp": "2026-11-24T17:04:48+00:00"
+    },
+    "table": [
+      {
+        "grouping": "Ward k=8 (coarse, cluster_l1)",
+        "silhouette": 0.1007427174929625,
+        "ARI vs schools": 0.47981171268354
+      },
+      {
+        "grouping": "Ward k=14 (fine, cluster_l2)",
+        "silhouette": 0.12668538148718342,
+        "ARI vs schools": 0.32269853047031594
+      },
+      {
+        "grouping": "Schools (reference)",
+        "silhouette": 0.07391002825312683,
+        "ARI vs schools": 1.0
+      }
+    ]
   }
 }
