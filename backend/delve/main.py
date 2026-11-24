@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from delve.api import (
     admin,
+    assistant,
     auth,
     health,
     library,
@@ -43,6 +44,7 @@ def create_app() -> FastAPI:
         notifications.router,
         search.router,
         recs.router,
+        assistant.router,
     ):
         app.include_router(r, prefix="/api")
     return app

@@ -4,6 +4,7 @@ import { Info, Sparkles } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { api, must } from '../api/client'
 import { dur, ease } from '../design/motion'
+import { AnswerView } from '../features/ask/AnswerView'
 import {
   clearRecent,
   demoMode,
@@ -85,12 +86,7 @@ export function SearchSurface({
   let body: ReactNode
   if (mode === 'ask') {
     body = asked ? (
-      <div className="py-4">
-        <p className="type-title">{asked}</p>
-        <p className="mt-3 type-body text-muted">
-          Ask Delve answers from library passages with citations. It arrives in phase 8.
-        </p>
-      </div>
+      <AnswerView key={asked} question={asked} />
     ) : (
       <TryAsking onPick={(t) => onPick(t, 'ask')} />
     )

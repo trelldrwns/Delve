@@ -48,6 +48,10 @@ _DOCS = {
         from users u left join user_topics ut on ut.user_id = u.id
         left join topics t on t.id = ut.topic_id
         where u.role <> 'admin' group by u.id order by u.id""",
+    # RAG passages (F8): public paper and library text only
+    "chunks": """
+        select c.id, c.text from rag_chunks c join papers p on p.id = c.paper_id
+        where p.canonical order by c.id""",
 }
 _SIGNATURE = {
     "papers": """select (select count(*) from papers where canonical),
@@ -58,6 +62,8 @@ _SIGNATURE = {
                        (select count(*) from comments), (select max(updated_at) from comments)""",
     "people": """select (select count(*) from users), (select max(updated_at) from users),
                         (select count(*) from user_topics)""",
+    "chunks": """select (select count(*) from rag_chunks), (select max(updated_at) from rag_chunks),
+                        (select count(*) from papers where canonical)""",
 }
 
 

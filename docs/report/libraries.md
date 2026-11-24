@@ -35,6 +35,7 @@ Every library, service image and pretrained model used by Delve: what it does in
 | SciPy | Average-rank percentiles for PageRank scores (`rankdata`); sparse member × paper save matrix for item-item recommendations | Comes with scikit-learn; ties handled correctly |
 | mlxtend | FP-Growth frequent itemsets and association rules (support, confidence, lift) on save baskets | The standard Python FP-Growth implementation taught in the course; returns every rule metric the report needs |
 | pandas | One-hot basket table that mlxtend's `fpgrowth` takes as input | Required by mlxtend; not used elsewhere |
+| google-genai | Ask Delve's default provider: streams Gemini Flash answers (`generate_content_stream`, thinking level low, temperature 0, SDK retries off so a failure falls back at once) | Google's current official SDK for the Gemini API (replaces `google-generativeai`); the spec names it. Ollama is called over its plain HTTP API with httpx instead of another client library |
 | pytest | Tests | Standard Python test stack |
 | ruff | Lint and format | One fast tool replaces flake8, isort and black |
 

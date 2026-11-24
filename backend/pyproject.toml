@@ -32,6 +32,7 @@ dependencies = [
   "networkx>=3.7",
   "scikit-learn>=1.9.1",
   "mlxtend>=0.23",
+  "google-genai>=1.0",
 ]
 
 # CPU-only torch wheel keeps the image small (no CUDA libraries)

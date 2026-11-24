@@ -110,6 +110,20 @@
   }
 }
 
+/* Ask Delve: streamed words fade in (DESIGN.md §5, no typewriter cursor) */
+@utility token-fade {
+  animation: token-fade 180ms ease-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes token-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* dock: rides above the mobile keyboard (--kb set from visualViewport) and hides on scroll */
 .kb-ride {
   transform: translateY(calc(-1 * var(--kb, 0px)));

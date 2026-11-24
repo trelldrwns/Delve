@@ -14,7 +14,7 @@ export function errorMessage(
 
 // One shared refresh at a time; concurrent 401s wait on the same promise.
 let refreshing: Promise<boolean> | null = null
-function refreshSession(): Promise<boolean> {
+export function refreshSession(): Promise<boolean> {
   refreshing ??= fetch('/api/auth/refresh', { method: 'POST', credentials: 'include' })
     .then((r) => r.ok)
     .catch(() => false)
@@ -41,7 +41,7 @@ const refreshOn401: Middleware = {
 }
 
 /** One id per browser tab session, sent with every call so `events.session_id` groups a visit. */
-function sessionId(): string {
+export function sessionId(): string {
   try {
     let id = sessionStorage.getItem('delve-session')
     if (!id) {

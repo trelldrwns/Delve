@@ -382,6 +382,7 @@ class RagLog(Timestamps, Base):
     model: Mapped[str | None] = mapped_column(Text)
     latency_ms: Mapped[int | None] = mapped_column(Integer)
     abstained: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    cached: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     ts: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), index=True
     )

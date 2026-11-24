@@ -35,6 +35,15 @@ class Settings(BaseSettings):
     ground_truth_dir: str = "../ground_truth"
     figures_dir: str = "../docs/report/figures"
 
+    # research assistant (phase 8)
+    llm_provider_order: str = "gemini,ollama,extractive"
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-flash-latest"
+    gemini_thinking: str = "low"
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model: str = "llama3.2:3b"
+    llm_offline: bool = False  # true = skip hosted providers entirely
+
     # evaluation (phase 5+)
     eval_dir: str = "../eval"
     git_sha: str = ""  # passed in by `make eval` (containers have no .git)
@@ -42,7 +51,8 @@ class Settings(BaseSettings):
     @property
     def secrets(self) -> list[str]:
         """Values that must never reach bronze metadata, logs or run errors."""
-        return [s for s in (self.openalex_api_key, self.semantic_scholar_api_key) if s]
+        keys = (self.openalex_api_key, self.semantic_scholar_api_key, self.gemini_api_key)
+        return [s for s in keys if s]
 
     @model_validator(mode="after")
     def _no_default_secret_outside_dev(self) -> "Settings":
