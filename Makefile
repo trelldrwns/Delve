@@ -61,5 +61,13 @@ eval: ## every evaluation runner -> eval/results/*.json, summary.md/json, figure
 report-figures:
 	@echo "make $@: not built yet (see PROGRESS.md for the phase that adds it)"; exit 1
 
-reset-demo:
-	@echo "make reset-demo: not built yet (phase 10)"; exit 1
+reset-demo: env ## DESTRUCTIVE: wipe the database, then migrate, seed (snapshot), synth, jobs
+	$(COMPOSE) up -d --wait db minio minio-init
+	$(COMPOSE) exec -T db sh -c 'psql -q -v ON_ERROR_STOP=1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"'
+	$(MAKE) migrate
+	$(MAKE) seed SOURCE=snapshot
+	$(MAKE) synth
+	$(MAKE) jobs
+	# the API caches search indexes and the warehouse connection in process
+	$(COMPOSE) restart api worker
+	$(COMPOSE) up -d --wait
