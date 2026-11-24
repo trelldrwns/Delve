@@ -10,6 +10,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
+      // opening /api/... in a tab must reach the API, not the SPA's index.html fallback
+      workbox: { navigateFallbackDenylist: [/^\/api\//] },
       manifest: {
         name: 'Delve',
         short_name: 'Delve',
