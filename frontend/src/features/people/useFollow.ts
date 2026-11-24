@@ -15,6 +15,7 @@ export function useFollow(kind: 'user' | 'topic') {
             ? api.POST('/api/users/{handle}/follow', { params })
             : api.DELETE('/api/users/{handle}/follow', { params }),
         )
+        return
       }
       const params = { path: { slug: key } }
       await must(
@@ -25,7 +26,7 @@ export function useFollow(kind: 'user' | 'topic') {
     },
     onError: () => toast('Couldn’t update. Try again.'),
     onSettled: () => {
-      for (const k of ['profile', 'topic', 'topics', 'feed', 'people', 'suggestions'])
+      for (const k of ['profile', 'topic', 'topics', 'feed', 'people', 'suggestions', 'recs'])
         qc.invalidateQueries({ queryKey: [k] })
     },
   })
