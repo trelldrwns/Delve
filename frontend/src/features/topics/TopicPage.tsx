@@ -6,7 +6,7 @@ import { Button } from '../../components/Field'
 import { EmptyState, ErrorState, Skeletons } from '../../components/EmptyState'
 import { PaperCard } from '../../components/PaperCard'
 import { FollowButton, PersonRow } from '../../components/PersonRow'
-import { Tabs } from '../../components/Tabs'
+import { TabPanel, Tabs } from '../../components/Tabs'
 import { plural } from '../../lib/format'
 import { CommonsFeed } from '../posts/CommonsPage'
 import { useCompose } from '../posts/Compose'
@@ -74,22 +74,24 @@ export function TopicPage() {
           onChange={(v) => setParams(v === 'discussions' ? {} : { tab: v }, { replace: true })}
         />
       </div>
-      {tab === 'discussions' && (
-        <>
-          <div className="pt-3">
-            <Button
-              variant="secondary"
-              className="!h-10"
-              onClick={() => compose({ topic: { id: t.id, slug: t.slug, name: t.name } })}
-            >
-              <PenSquare size={18} strokeWidth={1.75} /> Post in {t.name}
-            </Button>
-          </div>
-          <CommonsFeed fixedTopic={t.slug} />
-        </>
-      )}
-      {tab === 'papers' && <TopicPapers slug={t.slug} />}
-      {tab === 'people' && <TopicPeople slug={t.slug} />}
+      <TabPanel value={tab} tabs={TABS}>
+        {tab === 'discussions' && (
+          <>
+            <div className="pt-3">
+              <Button
+                variant="secondary"
+                className="!h-10"
+                onClick={() => compose({ topic: { id: t.id, slug: t.slug, name: t.name } })}
+              >
+                <PenSquare size={18} strokeWidth={1.75} /> Post in {t.name}
+              </Button>
+            </div>
+            <CommonsFeed fixedTopic={t.slug} />
+          </>
+        )}
+        {tab === 'papers' && <TopicPapers slug={t.slug} />}
+        {tab === 'people' && <TopicPeople slug={t.slug} />}
+      </TabPanel>
     </>
   )
 }

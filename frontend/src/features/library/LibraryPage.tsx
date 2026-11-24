@@ -7,7 +7,7 @@ import { EmptyState, ErrorState, Skeletons } from '../../components/EmptyState'
 import { InfiniteList } from '../../components/InfiniteList'
 import { PaperCard, SaveToggle } from '../../components/PaperCard'
 import { Sheet } from '../../components/Sheet'
-import { Pills, Tabs } from '../../components/Tabs'
+import { Pills, TabPanel, Tabs } from '../../components/Tabs'
 import { useToast } from '../../components/Toast'
 import { plural } from '../../lib/format'
 import { usePrefetchPaper } from '../papers/queries'
@@ -48,9 +48,11 @@ export function LibraryPage() {
         tabs={TABS}
         onChange={(t) => setParams(t === 'saved' ? {} : { tab: t }, { replace: true })}
       />
-      {tab === 'saved' && <Saved onAdd={() => setAdding(true)} />}
-      {tab === 'collections' && <Collections />}
-      {tab === 'chanakya' && <Chanakya />}
+      <TabPanel value={tab} tabs={TABS}>
+        {tab === 'saved' && <Saved onAdd={() => setAdding(true)} />}
+        {tab === 'collections' && <Collections />}
+        {tab === 'chanakya' && <Chanakya />}
+      </TabPanel>
       <AddByIdentifier open={adding} onClose={() => setAdding(false)} />
     </>
   )

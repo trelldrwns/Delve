@@ -1,6 +1,6 @@
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
-import { Outlet, useLocation, useMatch } from 'react-router'
+import { Outlet, useLocation, useMatch, useNavigationType } from 'react-router'
 import { Dock } from '../components/Dock'
 import { Header } from '../components/Header'
 import { dur, ease } from '../design/motion'
@@ -12,6 +12,9 @@ export function AppShell() {
   const onPost = useMatch('/post/:id') // the pinned reply composer replaces the dock here
   const location = useLocation()
   const online = useOnline()
+  const navType = useNavigationType()
+  const reduced = useReducedMotion()
+  const [firstKey] = useState(location.key) // no transition on the first page of a visit
   // Opening a result pushes a new history entry, so search closes behind it; Back returns to
   // the entry search pushed when it opened (`delveSearch`), and search reopens there.
   const [seenKey, setSeenKey] = useState(location.key)
@@ -39,7 +42,18 @@ export function AppShell() {
               You’re offline. Showing what’s already loaded; changes will fail until you reconnect.
             </p>
           )}
-          <Outlet />
+          {/* push navigation (DESIGN.md §5): the new page slides 24 px in from the right, or
+              from the left on Back; keyed by path, so tab and filter changes don't move it */}
+          <motion.div
+            key={location.pathname}
+            initial={
+              location.key === firstKey ? false : { opacity: 0, x: navType === 'POP' ? -24 : 24 }
+            }
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: reduced ? 0.12 : dur.slow, ease: ease.out }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
       </motion.div>
       {!onPost && <Dock open={searchOpen} onOpenChange={setSearchOpen} />}

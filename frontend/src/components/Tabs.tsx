@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
-import { useId } from 'react'
-import { spring } from '../design/motion'
+import { useId, useState, type ReactNode } from 'react'
+import { dur, ease, spring } from '../design/motion'
 
 type Props<T extends string> = {
   label: string
@@ -37,6 +37,35 @@ export function Tabs<T extends string>({ label, value, tabs, onChange }: Props<T
         )
       })}
     </div>
+  )
+}
+
+/** A tab's content: crossfades in with an 8 px shift from the side of the newly picked tab
+ *  (DESIGN.md §5). Keyed by value, so switching tabs remounts it. */
+export function TabPanel<T extends string>({
+  value,
+  tabs,
+  children,
+}: {
+  value: T
+  tabs: readonly { value: T }[]
+  children: ReactNode
+}) {
+  const order = tabs.findIndex((t) => t.value === value)
+  // render-phase update (React re-renders at once): which way the new tab lies; 0 on first mount
+  const [seen, setSeen] = useState({ order, dir: 0 })
+  if (seen.order !== order) setSeen({ order, dir: order > seen.order ? 1 : -1 })
+  const dir = seen.dir
+  return (
+    <motion.div
+      key={value}
+      role="tabpanel"
+      initial={dir ? { opacity: 0, x: 8 * dir } : false}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: dur.base, ease: ease.out }}
+    >
+      {children}
+    </motion.div>
   )
 }
 

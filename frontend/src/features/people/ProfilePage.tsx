@@ -11,7 +11,7 @@ import { FollowButton } from '../../components/PersonRow'
 import { SuggestedPeople } from '../../components/SuggestedPeople'
 import { PostItem } from '../../components/PostItem'
 import { Sheet } from '../../components/Sheet'
-import { Tabs } from '../../components/Tabs'
+import { TabPanel, Tabs } from '../../components/Tabs'
 import { compact, plural, relTime } from '../../lib/format'
 import {
   useProfile,
@@ -94,10 +94,12 @@ export function ProfilePage() {
           onChange={(t) => setParams(t === 'posts' ? {} : { tab: t }, { replace: true })}
         />
       </div>
-      {tab === 'posts' && <ProfilePosts handle={u.handle} />}
-      {tab === 'replies' && <ProfileReplies handle={u.handle} />}
-      {tab === 'library' && <ProfileLibrary handle={u.handle} isMe={p.is_me} />}
-      {tab === 'about' && <About p={p} />}
+      <TabPanel value={tab} tabs={TABS}>
+        {tab === 'posts' && <ProfilePosts handle={u.handle} />}
+        {tab === 'replies' && <ProfileReplies handle={u.handle} />}
+        {tab === 'library' && <ProfileLibrary handle={u.handle} isMe={p.is_me} />}
+        {tab === 'about' && <About p={p} />}
+      </TabPanel>
       {p.is_me && <EditProfile p={p} open={editing} onClose={() => setEditing(false)} />}
     </>
   )

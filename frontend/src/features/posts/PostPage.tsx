@@ -1,6 +1,7 @@
 import { ArrowLeft, CheckCircle2, Trash2 } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useNavigate, useParams } from 'react-router'
 import type { CommentOut } from '../../api/types'
 import { Avatar } from '../../components/Avatar'
@@ -119,12 +120,17 @@ export function PostPage() {
           ))}
         </div>
       )}
-      <ReplyComposer
-        postId={post.id}
-        inputRef={input}
-        replyTo={replyTo}
-        onCancelReply={() => setReplyTo(null)}
-      />
+      {/* portalled: the page wrapper is transformed during the push transition, which would
+          pin a `fixed` child to the wrapper instead of the viewport */}
+      {createPortal(
+        <ReplyComposer
+          postId={post.id}
+          inputRef={input}
+          replyTo={replyTo}
+          onCancelReply={() => setReplyTo(null)}
+        />,
+        document.body,
+      )}
     </div>
   )
 }

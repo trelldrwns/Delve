@@ -4,7 +4,7 @@ import { EmptyState } from '../../components/EmptyState'
 import { InfiniteList } from '../../components/InfiniteList'
 import { PostItem } from '../../components/PostItem'
 import { SuggestedPeople } from '../../components/SuggestedPeople'
-import { Tabs } from '../../components/Tabs'
+import { TabPanel, Tabs } from '../../components/Tabs'
 import { useFeed } from './hooks'
 
 const TABS = [
@@ -27,31 +27,33 @@ export function HomePage() {
           onChange={(t) => setParams(t === 'foryou' ? {} : { tab: t }, { replace: true })}
         />
       </div>
-      <InfiniteList<PostOut>
-        key={tab}
-        query={feed}
-        rowKey={(p) => p.id}
-        render={(p) => <PostItem post={p} />}
-        empty={
-          <>
-            <EmptyState
-              action={
-                <Link
-                  to="/commons"
-                  className="inline-grid h-11 place-items-center rounded-xl bg-gold px-5 type-meta font-semibold text-on-gold"
-                >
-                  Browse the Commons
-                </Link>
-              }
-            >
-              {tab === 'following'
-                ? 'Follow a few people to fill this.'
-                : 'Follow a few people or topics to fill this.'}
-            </EmptyState>
-            <SuggestedPeople limit={5} title="People to follow" />
-          </>
-        }
-      />
+      <TabPanel value={tab} tabs={TABS}>
+        <InfiniteList<PostOut>
+          key={tab}
+          query={feed}
+          rowKey={(p) => p.id}
+          render={(p) => <PostItem post={p} />}
+          empty={
+            <>
+              <EmptyState
+                action={
+                  <Link
+                    to="/commons"
+                    className="inline-grid h-11 place-items-center rounded-xl bg-gold px-5 type-meta font-semibold text-on-gold"
+                  >
+                    Browse the Commons
+                  </Link>
+                }
+              >
+                {tab === 'following'
+                  ? 'Follow a few people to fill this.'
+                  : 'Follow a few people or topics to fill this.'}
+              </EmptyState>
+              <SuggestedPeople limit={5} title="People to follow" />
+            </>
+          }
+        />
+      </TabPanel>
     </>
   )
 }
