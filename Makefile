@@ -58,8 +58,7 @@ jobs: ## downstream jobs: embeddings, dedup, authors, spam, PageRank, recs, tren
 eval: ## every evaluation runner -> eval/results/*.json, summary.md/json, figures (EVAL="search" for one)
 	$(COMPOSE) run --rm -e GIT_SHA=$$(git rev-parse --short HEAD) api python -m delve.eval $(EVAL)
 
-report-figures:
-	@echo "make $@: not built yet (see PROGRESS.md for the phase that adds it)"; exit 1
+report-figures: eval ## figures are written by the evaluation runners (eval/results/figures) and make synth (docs/report/figures)
 
 reset-demo: env ## DESTRUCTIVE: wipe the database, then migrate, seed (snapshot), synth, jobs
 	$(COMPOSE) up -d --wait db minio  # minio-init runs via api's depends_on; --wait fails on a named one-shot

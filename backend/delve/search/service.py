@@ -28,7 +28,7 @@ CHECK_SECONDS = 15.0
 # Weights chosen on the 20 dev queries by `python -m delve.eval search` (eval/results/search.json)
 DENSE_WEIGHT = 8.0  # dense list weight in RRF (BM25 = 1): dense ranks first, BM25 adds recall
 LAMBDA_PAPERS = 0.0  # PageRank weight, Papers panel (no dev gain >= 0.005, so off)
-LAMBDA_LIBRARY, MU_LIBRARY = 0.01, 0.01  # PageRank and save-count prior, Library panel
+LAMBDA_LIBRARY, MU_LIBRARY = 0.0, 0.0  # PageRank and save prior, Library: no dev gain >= 0.005
 LAMBDA_PEOPLE = 0.005  # member PageRank; no people relevance labels, so a small fixed weight
 AUTHOR_BOOST = 0.01  # a member linked to an author of a top paper result
 

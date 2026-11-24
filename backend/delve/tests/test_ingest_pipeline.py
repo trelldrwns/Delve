@@ -281,3 +281,22 @@ def test_arxiv_category_that_keeps_429ing_is_skipped(env, monkeypatch):
         assert runs(db, "arxiv")[-1].status != "failed"
         assert pipeline.state.get_state(db, "arxiv").watermark is None
         assert pipeline.state.get_state(db, "openalex").watermark is not None
+
+
+def test_ingest_eval_incremental_then_reprocess_is_idempotent(env, tmp_path):
+    from delve.eval.ingest import measure
+
+    with SessionLocal() as db:
+        live = pipeline.seed_live(db, env.store, env.client)
+    snapshot.write(env.store, tmp_path)
+    truncate_all()
+    s = get_settings()
+    env.store.remove_all(s.bronze_bucket)
+    env.store.remove_all(s.silver_bucket)
+    with SessionLocal() as db:
+        out = measure(db, env.store, tmp_path)
+    assert out["idempotent"]
+    assert out["stages"][1]["new"] > 0  # the held-out objects are new on the incremental night
+    assert out["stages"][2]["records"] == 0  # replay: the manifest skips every object
+    assert out["full_reprocess_new_rows"] == 0
+    assert out["corpus_hash"] == live["corpus_hash"]
