@@ -32,6 +32,20 @@ git `903216f` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:47:55+00:00
 | Citation (papers) | 2690 | 5732 | 0.001 | – | Quantum theory, the Church–Turing principle and the universal quantum computer |
 | Member | 121 | 4014 | 0.276 | 9 | kavyakaur |
 
+## rag
+
+git `3bad778` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T11:49:49+00:00
+
+| metric | value |
+|---|---|
+| Retrieval Recall@6 (test / all) | 1.000 / 0.975 |
+| Abstain threshold (dev-tuned cosine) | 0.41 (production 0.41) |
+| Abstention balanced acc. (test) | 1.000 |
+| gemini: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms | 30 / 0 / 1.000 / 1.000 / 0.000 / 3.000 / 1.000 / 4604 |
+| ollama: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms | 30 / 0 / 1.000 / 0.958 / 0.000 / 2.636 / 0.917 / 23487 |
+| extractive: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms | 30 / 0 / 1.000 / 1.000 / 0.000 / – / – / 135 |
+| gemini_no_retrieval: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms | 29 / 1 / 0.931 / – / 0.000 / – / – / 5156 |
+
 ## recs
 
 git `48f1105` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T07:27:18+00:00

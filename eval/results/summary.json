@@ -101,6 +101,44 @@
       }
     ]
   },
+  "rag": {
+    "meta": {
+      "git_sha": "3bad778",
+      "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+      "seed": 42,
+      "timestamp": "2026-11-24T11:49:49+00:00"
+    },
+    "table": [
+      {
+        "metric": "Retrieval Recall@6 (test / all)",
+        "value": "1.000 / 0.975"
+      },
+      {
+        "metric": "Abstain threshold (dev-tuned cosine)",
+        "value": "0.41 (production 0.41)"
+      },
+      {
+        "metric": "Abstention balanced acc. (test)",
+        "value": "1.000"
+      },
+      {
+        "metric": "gemini: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms",
+        "value": "30 / 0 / 1.000 / 1.000 / 0.000 / 3.000 / 1.000 / 4604"
+      },
+      {
+        "metric": "ollama: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms",
+        "value": "30 / 0 / 1.000 / 0.958 / 0.000 / 2.636 / 0.917 / 23487"
+      },
+      {
+        "metric": "extractive: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms",
+        "value": "30 / 0 / 1.000 / 1.000 / 0.000 / \u2013 / \u2013 / 135"
+      },
+      {
+        "metric": "gemini_no_retrieval: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms",
+        "value": "29 / 1 / 0.931 / \u2013 / 0.000 / \u2013 / \u2013 / 5156"
+      }
+    ]
+  },
   "recs": {
     "meta": {
       "git_sha": "48f1105",

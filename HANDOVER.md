@@ -1,4 +1,4 @@
-# Handover (after phase 7, 24-11-2026)
+# Handover (after phase 8, 24-11-2026)
 
 Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.md` and `PROGRESS.md`.
 
@@ -14,8 +14,9 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 | 5: Search, dedup, author linking, PageRank (F5) | Done | `903216f`, `48f1105` |
 | 6: Recommendations (F6) | Done | see `git log` (`phase 6: ...`) |
 | 7: Trends, spikes and spam (F7) | Done | `42489d0` + results commit |
+| 8: Research assistant (F8) | Done | see `git log` (`phase 8: ...`) |
 
-`make test` is green: 94 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
+`make test` is green: 100 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
 
 ## What exists
 
@@ -123,6 +124,16 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 - Known: related topics spike together (climate-science alerts during the climate-policy ramp: papers carry both topics), counted as false alarms. The flag queue lists one row per (member, model), so a spammer can appear twice (IForest and rules); phase 9's Moderation page can group them.
 - For phase 9: admin UI for the queue/alerts is not built (API only). `topic_daily` is ready for the Trends page charts.
 - For phase 8: nothing new; `rag_chunks` exist from phase 2.
+
+## Phase 8 status (24-11): done
+
+- Code: `rag/{retrieve,prompt,providers,citations,service}.py`, router `api/assistant.py` (`POST /assistant/ask` SSE, `GET /assistant/history`), front end `features/ask/{useAsk.ts,AnswerView.tsx}` (rendered by `SearchSurface` in Ask mode). Migration `c5e2a9f0d811` (`rag_logs.cached`).
+- Providers: `LLM_PROVIDER_ORDER` gemini → ollama → extractive. Gemini model is now `gemini-3.1-flash-lite` (3.8-flash free tier = 20 requests/day). Any error or no first token (Gemini 8 s, Ollama 60 s) falls back; a mid-answer failure sends `reset`.
+- Ollama: `docker compose --profile local-llm up -d ollama` (container `delve-ollama-1`, `llama3.2:3b` pulled). Image is `ollama/ollama:latest` (not pinned). CPU answers take ~23 s p50.
+- Eval: `make eval EVAL=rag` (every LLM call cached in `llm_cache`, so re-runs cost no quota; ~13 s pause per uncached Gemini call). Dataset `eval/datasets/rag_qa.jsonl` (50 q, 20 dev / 30 test), grades `eval/datasets/rag_faithfulness.csv` (rater column says Claude; the user should spot-check). A fresh DB (`reset-demo`) empties the cache, so the next eval re-calls Gemini (~60 calls).
+- Abstain threshold `rag/retrieve.py::ABSTAIN_SIM` = 0.41 must equal `eval/results/rag.json` `abstain.tuned` (`production_matches_tuned`).
+- Skipped: cross-encoder rerank (optional), ⌘Enter to switch to Ask.
+- For phase 9: `rag_logs` (provider, model, latency, abstained, cached; eval rows have `user_id` NULL) is ready for an admin RAG panel.
 
 ## TODO for the user: fill in `.env`
 

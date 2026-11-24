@@ -1,6 +1,6 @@
 # Delve: Progress
 
-**Deadline:** 28-11-2026 · **Current phase:** 7 done (trends, spikes, spam); next: 8 · **Last updated:** 24-11-2026
+**Deadline:** 28-11-2026 · **Current phase:** 8 done (research assistant); next: 9 · **Last updated:** 24-11-2026
 
 > Claude Code: update this file at the end of every task. Tick the boxes, fill in the evaluation results table, and add to the Decisions log whenever you make a non-trivial choice. Keep entries short.
 
@@ -101,12 +101,17 @@
   - `make eval EVAL="spikes spam"` (spikes also writes `sketches`)
 
 ### Phase 8: Research assistant (RAG), F8 (target Thu 26 to Fri 27)
-- [ ] Retrieval reuse; abstention threshold
-- [ ] Provider chain: Gemini → Ollama → extractive; SSE streaming
-- [ ] Citation validator; cache; logs
-- [ ] Ask mode UI: answer view, citation chips, passage panel
-- [ ] (optional) cross-encoder rerank
-- [ ] `rag_qa.jsonl` + RAG evaluation runner (Gemini, Ollama, no-retrieval)
+- [x] Retrieval reuse; abstention threshold
+  - weighted RRF over `rag_chunks` (BM25 + pgvector) → top 20 → keep 6; abstain when the best passage cosine < 0.41 (dev-tuned)
+- [x] Provider chain: Gemini → Ollama → extractive; SSE streaming
+  - `POST /api/assistant/ask` (events: passages, token, reset, done, error), `GET /api/assistant/history`; 10 asks/min per member
+- [x] Citation validator; cache; logs
+  - `[n]` outside 1..6 stripped and counted; `llm_cache` keyed by prompt version + question + chunk ids + provider + model; every ask in `rag_logs` (+ `cached`)
+- [x] Ask mode UI: answer view, citation chips, passage panel
+  - DESIGN.md §6.2: streamed words fade in, gold chips scale in, passage strip with Open paper / Save, chip → card highlight, provider footer + "Regenerate with local model"
+- [ ] (optional) cross-encoder rerank: **skipped** (optional; time)
+- [x] `rag_qa.jsonl` + RAG evaluation runner (Gemini, Ollama, no-retrieval)
+  - `make eval EVAL=rag`; faithfulness sample in `eval/datasets/rag_faithfulness.csv` (graded by Claude, to be spot-checked)
 
 ### Phase 9: Warehouse and admin dashboard, F9 (target Fri 27)
 - [ ] Silver export of activity; DuckDB gold star schema job
@@ -146,7 +151,7 @@
 | Spikes | Precision / Recall / Delay (days) / false alarms per month | Fixed: 0.062 / 1.0 / 0.6 / 13.7 | z: 0.194 / 1.0 / 0.6 / 5.2 · EWMA: 0.300 / 1.0 / 0.8 / 2.5 | 5 planted spikes, 38 topics × 169 monitored days; distinct members per topic-day (raw event counts: z 22.5 false alarms/month); ramp caught on day 3 |
 | Stream sketches | Count-Min error / memory | Exact: 607 KB (4,342 topic-day keys) | CMS 5×4352: mean abs err 0.22, top-1% keys 1.3%, 174 KB; 5×272 per topic: exact, 11 KB · HLL p=10: 1.5% rel. error | every key within ε·N at every width |
 | Spam | PR-AUC / F1 (test) | Rules: 0.750 / 0.800 | IForest: 0.950 / 0.889 (dev threshold 0.547) | all members: PR-AUC 0.97 vs 0.85; production ≥0.5 flags 14 (8/8 spam); planted ranks 1–6, 8, 9; dropping social features costs most (PR-AUC 0.79) |
-| RAG | Recall@6 / Citation precision | No-retrieval: – | Gemini: – · Local: – | faithfulness: – |
+| RAG | Recall@6 / citation precision / faithfulness (1–3) / abstention / p50 | No-retrieval (Gemini): abstention 0.931 (answers library-less questions from its own knowledge), 29/30 (one 503) · Extractive: cites expected 1.000, p50 135 ms | Recall@6 1.000 test (0.975 all) · Gemini flash-lite: citation precision 1.000, faithfulness 3.00 (9 rated), abstention 1.000, p50 4.6 s · Ollama llama3.2:3b: 0.917, 2.64 (11 rated; 2 hallucinations), p50 23.5 s | 30 test questions (24 answerable + 6 unanswerable); abstain at cosine 0.41 = dev-tuned, test balanced acc 1.000; questions paraphrase abstracts (optimistic); grades by Claude, to be spot-checked |
 | Ingestion | Incremental vs full time | Full: – | Incremental: – | idempotent: – |
 | Topic clusters | Silhouette | – | – | |
 
@@ -258,3 +263,15 @@
 | 24-11 | Confirming a member's flag hides all their posts and comments; dismissing keeps them; all open flags on that entity take the decision | "Confirming hides content. A person always decides" |
 | 24-11 | Post create: 5 posts / 10 min per member (429); a near-copy (shingle Jaccard ≥ 0.8) of the author's post from the last week is posted but flagged | Duplicate cross-posts are the planted behaviour; a person decides |
 | 24-11 | Spam eval uses the last synthetic event as "now" | Account age would otherwise drift daily and `make eval` wouldn't reproduce |
+| 24-11 | RAG code in `rag/{retrieve,prompt,providers,citations,service}.py` (not `providers/` + `cache.py` as in MAIN_PROMPT §4) | Three providers are ~40 lines each behind one class; the cache is one lookup and one insert inside `service.generate` |
+| 24-11 | RAG retrieval = the Papers panel's weighted RRF (BM25 over `rag_chunks` + pgvector, dense weight 8) → top 20 → keep 6; no cross-encoder | Spec step 2 "reuse F5"; rerank optional, skipped for time |
+| 24-11 | Abstain on the best passage **cosine** (< 0.41), not the fused score; threshold tuned on the 20 dev questions (balanced accuracy), lowest tied value | RRF is rank-only: the top fused score is ~8/61 whether or not anything relevant exists. Dataset questions paraphrase abstracts, so the lowest tied threshold keeps members' vaguer questions answerable (middle of the tie, 0.50, abstained on "health effects of air pollution") |
+| 24-11 | Every provider error falls back (not only the listed triggers); Gemini SDK retries off; Ollama gets 60 s to first token, Gemini 8 s | A 4xx (bad key, retired model) must not dead-end either. CPU prompt evaluation of 6 passages plus a cold model load takes far more than 8 s locally |
+| 24-11 | A provider failing mid-answer sends an SSE `reset`, then the next provider streams from the start | No half-answer from one model glued to another |
+| 24-11 | Extractive mode = for each of the top 3 passages, the sentence closest to the question (MiniLM cosine), cited | "Top passages with a short templated summary" that still carries valid citations |
+| 24-11 | Cache key = sha256(prompt version, normalised question, chunk ids, provider, model); extractive not cached; `rag_logs.cached` added (migration `c5e2a9f0d811`) | Prompt edits expire old answers; evaluation latency reads only real calls |
+| 24-11 | Streamed text can carry invalid `[n]`; the UI never renders a chip without a passage and `done` replaces the text with the validated answer | "Every citation maps to a visible passage" during and after streaming |
+| 24-11 | Ask UI follows DESIGN.md §6.2 (passage strip under the answer; chip scrolls to and highlights its card) instead of MAIN_PROMPT's side panel / sheet | DESIGN.md is the UI spec; cards carry "Open paper" and "Save" |
+| 24-11 | `rag_qa.jsonl`: 40 answerable questions written from one deterministic sample paper per topic (+2), 10 unanswerable; 20 dev / 30 test; generation evaluated on test only | Hand-written by Claude from the abstracts (to be spot-checked by the user); dev is only used for the threshold |
+| 24-11 | `GEMINI_MODEL` = `gemini-3.1-flash-lite` (was `gemini-3.8-flash`) | 3.8-flash free tier is 20 requests/day (`generate_content_free_tier_requests, limit: 20`): spent by smoke tests before the eval ran; also 503 "high demand" and 20 s+ timeouts. flash-lite answered a 6-passage prompt with first token in ~5 s. User's choice |
+| 24-11 | RAG eval waits up to 60 s for Gemini's first token (app keeps 8 s), 13 s between uncached calls; refusals detected in the answer's first sentence | On 24-11 flash-lite took 5–17 s to first token, so the app's 8 s fallback discarded answers the eval is meant to grade. "insufficient funds" inside a real answer was counted as a refusal |

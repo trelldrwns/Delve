@@ -1,0 +1,50 @@
+{"id": "a01", "split": "dev", "question": "How can organisations audit their own AI systems for harm before deployment?", "expected": ["openalex:W3001807593"], "answerable": true}
+{"id": "a02", "split": "test", "question": "Who founded the Society of Applied Mathematics and Mechanics (GAMM), and when?", "expected": ["openalex:W4200127968"], "answerable": true}
+{"id": "a03", "split": "dev", "question": "What behavioural factors influence individual investors' decisions in Nepalgunj, Nepal?", "expected": ["openalex:W4413198404"], "answerable": true}
+{"id": "a04", "split": "test", "question": "How can single-cell perturbation responses be predicted across all genes rather than only highly variable ones?", "expected": ["arxiv:2611.11217"], "answerable": true}
+{"id": "a05", "split": "test", "question": "Why should climate policy be treated as macroeconomic policy?", "expected": ["openalex:W3200007317"], "answerable": true}
+{"id": "a06", "split": "dev", "question": "How has climate science been read as a cultural object tied to the 1960s counterculture?", "expected": ["openalex:W4281761441"], "answerable": true}
+{"id": "a07", "split": "test", "question": "Should competition law address economic inequality and poverty?", "expected": ["openalex:W3007958631"], "answerable": true}
+{"id": "a08", "split": "dev", "question": "What is analytical sociology and which social facts does it try to explain?", "expected": ["openalex:W1500237149"], "answerable": true}
+{"id": "a09", "split": "test", "question": "How does CrackNet detect pavement cracks on 3D asphalt surfaces without pooling layers?", "expected": ["openalex:W2748643398"], "answerable": true}
+{"id": "a10", "split": "test", "question": "What exciton binding energies were calculated for imide-based defect double antiperovskites?", "expected": ["arxiv:2611.27440"], "answerable": true}
+{"id": "a11", "split": "dev", "question": "How have the US Constitution's provisions on the structure of government been interpreted by the courts and Congress?", "expected": ["openalex:W4285826960"], "answerable": true}
+{"id": "a12", "split": "test", "question": "How is data mining applied to medical databases in the big data era?", "expected": ["openalex:W3008227503"], "answerable": true}
+{"id": "a13", "split": "dev", "question": "How comprehensive is Chinese data protection law compared with the EU GDPR?", "expected": ["openalex:W3087855121"], "answerable": true}
+{"id": "a14", "split": "test", "question": "How did the claim that development economics is a separate branch of economics rise and fall between 1960 and 1980?", "expected": ["openalex:W2906953713"], "answerable": true}
+{"id": "a15", "split": "test", "question": "What software can be used to construct and view bibliometric maps?", "expected": ["openalex:W2150220236"], "answerable": true}
+{"id": "a16", "split": "dev", "question": "Why do banking and healthcare organisations struggle to modernise legacy distributed systems?", "expected": ["openalex:W7117982075"], "answerable": true}
+{"id": "a17", "split": "test", "question": "Do FinTech lenders charge Latinx and African-American mortgage borrowers more?", "expected": ["openalex:W2949268808"], "answerable": true}
+{"id": "a18", "split": "dev", "question": "Do clinical language models recommend cancer therapies despite genomic evidence of resistance?", "expected": ["arxiv:2611.19339"], "answerable": true}
+{"id": "a19", "split": "test", "question": "What is the computational complexity of recognising k-inducible digraphs?", "expected": ["arxiv:2611.27965"], "answerable": true}
+{"id": "a20", "split": "test", "question": "What are performative methods in the history of science?", "expected": ["openalex:W3083000909"], "answerable": true}
+{"id": "a21", "split": "dev", "question": "Is there a racial disparity in survival among renal cell carcinoma patients?", "expected": ["openalex:W2075642610"], "answerable": true}
+{"id": "a22", "split": "test", "question": "How does Vaiśeṣika philosophy understand salvation (mokṣa)?", "expected": ["openalex:W4241660331"], "answerable": true}
+{"id": "a23", "split": "dev", "question": "How does Hy-MT3 improve on Hy-MT2 for multilingual translation?", "expected": ["arxiv:2611.27673"], "answerable": true}
+{"id": "a24", "split": "test", "question": "How can vehicle dynamics models be learned from on-track data in autonomous racing?", "expected": ["arxiv:2611.27932"], "answerable": true}
+{"id": "a25", "split": "test", "question": "What are the opportunities and problems of using big data in marketing analytics?", "expected": ["openalex:W4372291957"], "answerable": true}
+{"id": "a26", "split": "dev", "question": "How is machine learning applied in microbiology?", "expected": ["openalex:W2938373257"], "answerable": true}
+{"id": "a27", "split": "test", "question": "How has natural language processing been used in management research?", "expected": ["openalex:W3021395787"], "answerable": true}
+{"id": "a28", "split": "dev", "question": "What is the four-step action loop for everyday self-regulation of stress?", "expected": ["arxiv:2611.27795"], "answerable": true}
+{"id": "a29", "split": "test", "question": "How can a text-to-SQL system decide when to ask the user a clarifying question?", "expected": ["arxiv:2611.27474"], "answerable": true}
+{"id": "a30", "split": "test", "question": "How do organisations respond to multi-level threats to public safety such as cybercrime and terrorism?", "expected": ["openalex:W2790991030"], "answerable": true}
+{"id": "a31", "split": "dev", "question": "How do political structures in the Middle East and North Africa shape public policy evaluation?", "expected": ["openalex:W7126253612"], "answerable": true}
+{"id": "a32", "split": "test", "question": "How are quantum computing and kernel methods in machine learning related?", "expected": ["openalex:W2792946961"], "answerable": true}
+{"id": "a33", "split": "dev", "question": "How do renewable energy systems take part in power spot market bidding and settlement?", "expected": ["openalex:W4283024390"], "answerable": true}
+{"id": "a34", "split": "test", "question": "What effect did industrial robots have on US employment and wages between 1990 and 2007?", "expected": ["openalex:W2599934248"], "answerable": true}
+{"id": "a35", "split": "test", "question": "Why is thyroid cancer diagnosed more often in women than in men?", "expected": ["openalex:W3197594580"], "answerable": true}
+{"id": "a36", "split": "dev", "question": "What is transformative supply chain management?", "expected": ["openalex:W3100553765"], "answerable": true}
+{"id": "a37", "split": "test", "question": "Why does the alga Gonium pectorale buckle into a saddle shape as it grows?", "expected": ["arxiv:2611.27563"], "answerable": true}
+{"id": "a38", "split": "dev", "question": "What causes latch-up in CMOS circuits and how can it be prevented?", "expected": ["openalex:W4410979095"], "answerable": true}
+{"id": "a39", "split": "test", "question": "How do graph neural networks use message passing between nodes?", "expected": ["openalex:W3152893301"], "answerable": true}
+{"id": "a40", "split": "test", "question": "How does electricity use by data centres affect air quality far from the facilities?", "expected": ["rss:https://news.mit.edu/2026/study-reveals-data-centers-long-distance-damage-air-quality-1119"], "answerable": true}
+{"id": "u01", "split": "dev", "question": "What was Chanakya University's student intake in 2025?", "expected": [], "answerable": false}
+{"id": "u02", "split": "dev", "question": "Who won the 2025 inter-school debate at Chanakya University?", "expected": [], "answerable": false}
+{"id": "u03", "split": "dev", "question": "What is the traditional recipe for Mysore pak?", "expected": [], "answerable": false}
+{"id": "u04", "split": "dev", "question": "Which team won the 2023 Cricket World Cup final?", "expected": [], "answerable": false}
+{"id": "u05", "split": "test", "question": "What are the Chanakya University library's opening hours on Sundays?", "expected": [], "answerable": false}
+{"id": "u06", "split": "test", "question": "How many moons does Neptune have?", "expected": [], "answerable": false}
+{"id": "u07", "split": "test", "question": "What is the plot of the novel Midnight's Children?", "expected": [], "answerable": false}
+{"id": "u08", "split": "test", "question": "What repo rate did the Reserve Bank of India set in October 2026?", "expected": [], "answerable": false}
+{"id": "u09", "split": "test", "question": "How do I renew an Indian passport online?", "expected": [], "answerable": false}
+{"id": "u10", "split": "test", "question": "Who is the current head of the School of Biosciences at Chanakya University?", "expected": [], "answerable": false}
