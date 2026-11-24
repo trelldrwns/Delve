@@ -63,21 +63,25 @@ function Heatmap({ data, school }: { data: S['TopicsOut']; school?: string }) {
   const max = Math.max(1, ...data.rows.flatMap((r) => r.cells))
   const [hover, setHover] = useState<string | null>(null)
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0}>
       <table className="border-separate border-spacing-[2px] text-left">
         <thead>
           <tr>
-            <th className="sticky left-0 bg-surface" />
+            <th className="sticky left-0 bg-surface">
+              <span className="sr-only">Topic</span>
+            </th>
             {data.weeks.map((w, i) => (
-              <th key={w} className="relative h-5 type-micro font-normal text-faint" scope="col">
-                {i % 4 === 0 && (
+              <th key={w} className="relative h-5 type-micro font-normal text-muted" scope="col">
+                {i % 4 === 0 ? (
                   <span className="absolute bottom-1 left-0 whitespace-nowrap normal-case">
                     {shortDate(w)}
                   </span>
+                ) : (
+                  <span className="sr-only">{shortDate(w)}</span>
                 )}
               </th>
             ))}
-            <th className="pl-2 type-micro text-faint">Total</th>
+            <th className="pl-2 type-micro text-muted">Total</th>
           </tr>
         </thead>
         <tbody>
@@ -89,7 +93,7 @@ function Heatmap({ data, school }: { data: S['TopicsOut']; school?: string }) {
                   scope="row"
                   className="sticky left-0 max-w-48 truncate bg-surface pr-3 type-meta font-normal"
                 >
-                  <span className="mr-2 inline-block w-5 font-mono text-[11px] text-faint">
+                  <span className="mr-2 inline-block w-5 font-mono text-[11px] text-muted">
                     {r.cluster_l1}
                   </span>
                   <Link to={drillHref({ school, topic: r.topic.slug })} className="hover:underline">
@@ -147,14 +151,14 @@ function Dendrogram({ data, d }: { data: S['TopicsOut']; d: S['Dendrogram'] }) {
           y={y(h) - 4}
           textAnchor="end"
           fontSize={11}
-          fill={gold ? 'var(--gold-text)' : 'var(--text-faint)'}
+          fill={gold ? 'var(--gold-text)' : 'var(--text-muted)'}
         >
           {gold ? `k=${data.clusters.k_l1}` : `k=${data.clusters.k_l2}`}
         </text>
       </g>
     ) : null
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0}>
       <svg width={W + 100} height={H + LABEL} role="img" aria-label={`Dendrogram of ${n} topics`}>
         {d.icoord.map((xs, i) => (
           <polyline

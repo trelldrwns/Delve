@@ -146,7 +146,7 @@ export function OnboardingPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search topics"
             aria-label="Search topics"
-            className="h-11 w-full rounded-xl bg-surface-2 px-4 text-[16px] placeholder:text-faint"
+            className="h-11 w-full rounded-xl bg-surface-2 px-4 text-[16px] placeholder:text-muted"
           />
           {grouped.map((g) => (
             <section key={g.school.slug}>
@@ -180,7 +180,7 @@ export function OnboardingPage() {
               rows={2}
               onChange={(e) => setText(e.target.value)}
               placeholder="e.g. low-resource speech recognition, Kannada NLP"
-              className="w-full resize-none rounded-xl bg-surface-2 px-4 py-3 text-[16px] placeholder:text-faint"
+              className="w-full resize-none rounded-xl bg-surface-2 px-4 py-3 text-[16px] placeholder:text-muted"
             />
           </label>
         </div>

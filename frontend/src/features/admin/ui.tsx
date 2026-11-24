@@ -137,10 +137,16 @@ export function Breadcrumbs({ crumbs }: { crumbs: (Drill & { label: string })[] 
 }
 
 /** Sequential heatmap fill: --surface-2 at zero, rising to --gold (DESIGN.md §2). */
+/** Heat cell background plus a text colour that passes AA on it. In dark mode neither text
+ *  colour reaches 4.5:1 on 73–87% gold, so cells jump from 72% straight to 88%. */
 export function heat(v: number, max: number): CSSProperties {
   if (!v || !max) return { background: 'var(--surface-2)' }
   const pct = Math.round(12 + 88 * Math.sqrt(v / max))
-  return { background: `color-mix(in srgb, var(--gold) ${pct}%, var(--surface-2))` }
+  const strong = pct > 72
+  return {
+    background: `color-mix(in srgb, var(--gold) ${strong ? Math.max(pct, 88) : pct}%, var(--surface-2))`,
+    color: strong ? 'var(--on-gold)' : 'var(--text)',
+  }
 }
 
 export function Select<T extends string>({

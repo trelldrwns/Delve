@@ -55,7 +55,7 @@ export function NoteEditor({ saveId, note }: { saveId: string; note: string | nu
           {edit.isPending ? 'Saving…' : 'Save note'}
         </button>
       </div>
-      <p className="type-meta text-faint">Only you can see this note.</p>
+      <p className="type-meta text-muted">Only you can see this note.</p>
     </form>
   )
 }

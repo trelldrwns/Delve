@@ -26,7 +26,8 @@ export function UpvoteButton({
   return (
     <motion.button
       type="button"
-      aria-label={voted ? 'Remove upvote' : 'Upvote'}
+      // the visible count is part of the name (WCAG 2.5.3); aria-pressed carries the state
+      aria-label={`Upvote, ${compact(count)}`}
       aria-pressed={voted}
       whileTap={{ scale: 0.92 }}
       onClick={() => vote.mutate({ target, id, voted: !voted })}
@@ -108,6 +109,7 @@ export function PostItem({ post, full = false }: { post: PostOut; full?: boolean
   const navigate = useNavigate()
   const href = `/post/${post.id}`
   const warm = usePrefetchPost()(post.id)
+  const Title = full ? 'h1' : 'h2' // feeds sit under the page's h1
   return (
     <article
       {...(full ? {} : warm)}
@@ -118,7 +120,8 @@ export function PostItem({ post, full = false }: { post: PostOut; full?: boolean
         navigate(href)
       }}
     >
-      <Link to={`/u/${post.author.handle}`} aria-label={post.author.name} className="shrink-0">
+      {/* duplicate of the name link beside it: hidden from the tab order and screen readers */}
+      <Link to={`/u/${post.author.handle}`} tabIndex={-1} aria-hidden className="shrink-0">
         <Avatar name={post.author.name} url={post.author.avatar_url} />
       </Link>
       <div className="min-w-0 flex-1">
@@ -136,9 +139,9 @@ export function PostItem({ post, full = false }: { post: PostOut; full?: boolean
           ))}
         </div>
         {post.title && (
-          <h3 className={`mt-1 ${full ? 'type-title' : 'type-body font-semibold'}`}>
+          <Title className={`mt-1 ${full ? 'type-title' : 'type-body font-semibold'}`}>
             {full ? post.title : <Link to={href}>{post.title}</Link>}
-          </h3>
+          </Title>
         )}
         <div className="mt-1">
           <Markdown clamp={!full}>{post.body}</Markdown>

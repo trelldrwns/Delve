@@ -281,7 +281,7 @@ export function Dock({ open, onOpenChange }: Props) {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && mode === 'ask' && query.trim()) setAsked(query.trim())
                 }}
-                className={`bg-transparent p-0 text-[16px] text-text outline-none placeholder:text-faint ${
+                className={`bg-transparent p-0 text-[16px] text-text outline-none placeholder:text-muted ${
                   open ? 'min-w-0 flex-1' : 'pointer-events-none w-0 opacity-0'
                 }`}
               />

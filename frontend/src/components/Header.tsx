@@ -58,12 +58,15 @@ export function Header() {
           </Link>
           <Link
             to={me ? `/u/${me.handle}` : '/settings'}
-            aria-label="Your profile"
             className="grid size-11 place-items-center rounded-full"
           >
-            <span className="grid size-8 place-items-center rounded-full bg-surface-2 type-meta font-medium text-muted">
+            <span
+              aria-hidden
+              className="grid size-8 place-items-center rounded-full bg-surface-2 type-meta font-medium text-muted"
+            >
               {initials(me?.name ?? '')}
             </span>
+            <span className="sr-only">Your profile</span>
           </Link>
         </div>
       </div>

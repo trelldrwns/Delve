@@ -236,7 +236,7 @@ function Sketches({ rows }: { rows: Record<string, unknown>[] }) {
   if (!rows.length)
     return <p className="type-meta text-muted">Run `make eval EVAL=spikes` to fill this panel.</p>
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0}>
       <table className="w-full text-left type-meta">
         <thead>
           <tr className="text-muted">

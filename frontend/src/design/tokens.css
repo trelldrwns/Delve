@@ -10,7 +10,7 @@
   --text-muted: #6b6b66;
   --text-faint: #9a9a94;
   --gold: #ac8500;
-  --gold-text: #8a6a00;
+  --gold-text: #806200; /* 4.9:1 on gold-soft over bg (AA at 11px) */
   --gold-soft: rgba(172, 133, 0, 0.1);
   --on-gold: #0c0c0b;
   --danger: #b42318;

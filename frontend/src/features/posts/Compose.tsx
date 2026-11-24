@@ -192,7 +192,7 @@ function ComposeSheet({
             placeholder="Your question, in one line"
             maxLength={200}
             aria-label="Question title"
-            className="h-12 w-full rounded-xl bg-surface-2 px-4 text-[16px] font-semibold placeholder:font-normal placeholder:text-faint"
+            className="h-12 w-full rounded-xl bg-surface-2 px-4 text-[16px] font-semibold placeholder:font-normal placeholder:text-muted"
           />
         )}
         <textarea
@@ -212,9 +212,9 @@ function ComposeSheet({
           aria-label="Post body (Markdown)"
           rows={4}
           maxLength={20000}
-          className="w-full resize-none rounded-xl bg-surface-2 px-4 py-3 text-[16px] leading-6 placeholder:text-faint"
+          className="w-full resize-none rounded-xl bg-surface-2 px-4 py-3 text-[16px] leading-6 placeholder:text-muted"
         />
-        <p className="-mt-2 type-meta text-faint">
+        <p className="-mt-2 type-meta text-muted">
           Markdown works: **bold**, _italic_, lists, links.
         </p>
 
@@ -238,7 +238,7 @@ function ComposeSheet({
                 }
                 placeholder={tags.length ? 'Add topic' : 'Add 1–5 topics'}
                 aria-label="Search topics"
-                className="h-9 min-w-32 flex-1 rounded-lg bg-surface-2 px-3 text-[16px] placeholder:text-faint lg:text-[14px]"
+                className="h-9 min-w-32 flex-1 rounded-lg bg-surface-2 px-3 text-[16px] placeholder:text-muted lg:text-[14px]"
               />
             )}
           </div>
@@ -333,7 +333,7 @@ export function AttachPicker({
             onChange={(e) => setInput(e.target.value)}
             placeholder="Paste a DOI, arXiv ID or link"
             aria-label="DOI, arXiv ID or link"
-            className="min-w-0 flex-1 bg-transparent text-[16px] placeholder:text-faint lg:text-[14px]"
+            className="min-w-0 flex-1 bg-transparent text-[16px] placeholder:text-muted lg:text-[14px]"
           />
         </label>
         <Button variant="secondary" className="!h-11" loading={resolve.isPending} type="submit">

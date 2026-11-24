@@ -152,7 +152,8 @@ function CommentNode({ node, depth, ...p }: NodeProps) {
     <div className={depth === 0 ? 'border-b border-hairline py-3' : 'pt-3'}>
       <div className="flex gap-3">
         <div className="flex flex-col items-center">
-          <Link to={`/u/${node.author.handle}`} aria-label={node.author.name}>
+          {/* duplicate of the name link: out of the tab order and hidden from screen readers */}
+          <Link to={`/u/${node.author.handle}`} tabIndex={-1} aria-hidden>
             <Avatar
               name={node.author.name}
               url={node.author.avatar_url}
@@ -292,7 +293,7 @@ function ReplyComposer({
             onKeyDown={(e) => {
               if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) send()
             }}
-            className="max-h-40 min-h-11 flex-1 resize-none rounded-xl bg-surface-2 px-4 py-2.5 text-[16px] leading-6 placeholder:text-faint"
+            className="max-h-40 min-h-11 flex-1 resize-none rounded-xl bg-surface-2 px-4 py-2.5 text-[16px] leading-6 placeholder:text-muted"
           />
           <Button
             type="submit"

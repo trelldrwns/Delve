@@ -43,7 +43,7 @@ export function EvaluationPage() {
                       </span>
                     }
                   >
-                    <div className="overflow-x-auto">
+                    <div className="overflow-x-auto" tabIndex={0}>
                       <table className="w-full text-left type-meta">
                         <thead className="text-muted">
                           <tr>

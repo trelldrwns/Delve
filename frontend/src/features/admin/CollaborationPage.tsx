@@ -59,11 +59,13 @@ export function CollaborationPage() {
 function Matrix({ data }: { data: S['CollaborationOut'] }) {
   const max = Math.max(1, ...data.matrix.flat())
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0}>
       <table className="border-separate border-spacing-1">
         <thead>
           <tr>
-            <th />
+            <th>
+              <span className="sr-only">From school</span>
+            </th>
             {data.schools.map((s) => (
               <th key={s.id} scope="col" className="w-14 type-micro font-normal text-muted">
                 {short(s.name)}
@@ -80,12 +82,11 @@ function Matrix({ data }: { data: S['CollaborationOut'] }) {
                 </Link>
               </th>
               {data.matrix[i].map((v, j) => {
-                const strong = v / max > 0.55
                 return (
                   <td
                     key={j}
                     title={`${short(s.name)} → ${short(data.schools[j].name)}: ${v}`}
-                    className={`h-12 min-w-12 rounded-lg text-center font-mono text-[12px] tabular-nums ${strong ? 'text-on-gold' : 'text-text'} ${i === j ? 'outline outline-1 outline-hairline' : ''}`}
+                    className={`h-12 min-w-12 rounded-lg text-center font-mono text-[12px] tabular-nums ${i === j ? 'outline outline-1 outline-hairline' : ''}`}
                     style={heat(v, max)}
                   >
                     {compact(v)}
@@ -131,13 +132,17 @@ function CommunityMap({ data }: { data: S['CollaborationOut'] }) {
     }
   }, [data])
   const comm = new Map(data.nodes.map((n) => [n.id, n.community]))
+  // DOM order = Tab order: community by community, most central member first
+  const byCommunity = [...data.nodes].sort(
+    (a, b) => (a.community ?? -1) - (b.community ?? -1) || (b.pagerank ?? 0) - (a.pagerank ?? 0),
+  )
   return (
     <div>
       <svg
         viewBox="0 0 600 420"
         className="h-auto w-full"
-        role="img"
-        aria-label="Member community map"
+        role="group"
+        aria-label="Member community map: Tab through members by community, Enter opens one"
       >
         <g>
           {data.edges.map((e) => {
@@ -159,10 +164,12 @@ function CommunityMap({ data }: { data: S['CollaborationOut'] }) {
             )
           })}
         </g>
-        {data.nodes.map((n) => {
+        {byCommunity.map((n) => {
           const p = pos.get(n.id)
           if (!p) return null
           const on = focus !== null && n.community === focus
+          const open = () =>
+            navigate(drillHref({ school: n.school_slug ?? undefined, member: n.handle }))
           return (
             <circle
               key={n.id}
@@ -173,11 +180,17 @@ function CommunityMap({ data }: { data: S['CollaborationOut'] }) {
               stroke="var(--surface)"
               strokeWidth={1}
               className="cursor-pointer"
+              tabIndex={0}
+              role="link"
+              aria-label={`${n.name}, ${n.school ?? 'no school'}, community ${n.community}`}
               onMouseEnter={() => setFocus(n.community ?? null)}
               onMouseLeave={() => setFocus(null)}
-              onClick={() =>
-                navigate(drillHref({ school: n.school_slug ?? undefined, member: n.handle }))
-              }
+              onFocus={() => setFocus(n.community ?? null)}
+              onBlur={() => setFocus(null)}
+              onClick={open}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') open()
+              }}
             >
               <title>{`${n.name} (@${n.handle}) · ${n.school ?? 'no school'} · community ${n.community}`}</title>
             </circle>
@@ -185,8 +198,8 @@ function CommunityMap({ data }: { data: S['CollaborationOut'] }) {
         })}
       </svg>
       <p className="mt-2 type-meta text-muted">
-        Node size is member PageRank; shade is the community. Hover a member to light up their
-        community.
+        Node size is member PageRank; shade is the community. Hover or focus a member to light up
+        their community.
       </p>
     </div>
   )

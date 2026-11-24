@@ -72,7 +72,7 @@ export function PipelinePage() {
                 title="Runs"
                 sub="Newest first; ingestion sources and job:<name> rows from make jobs"
               >
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto" tabIndex={0}>
                   <table className="w-full text-left type-meta">
                     <thead className="text-muted">
                       <tr>

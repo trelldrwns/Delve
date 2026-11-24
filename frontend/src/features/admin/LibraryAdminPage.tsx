@@ -120,7 +120,7 @@ function PaperList({
     <ol className="divide-y divide-hairline">
       {papers.map((p, i) => (
         <li key={p.id} className="flex gap-3 py-2.5">
-          <span className="w-5 shrink-0 pt-0.5 font-mono text-[12px] tabular-nums text-faint">
+          <span className="w-5 shrink-0 pt-0.5 font-mono text-[12px] tabular-nums text-muted">
             {i + 1}
           </span>
           <div className="min-w-0">

@@ -14,7 +14,7 @@ export function TextField({
       <input
         id={id}
         {...props}
-        className="h-12 w-full rounded-xl bg-surface-2 px-4 text-[16px] text-text placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        className="h-12 w-full rounded-xl bg-surface-2 px-4 text-[16px] text-text placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       />
     </div>
   )
