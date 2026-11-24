@@ -133,8 +133,8 @@
 | Search: Papers | MRR / Recall@10 / Recall@50 | Dense: 0.867 / 0.447 / 0.858 | Weighted RRF: 0.850 / 0.436 / 0.881 | BM25 adds recall@50 |
 | Search: Library | nDCG@10 | Dense: 0.720 | Weighted RRF: 0.701 · tuned PR+prior: 0.680 | dev-tuned boosts didn't transfer |
 | Search | Latency p50 / p95 | – | 44 / 50 ms | all four panels, in-process |
-| Dedup | F1 (P / R) | Exact title: 0.208 (0.14 / 0.44) | MinHash+LSH+verify J≥0.7: 0.866 (0.76 / 1.00) | best J≥0.8: 0.883; 80/80 incl. exact IDs; most FPs are real OpenAlex dup records |
-| Author linking | Pairwise F1 | Exact name: 0.624 | Rule: 0.992 · LogReg: 0.992 | homonym traps kept apart: 15/15 (exact name 0/15) |
+| Dedup | F1 (P / R) | Exact title: 0.214 (0.14 / 0.44) | MinHash+LSH+verify J≥0.7: 0.855 (0.77 / 0.96) | best J≥0.8: 0.872; 77/80 incl. exact IDs; re-run 24-11 after `make synth` on the current corpus |
+| Author linking | Pairwise F1 | Exact name: 0.552 | Rule: 0.932 · LogReg: 0.963 | homonym traps kept apart: 15/15 (exact name 0/15); LogReg now ahead of the rule (re-run 24-11) |
 | Graphs | nodes / edges | – | citation 2,690 / 5,732 · member 121 / 4,014 | 9 Louvain communities |
 | Recommendations | Hit@10 / nDCG@10 | Random: 0.011 / 0.002 · Global popularity: 0.078 / 0.016 · Topic popularity: 0.400 / 0.102 · Rules: 0.156 / 0.043 | Blend: 0.356 / 0.105 | 90 test members, 268 held-out saves (last 4 weeks); coverage 0.096, ILD 0.794; LOO blend 0.164 vs popularity 0.091 |
 | Recommendations: cold start | Hit@10 at 0/1/3/5 saves | Global popularity: 0.092 at every size | Blend: 0.262 / 0.323 / 0.292 / 0.354 | same 65 members, history cut to the latest k saves |
@@ -237,4 +237,5 @@
 | 24-11 | Recs eval: time split (validation = weeks −8..−4, test = last 4 weeks), synthetic saves only | Real dev-account saves made the window end today instead of 15-11; synthetic-only keeps `make eval` reproducible |
 | 24-11 | People recs exclude members already followed (onboarding suggestions too) | MAIN_PROMPT §8.5; phase 4 test updated |
 | 24-11 | Topic popularity alone beats the blend on Hit@10 (0.400 vs 0.356); the blend wins nDCG@10 (0.105 vs 0.102), coverage and the cold-start curve | Synthetic saves are drawn Zipf-within-topic, which is exactly the popularity scorer; reported as a limitation |
+| 24-11 | Re-synth on the current dev corpus changed the planted set; dedup and author results re-run (F1 0.866 → 0.855, rule 0.992 → 0.932) | Synth is seeded but reads the corpus, which held one extra merge from the old 0.5 threshold. Final numbers come from the clean `reset-demo` + `make eval` in phases 10–11 |
 

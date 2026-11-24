@@ -1,71 +1,71 @@
 {
   "meta": {
-    "git_sha": "903216f",
+    "git_sha": "7fa45a1",
     "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
     "seed": 42,
-    "timestamp": "2026-11-24T03:47:52+00:00"
+    "timestamp": "2026-11-24T07:43:29+00:00"
   },
   "table": [
     {
       "method": "Exact normalised title (baseline)",
-      "precision": 0.136,
+      "precision": 0.142,
       "recall": 0.441,
-      "f1": 0.208,
+      "f1": 0.214,
       "recall_all_80": 0.525,
-      "pairs": 213
+      "pairs": 212
     },
     {
       "method": "MinHash+LSH, no verification (J\u22650.7)",
-      "precision": 0.66,
-      "recall": 1.0,
-      "f1": 0.795,
-      "recall_all_80": 1.0,
-      "pairs": 103
+      "precision": 0.663,
+      "recall": 0.985,
+      "f1": 0.793,
+      "recall_all_80": 0.988,
+      "pairs": 101
     },
     {
       "method": "MinHash+LSH + verify (production, J\u22650.7)",
-      "precision": 0.764,
-      "recall": 1.0,
-      "f1": 0.866,
-      "recall_all_80": 1.0,
-      "pairs": 89
+      "precision": 0.774,
+      "recall": 0.956,
+      "f1": 0.855,
+      "recall_all_80": 0.963,
+      "pairs": 84
     },
     {
       "method": "MinHash+LSH + verify (best F1, J\u22650.8)",
-      "precision": 0.791,
-      "recall": 1.0,
-      "f1": 0.883,
-      "recall_all_80": 1.0,
-      "pairs": 86
+      "precision": 0.802,
+      "recall": 0.956,
+      "f1": 0.872,
+      "recall_all_80": 0.963,
+      "pairs": 81
     }
   ],
   "planted_near_duplicates": 68,
   "planted_exact_id": 12,
-  "candidates_from_lsh": 106,
+  "candidates_from_lsh": 107,
   "sweep": {
     "0.3": {
-      "precision": 0.7555555555555555,
-      "recall": 1.0,
-      "f1": 0.8607594936708861,
-      "recall_all_80": 1.0,
-      "pairs": 90,
-      "true_pairs": 68,
-      "found": 68,
+      "precision": 0.7647058823529411,
+      "recall": 0.9558823529411765,
+      "f1": 0.849673202614379,
+      "recall_all_80": 0.9625,
+      "pairs": 85,
+      "true_pairs": 65,
+      "found": 65,
       "by_variant": {
         "casing_punct": [
-          16,
+          15,
           16
         ],
         "subtitle_added": [
-          22,
-          22
+          21,
+          21
         ],
         "subtitle_dropped": [
-          2,
-          2
+          3,
+          3
         ],
         "preprint_title": [
-          14,
+          12,
           14
         ],
         "missing_doi": [
@@ -75,28 +75,28 @@
       }
     },
     "0.4": {
-      "precision": 0.7555555555555555,
-      "recall": 1.0,
-      "f1": 0.8607594936708861,
-      "recall_all_80": 1.0,
-      "pairs": 90,
-      "true_pairs": 68,
-      "found": 68,
+      "precision": 0.7647058823529411,
+      "recall": 0.9558823529411765,
+      "f1": 0.849673202614379,
+      "recall_all_80": 0.9625,
+      "pairs": 85,
+      "true_pairs": 65,
+      "found": 65,
       "by_variant": {
         "casing_punct": [
-          16,
+          15,
           16
         ],
         "subtitle_added": [
-          22,
-          22
+          21,
+          21
         ],
         "subtitle_dropped": [
-          2,
-          2
+          3,
+          3
         ],
         "preprint_title": [
-          14,
+          12,
           14
         ],
         "missing_doi": [
@@ -106,28 +106,28 @@
       }
     },
     "0.5": {
-      "precision": 0.7555555555555555,
-      "recall": 1.0,
-      "f1": 0.8607594936708861,
-      "recall_all_80": 1.0,
-      "pairs": 90,
-      "true_pairs": 68,
-      "found": 68,
+      "precision": 0.7647058823529411,
+      "recall": 0.9558823529411765,
+      "f1": 0.849673202614379,
+      "recall_all_80": 0.9625,
+      "pairs": 85,
+      "true_pairs": 65,
+      "found": 65,
       "by_variant": {
         "casing_punct": [
-          16,
+          15,
           16
         ],
         "subtitle_added": [
-          22,
-          22
+          21,
+          21
         ],
         "subtitle_dropped": [
-          2,
-          2
+          3,
+          3
         ],
         "preprint_title": [
-          14,
+          12,
           14
         ],
         "missing_doi": [
@@ -137,28 +137,28 @@
       }
     },
     "0.6": {
-      "precision": 0.7555555555555555,
-      "recall": 1.0,
-      "f1": 0.8607594936708861,
-      "recall_all_80": 1.0,
-      "pairs": 90,
-      "true_pairs": 68,
-      "found": 68,
+      "precision": 0.7647058823529411,
+      "recall": 0.9558823529411765,
+      "f1": 0.849673202614379,
+      "recall_all_80": 0.9625,
+      "pairs": 85,
+      "true_pairs": 65,
+      "found": 65,
       "by_variant": {
         "casing_punct": [
-          16,
+          15,
           16
         ],
         "subtitle_added": [
-          22,
-          22
+          21,
+          21
         ],
         "subtitle_dropped": [
-          2,
-          2
+          3,
+          3
         ],
         "preprint_title": [
-          14,
+          12,
           14
         ],
         "missing_doi": [
@@ -168,28 +168,28 @@
       }
     },
     "0.7": {
-      "precision": 0.7640449438202247,
-      "recall": 1.0,
-      "f1": 0.8662420382165604,
-      "recall_all_80": 1.0,
-      "pairs": 89,
-      "true_pairs": 68,
-      "found": 68,
+      "precision": 0.7738095238095238,
+      "recall": 0.9558823529411765,
+      "f1": 0.8552631578947368,
+      "recall_all_80": 0.9625,
+      "pairs": 84,
+      "true_pairs": 65,
+      "found": 65,
       "by_variant": {
         "casing_punct": [
-          16,
+          15,
           16
         ],
         "subtitle_added": [
-          22,
-          22
+          21,
+          21
         ],
         "subtitle_dropped": [
-          2,
-          2
+          3,
+          3
         ],
         "preprint_title": [
-          14,
+          12,
           14
         ],
         "missing_doi": [
@@ -199,28 +199,28 @@
       }
     },
     "0.8": {
-      "precision": 0.7906976744186046,
-      "recall": 1.0,
-      "f1": 0.8831168831168831,
-      "recall_all_80": 1.0,
-      "pairs": 86,
-      "true_pairs": 68,
-      "found": 68,
+      "precision": 0.8024691358024691,
+      "recall": 0.9558823529411765,
+      "f1": 0.87248322147651,
+      "recall_all_80": 0.9625,
+      "pairs": 81,
+      "true_pairs": 65,
+      "found": 65,
       "by_variant": {
         "casing_punct": [
-          16,
+          15,
           16
         ],
         "subtitle_added": [
-          22,
-          22
+          21,
+          21
         ],
         "subtitle_dropped": [
-          2,
-          2
+          3,
+          3
         ],
         "preprint_title": [
-          14,
+          12,
           14
         ],
         "missing_doi": [
@@ -230,28 +230,28 @@
       }
     },
     "0.9": {
-      "precision": 0.7903225806451613,
-      "recall": 0.7205882352941176,
-      "f1": 0.7538461538461538,
-      "recall_all_80": 0.7625,
-      "pairs": 62,
-      "true_pairs": 49,
-      "found": 49,
+      "precision": 0.7818181818181819,
+      "recall": 0.6323529411764706,
+      "f1": 0.6991869918699187,
+      "recall_all_80": 0.6875,
+      "pairs": 55,
+      "true_pairs": 43,
+      "found": 43,
       "by_variant": {
         "casing_punct": [
-          16,
+          15,
           16
         ],
         "subtitle_added": [
-          7,
-          22
+          6,
+          21
         ],
         "subtitle_dropped": [
-          1,
-          2
+          0,
+          3
         ],
         "preprint_title": [
-          11,
+          8,
           14
         ],
         "missing_doi": [
@@ -261,25 +261,25 @@
       }
     },
     "0.95": {
-      "precision": 0.7391304347826086,
-      "recall": 0.5,
-      "f1": 0.5964912280701754,
-      "recall_all_80": 0.575,
-      "pairs": 46,
-      "true_pairs": 34,
-      "found": 34,
+      "precision": 0.75,
+      "recall": 0.4852941176470588,
+      "f1": 0.5892857142857142,
+      "recall_all_80": 0.5625,
+      "pairs": 44,
+      "true_pairs": 33,
+      "found": 33,
       "by_variant": {
         "casing_punct": [
-          16,
+          15,
           16
         ],
         "subtitle_added": [
           0,
-          22
+          21
         ],
         "subtitle_dropped": [
           0,
-          2
+          3
         ],
         "preprint_title": [
           4,
@@ -293,12 +293,12 @@
     }
   },
   "baseline": {
-    "precision": 0.13615023474178403,
+    "precision": 0.14150943396226415,
     "recall": 0.4411764705882353,
-    "f1": 0.20808419038507533,
+    "f1": 0.2142857142857143,
     "recall_all_80": 0.525,
-    "pairs": 213,
-    "true_pairs": 29,
+    "pairs": 212,
+    "true_pairs": 30,
     "found": 30,
     "by_variant": {
       "casing_punct": [
@@ -307,11 +307,11 @@
       ],
       "subtitle_added": [
         0,
-        22
+        21
       ],
       "subtitle_dropped": [
         0,
-        2
+        3
       ],
       "preprint_title": [
         0,
@@ -366,10 +366,6 @@
       [
         "Classification And Regression Trees",
         "Classification and Regression Trees."
-      ],
-      [
-        "EU Constitutional Law",
-        "EU Constitutional Law"
       ],
       [
         "Marketing Analytics",
@@ -624,6 +620,10 @@
         "Fintech, Regulatory Arbitrage, and the Rise of Shadow Banks"
       ],
       [
+        "the role of technology in mortgage lending",
+        "The Role of Technology in Mortgage Lending"
+      ],
+      [
         "The History of Science and the New Humanism",
         "The History of Science and the New Humanism"
       ],
@@ -710,14 +710,6 @@
       [
         "Constitutional law",
         "Constitutional Law"
-      ],
-      [
-        "The Role of Technology in Mortgage Lending",
-        "the role of technology in mortgage lending"
-      ],
-      [
-        "The Role of Technology in Mortgage Lending",
-        "The Role of Technology in Mortgage Lending"
       ],
       [
         "Organisational Behaviour",
@@ -1024,16 +1016,16 @@
         "Philosophy and Climate Science"
       ],
       [
-        "FUTURE OF PUBLIC POLICY EVALUATION IN THE MIDDLE EAST AND NORTH AFRICA REGION",
-        "Future of public policy evaluation in the Middle East and North Africa region"
-      ],
-      [
         "Marketing Anal\u00edtico / Marketing Analytics",
         "Marketing Anal\u00edtico / Marketing Analytics"
       ],
       [
         "Graph Theory and Its Applications",
         "Graph Theory and Its Applications"
+      ],
+      [
+        "Future of public policy evaluation in the Middle East and North Africa region",
+        "Future of public policy evaluation in the Middle East and North Africa region"
       ],
       [
         "The Future of Fintech",
@@ -1062,28 +1054,28 @@
     ]
   },
   "production": {
-    "precision": 0.7640449438202247,
-    "recall": 1.0,
-    "f1": 0.8662420382165604,
-    "recall_all_80": 1.0,
-    "pairs": 89,
-    "true_pairs": 68,
-    "found": 68,
+    "precision": 0.7738095238095238,
+    "recall": 0.9558823529411765,
+    "f1": 0.8552631578947368,
+    "recall_all_80": 0.9625,
+    "pairs": 84,
+    "true_pairs": 65,
+    "found": 65,
     "by_variant": {
       "casing_punct": [
-        16,
+        15,
         16
       ],
       "subtitle_added": [
-        22,
-        22
+        21,
+        21
       ],
       "subtitle_dropped": [
-        2,
-        2
+        3,
+        3
       ],
       "preprint_title": [
-        14,
+        12,
         14
       ],
       "missing_doi": [
@@ -1121,8 +1113,8 @@
         "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale"
       ],
       [
-        "THE CONCEPT OF \u2018THE OTHER\u2019 IN INDIAN PHILOSOPHY",
-        "THE CONCEPT OF \u2018THE OTHER\u2019 IN INDIAN PHILOSOPHY: An Empirical Study"
+        "The Physical Implementation of Quantum Computation: Methods and Applications",
+        "The Physical Implementation of Quantum Computation"
       ],
       [
         "THE CONCEPT OF \u2018THE OTHER\u2019 IN INDIAN PHILOSOPHY",
@@ -1167,14 +1159,6 @@
       [
         "Immunology",
         "Immunology"
-      ],
-      [
-        "FUTURE OF PUBLIC POLICY EVALUATION IN THE MIDDLE EAST AND NORTH AFRICA REGION",
-        "10 Future of public policy evaluation in the Middle East and North Africa region"
-      ],
-      [
-        "The Physical Implementation of Quantum Computation: A Survey",
-        "The Physical Implementation of Quantum Computation"
       ]
     ]
   }

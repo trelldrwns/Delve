@@ -1,6 +1,6 @@
 topic,start_day,duration_days,magnitude,shape,start_weekday,observed_ratio
-fintech,2026-07-12,2,8.0,step,Sun,7.64
-ai-governance,2026-08-11,5,5.0,step,Tue,10.75
-quantum-computing,2026-09-05,3,6.0,step,Sat,5.31
-genomics,2026-10-14,4,4.0,step,Wed,5.71
-climate-policy,2026-10-26,14,5.0,ramp,Mon,3.26
+fintech,2026-07-12,2,8.0,step,Sun,9.05
+ai-governance,2026-08-11,5,5.0,step,Tue,9.21
+quantum-computing,2026-09-05,3,6.0,step,Sat,6.32
+genomics,2026-10-14,4,4.0,step,Wed,6.78
+climate-policy,2026-10-26,14,5.0,ramp,Mon,5.73

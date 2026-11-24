@@ -1,81 +1,81 @@
 dup_paper_source_id,true_canonical_id,variant_type,dup_title,original_title
-user:synth-dup-001,openalex:W7126276386,casing_punct,FUTURE OF PUBLIC POLICY EVALUATION IN THE MIDDLE EAST AND NORTH AFRICA REGION,Future of public policy evaluation in the Middle East and North Africa region
+user:synth-dup-001,openalex:W7132688530,casing_punct,CONSTITUTIONAL LAW IN A NUTSHELL,Constitutional Law in a nutshell
 user:synth-dup-002,openalex:W2295107390,casing_punct,learning deep features for discriminative localization,Learning Deep Features for Discriminative Localization
 user:synth-dup-003,openalex:W1629802966,casing_punct,A New Quantum Ripple Carry Addition Circuit,A new quantum ripple-carry addition circuit
-user:synth-dup-004,openalex:W2970702027,casing_punct,digital cultural heritage meets digital humanities.,DIGITAL CULTURAL HERITAGE MEETS DIGITAL HUMANITIES
+user:synth-dup-004,openalex:W2970049541,casing_punct,CROSS-LINGUAL LANGUAGE MODEL PRETRAINING,Cross-lingual Language Model Pretraining
 user:synth-dup-005,openalex:W2943908192,casing_punct,the role of technology in mortgage lending,The Role of Technology in Mortgage Lending
-user:synth-dup-006,openalex:W2911526059,casing_punct,DEVELOPMENT ECONOMICS AS TRANSREGIONAL STUDIES.,Development economics as transregional studies
-user:synth-dup-007,openalex:W2657631929,casing_punct,METHODS FOR INTERPRETING AND UNDERSTANDING DEEP NEURAL NETWORKS,Methods for interpreting and understanding deep neural networks
+user:synth-dup-006,openalex:W2911526059,casing_punct,DEVELOPMENT ECONOMICS AS TRANSREGIONAL STUDIES,Development economics as transregional studies
+user:synth-dup-007,openalex:W2657631929,casing_punct,METHODS FOR INTERPRETING AND UNDERSTANDING DEEP NEURAL NETWORKS.,Methods for interpreting and understanding deep neural networks
 user:synth-dup-008,openalex:W2170815702,casing_punct,DO BEHAVIORAL BIASES AFFECT PRICES?.,Do Behavioral Biases Affect Prices?
-user:synth-dup-009,openalex:W4384920712,casing_punct,"Explainable Ai For Bioinformatics: Methods, Tools And Applications","Explainable AI for Bioinformatics: Methods, Tools and Applications"
-user:synth-dup-010,openalex:W2152240519,casing_punct,Non Abelian Anyons And Topological Quantum Computation,Non-Abelian anyons and topological quantum computation
-user:synth-dup-011,openalex:W4400058707,casing_punct,COMPUTER VISION IN SMART AGRICULTURE AND PRECISION FARMING: TECHNIQUES AND APPLICATIONS,Computer vision in smart agriculture and precision farming: Techniques and applications
-user:synth-dup-012,openalex:W3196583938,casing_punct,dendritic cells in cancer immunology,Dendritic cells in cancer immunology
+user:synth-dup-009,openalex:W4385323436,casing_punct,"Data Protection Law In Germany, The United States, And China","Data Protection Law in Germany, the United States, and China"
+user:synth-dup-010,openalex:W2152240519,casing_punct,NON-ABELIAN ANYONS AND TOPOLOGICAL QUANTUM COMPUTATION,Non-Abelian anyons and topological quantum computation
+user:synth-dup-011,openalex:W4400218544,casing_punct,Ai Enhanced Lifecycle Assessment Of Renewable Energy Systems,AI-Enhanced lifecycle assessment of renewable energy systems
+user:synth-dup-012,openalex:W3196583938,casing_punct,DENDRITIC CELLS IN CANCER IMMUNOLOGY,Dendritic cells in cancer immunology
 user:synth-dup-013,openalex:W1839815670,casing_punct,"PROBABILITY, STATISTICS, AND DECISION MAKING IN THE ATMOSPHERIC SCIENCES","Probability, Statistics, And Decision Making In The Atmospheric Sciences"
-user:synth-dup-014,openalex:W1806647190,casing_punct,THE SCORED SOCIETY: DUE PROCESS FOR AUTOMATED PREDICTIONS,The Scored Society: Due Process for Automated Predictions
+user:synth-dup-014,openalex:W1806647190,casing_punct,The Scored Society: Due Process For Automated Predictions,The Scored Society: Due Process for Automated Predictions
 user:synth-dup-015,openalex:W2161685427,casing_punct,a variational eigenvalue solver on a photonic quantum processor,A variational eigenvalue solver on a photonic quantum processor
-user:synth-dup-016,openalex:W2909889952,casing_punct,CLIMATE SCIENCE AND THE CITY,Climate science and the city
-user:synth-dup-017,openalex:W2921179598,subtitle_added,The Effect of Personality on Motivation and Organisational Behaviour: Extended Version,The Effect of Personality on Motivation and Organisational Behaviour
-user:synth-dup-018,openalex:W4301618979,subtitle_dropped,EU Constitutional Law,EU Constitutional Law: An Introduction
-user:synth-dup-019,openalex:W4402260412,subtitle_added,"Trust, trustworthiness and AI governance: A Survey","Trust, trustworthiness and AI governance"
-user:synth-dup-020,openalex:W1673310716,subtitle_added,A density-based algorithm for discovering clusters in large spatial Databases with Noise: Methods and Applications,A density-based algorithm for discovering clusters in large spatial Databases with Noise
-user:synth-dup-021,openalex:W4389268396,subtitle_added,A Text Book of MICROBIOLOGY: Methods and Applications,A Text Book of MICROBIOLOGY
-user:synth-dup-022,openalex:W2893513857,subtitle_added,Applied Mathematics versus Fluid Dynamics: A Survey,Applied Mathematics versus Fluid Dynamics
-user:synth-dup-023,openalex:W7162411508,subtitle_added,THE CONCEPT OF ‘THE OTHER’ IN INDIAN PHILOSOPHY: An Empirical Study,THE CONCEPT OF ‘THE OTHER’ IN INDIAN PHILOSOPHY
-user:synth-dup-024,openalex:W3195768645,subtitle_added,The Future of Marketing Analytics and Public Policy: An Empirical Study,The Future of Marketing Analytics and Public Policy
-user:synth-dup-025,openalex:W2910755239,subtitle_added,Decision support models in climate policy: Evidence from India,Decision support models in climate policy
+user:synth-dup-016,openalex:W2909889952,casing_punct,climate science and the city,Climate science and the city
+user:synth-dup-017,openalex:W2921179598,subtitle_added,The Effect of Personality on Motivation and Organisational Behaviour: An Empirical Study,The Effect of Personality on Motivation and Organisational Behaviour
+user:synth-dup-018,openalex:W4302307177,subtitle_added,Cognitive Neuroscience of Language: Methods and Applications,Cognitive Neuroscience of Language
+user:synth-dup-019,openalex:W4402592730,subtitle_dropped,A New Wave in Robotics,A New Wave in Robotics: Survey on Recent MmWave Radar Applications in Robotics
+user:synth-dup-020,openalex:W1673310716,subtitle_added,A density-based algorithm for discovering clusters in large spatial Databases with Noise: A Survey,A density-based algorithm for discovering clusters in large spatial Databases with Noise
+user:synth-dup-021,openalex:W4389752609,subtitle_added,Research collaboration in development economics: An Empirical Study,Research collaboration in development economics
+user:synth-dup-022,openalex:W2893513857,subtitle_added,Applied Mathematics versus Fluid Dynamics: Extended Version,Applied Mathematics versus Fluid Dynamics
+user:synth-dup-023,openalex:W7168411270,subtitle_added,The epistemology and politics of climate science: A Survey,The epistemology and politics of climate science
+user:synth-dup-024,openalex:W3195768645,subtitle_added,The Future of Marketing Analytics and Public Policy: A Survey,The Future of Marketing Analytics and Public Policy
+user:synth-dup-025,openalex:W2910755239,subtitle_added,Decision support models in climate policy: An Empirical Study,Decision support models in climate policy
 user:synth-dup-026,openalex:W4210997151,subtitle_dropped,The role of artificial intelligence in supply chain management,The role of artificial intelligence in supply chain management: mapping the territory
-user:synth-dup-027,openalex:W4399826948,subtitle_added,Data Protection Law and Emotion: Methods and Applications,Data Protection Law and Emotion
-user:synth-dup-028,openalex:W2971893337,subtitle_added,Machine learning applications in epilepsy: A Survey,Machine learning applications in epilepsy
-user:synth-dup-029,openalex:W1501095784,subtitle_added,Statistics for Corpus Linguistics: Extended Version,Statistics for Corpus Linguistics
-user:synth-dup-030,openalex:W2791711530,subtitle_added,Cultural Diversity and the Digital Humanities: An Empirical Study,Cultural Diversity and the Digital Humanities
-user:synth-dup-031,openalex:W3197594580,subtitle_added,Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy: Methods and Applications,Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy
-user:synth-dup-032,openalex:W3033208741,subtitle_added,"Fintech and Financial Stability Potential Influence of FinTech on Financial Stability, Risks and Benefits: A Survey","Fintech and Financial Stability Potential Influence of FinTech on Financial Stability, Risks and Benefits"
-user:synth-dup-033,openalex:W2788577999,subtitle_added,EU Data Protection Law: Methods and Applications,EU Data Protection Law
-user:synth-dup-034,openalex:W2907337795,subtitle_added,Synthetic glycolate metabolism pathways stimulate crop growth and productivity in the field: Evidence from India,Synthetic glycolate metabolism pathways stimulate crop growth and productivity in the field
-user:synth-dup-035,openalex:W3026866141,subtitle_added,The Mediation Effect of Personal Characteristics on Organisational Behaviour: Evidence from India,The Mediation Effect of Personal Characteristics on Organisational Behaviour
-user:synth-dup-036,openalex:W2158605123,subtitle_added,The Physical Implementation of Quantum Computation: A Survey,The Physical Implementation of Quantum Computation
-user:synth-dup-037,openalex:W3123868249,subtitle_added,"Sex, Drugs, and Bitcoin: How Much Illegal Activity Is Financed through Cryptocurrencies?: Evidence from India","Sex, Drugs, and Bitcoin: How Much Illegal Activity Is Financed through Cryptocurrencies?"
+user:synth-dup-027,openalex:W4400058707,subtitle_dropped,Computer vision in smart agriculture and precision farming,Computer vision in smart agriculture and precision farming: Techniques and applications
+user:synth-dup-028,openalex:W2971797472,subtitle_added,Hands-On Machine Learning with R: Methods and Applications,Hands-On Machine Learning with R
+user:synth-dup-029,openalex:W1501095784,subtitle_added,Statistics for Corpus Linguistics: A Survey,Statistics for Corpus Linguistics
+user:synth-dup-030,openalex:W2790991030,subtitle_added,Organisational Behaviour and Culture: An Empirical Study,Organisational Behaviour and Culture
+user:synth-dup-031,openalex:W3197594580,subtitle_added,Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy: An Empirical Study,Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy
+user:synth-dup-032,openalex:W3032388710,subtitle_added,Language (Technology) is Power: A Critical Survey of “Bias” in NLP: An Empirical Study,Language (Technology) is Power: A Critical Survey of “Bias” in NLP
+user:synth-dup-033,openalex:W2787993933,subtitle_added,The Role of Technology in Mortgage Lending: Methods and Applications,The Role of Technology in Mortgage Lending
+user:synth-dup-034,openalex:W2907337795,subtitle_added,Synthetic glycolate metabolism pathways stimulate crop growth and productivity in the field: A Survey,Synthetic glycolate metabolism pathways stimulate crop growth and productivity in the field
+user:synth-dup-035,openalex:W3025967151,subtitle_added,The Development of Fintech in Indonesia: Methods and Applications,The Development of Fintech in Indonesia
+user:synth-dup-036,openalex:W2158605123,subtitle_added,The Physical Implementation of Quantum Computation: Methods and Applications,The Physical Implementation of Quantum Computation
+user:synth-dup-037,openalex:W3123379013,subtitle_added,The Promises and Pitfalls of Robo-Advising: Evidence from India,The Promises and Pitfalls of Robo-Advising
 user:synth-dup-038,openalex:W2165698076,subtitle_added,A Survey on Transfer Learning: An Empirical Study,A Survey on Transfer Learning
-user:synth-dup-039,openalex:W3092216269,subtitle_added,"Functional Fibers and Fabrics for Soft Robotics, Wearables, and Human–Robot Interface: A Survey","Functional Fibers and Fabrics for Soft Robotics, Wearables, and Human–Robot Interface"
-user:synth-dup-040,openalex:W3040868865,subtitle_added,Internet of things and data mining: An application oriented survey: Evidence from India,Internet of things and data mining: An application oriented survey
-user:synth-dup-041,openalex:W4402966066,preprint_title,AI Governance: Challenge for Public Health,AI Governance: A Challenge for Public Health
-user:synth-dup-042,openalex:W2963310665,preprint_title,GLUE: A Multi-Task Benchmark and Analysis for Natural Language Understanding,GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding
-user:synth-dup-043,openalex:W2016725888,preprint_title,Survival of Blacks and Whites After a Diagnosis,Survival of Blacks and Whites After a Cancer Diagnosis
+user:synth-dup-039,openalex:W3089935969,subtitle_added,Explainable Robotics in Human-Robot Interactions: An Empirical Study,Explainable Robotics in Human-Robot Interactions
+user:synth-dup-040,openalex:W3040318838,subtitle_added,Computer Vision for Autonomous Vehicles: A Survey,Computer Vision for Autonomous Vehicles
+user:synth-dup-041,openalex:W4403596092,preprint_title,Open climate science brave climate science,Open climate science is brave climate science
+user:synth-dup-042,openalex:W2963214893,preprint_title,Spatio-Temporal Data Mining: A Survey Problems and Methods,Spatio-Temporal Data Mining: A Survey of Problems and Methods
+user:synth-dup-043,openalex:W2016725888,preprint_title,Survival of Blacks and Whites a Cancer Diagnosis,Survival of Blacks and Whites After a Cancer Diagnosis
 user:synth-dup-044,openalex:W4225634836,preprint_title,Research on EU Data Protection Law,Research Handbook on EU Data Protection Law
-user:synth-dup-045,openalex:W4372402667,preprint_title,Exploring a Whole Understanding of Public Evaluation,Exploring a Whole Understanding of Public Policy Evaluation
-user:synth-dup-046,openalex:W2529386894,preprint_title,Changes in the Cause of Death: Recent Patterns in Heart Disease and Cancer Mortality.,Changes in the Leading Cause of Death: Recent Patterns in Heart Disease and Cancer Mortality.
-user:synth-dup-047,openalex:W3122430554,preprint_title,On the Rise of – Credit Scoring using Digital Footprints,On the Rise of FinTechs – Credit Scoring using Digital Footprints
-user:synth-dup-048,openalex:W2136922672,preprint_title,A Fast Learning for Deep Belief Nets,A Fast Learning Algorithm for Deep Belief Nets
-user:synth-dup-049,openalex:W4386428736,preprint_title,Towards what is condensed matter physics?,What is condensed matter physics?
-user:synth-dup-050,openalex:W2987618183,preprint_title,Statistics Linguists: An Introduction Using R,Statistics for Linguists: An Introduction Using R
-user:synth-dup-051,openalex:W590610674,preprint_title,Towards applied Mathematics in Hydrogeology,Applied Mathematics in Hydrogeology
-user:synth-dup-052,openalex:W4410427082,preprint_title,Ethics of AI in Africa: Interrogating the of Ubuntu and AI governance initiatives,Ethics of AI in Africa: Interrogating the role of Ubuntu and AI governance initiatives
-user:synth-dup-053,openalex:W3094423068,preprint_title,Computational Science and the Study of Political Communication,Computational Social Science and the Study of Political Communication
-user:synth-dup-054,openalex:W4394643743,preprint_title,OR-Gym: A Reinforcement Learning for Operations Research Problems,OR-Gym: A Reinforcement Learning Library for Operations Research Problems
+user:synth-dup-045,openalex:W4377007642,preprint_title,Behavioural Finance and Stock Decisions,Behavioural Finance and Stock Investment Decisions
+user:synth-dup-046,openalex:W2530403180,preprint_title,Towards cONDENSED MATTER PHYSICS AND CHEMISTRY,CONDENSED MATTER PHYSICS AND CHEMISTRY
+user:synth-dup-047,openalex:W3120776677,preprint_title,AI-assistance for maintenance of renewable energy systems,AI-assistance for predictive maintenance of renewable energy systems
+user:synth-dup-048,openalex:W2136922672,preprint_title,A Fast Learning Algorithm Deep Belief Nets,A Fast Learning Algorithm for Deep Belief Nets
+user:synth-dup-049,openalex:W4386773252,preprint_title,Étatisme as Root of Development Economics,Étatisme as the Root of Development Economics
+user:synth-dup-050,openalex:W2987027131,preprint_title,A comprehensive review of Mining techniques in smart agriculture,A comprehensive review of Data Mining techniques in smart agriculture
+user:synth-dup-051,openalex:W639708223,preprint_title,Faster R-CNN: Towards Real-Time Object with Region Proposal Networks,Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks
+user:synth-dup-052,openalex:W4411667860,preprint_title,Enacting Protection Law in Nepal,Enacting Data Protection Law in Nepal
+user:synth-dup-053,openalex:W3094108931,preprint_title,Towards machine learning for precision medicine,Machine learning for precision medicine
+user:synth-dup-054,openalex:W4395100434,preprint_title,Towards overview of VLSI Design Flow,Overview of VLSI Design Flow
 user:synth-dup-055,openalex:W2886976772,missing_doi,Genomics in neurodevelopmental disorders: an avenue to personalized medicine,Genomics in neurodevelopmental disorders: an avenue to personalized medicine
 user:synth-dup-056,openalex:W2113459411,missing_doi,Learning Word Vectors for Sentiment Analysis,Learning Word Vectors for Sentiment Analysis
 user:synth-dup-057,openalex:W2029056003,missing_doi,CAPITAL ASSET PRICES: A THEORY OF MARKET EQUILIBRIUM UNDER CONDITIONS OF RISK*,CAPITAL ASSET PRICES: A THEORY OF MARKET EQUILIBRIUM UNDER CONDITIONS OF RISK*
-user:synth-dup-058,openalex:W7219974768,missing_doi,Spiritual Knowledge and Liberation in Indian Philosophy,Spiritual Knowledge and Liberation in Indian Philosophy
+user:synth-dup-058,openalex:W7221913692,missing_doi,Clustering in marketing analytics,Clustering in marketing analytics
 user:synth-dup-059,openalex:W2915720971,missing_doi,"Cancer statistics for Hispanics/Latinos, 2015","Cancer statistics for Hispanics/Latinos, 2015"
-user:synth-dup-060,openalex:W2982566197,missing_doi,Application of Operation Research in Government and Planning,Application of Operation Research in Government and Planning
+user:synth-dup-060,openalex:W2980790222,missing_doi,Magnetic Methods in Robotics,Magnetic Methods in Robotics
 user:synth-dup-061,openalex:W2141343472,missing_doi,Positionality: Reflecting on the Research Process,Positionality: Reflecting on the Research Process
 user:synth-dup-062,openalex:W2169870841,missing_doi,Dynamic partial-order reduction for model checking software,Dynamic partial-order reduction for model checking software
 user:synth-dup-063,openalex:W4220902003,missing_doi,BEHAVIOURAL FINANCE – A REVIEW PAPER,BEHAVIOURAL FINANCE – A REVIEW PAPER
-user:synth-dup-064,openalex:W7123272232,missing_doi,THE PLACE OF LINGUISTICS AND COGNITIVE LINGUISTICS IN MODERN LINGUISTICS,THE PLACE OF LINGUISTICS AND COGNITIVE LINGUISTICS IN MODERN LINGUISTICS
-user:synth-dup-065,openalex:W3100709371,missing_doi,Advancing Biosensors with Machine Learning,Advancing Biosensors with Machine Learning
-user:synth-dup-066,openalex:W2793653702,missing_doi,Fragments of History and Science,Fragments of History and Science
-user:synth-dup-067,openalex:W3110516501,missing_doi,Marketing Analytics Studie : Einsatz von Marketing Analytics und Artificial Intelligence in Schweizer Unternehmen,Marketing Analytics Studie : Einsatz von Marketing Analytics und Artificial Intelligence in Schweizer Unternehmen
-user:synth-dup-068,openalex:W3087855121,missing_doi,How Comprehensive Is Chinese Data Protection Law? A Systematisation of Chinese Data Protection Law from a European Perspective,How Comprehensive Is Chinese Data Protection Law? A Systematisation of Chinese Data Protection Law from a European Perspective
+user:synth-dup-064,openalex:W7125111038,missing_doi,Sparse Statistical Modeling in Condensed Matter Physics,Sparse Statistical Modeling in Condensed Matter Physics
+user:synth-dup-065,openalex:W3096567033,missing_doi,Microwaves in Quantum Computing,Microwaves in Quantum Computing
+user:synth-dup-066,openalex:W2793345127,missing_doi,Data Science: the impact of statistics,Data Science: the impact of statistics
+user:synth-dup-067,openalex:W3108673532,missing_doi,Supply Chain Management for Extreme Conditions: Research Opportunities,Supply Chain Management for Extreme Conditions: Research Opportunities
+user:synth-dup-068,openalex:W3086213141,missing_doi,FinTechs and the Market for Financial Analysis,FinTechs and the Market for Financial Analysis
 user:synth-dup-069,openalex:W2903516100,different_source_id,Validating quantum computers using randomized model circuits,Validating quantum computers using randomized model circuits
-user:synth-dup-070,openalex:W2963819344,different_source_id,Artificial intelligence and statistics,Artificial intelligence and statistics
-user:synth-dup-071,openalex:W7158781820,different_source_id,Data Protection Laws in Africa,Data Protection Laws in Africa
+user:synth-dup-070,openalex:W2963526187,different_source_id,Gender Bias in Coreference Resolution: Evaluation and Debiasing Methods,Gender Bias in Coreference Resolution: Evaluation and Debiasing Methods
+user:synth-dup-071,openalex:W7163825890,different_source_id,Optimization Techniques and Operation Research,Optimization Techniques and Operation Research
 user:synth-dup-072,openalex:W2118978333,different_source_id,Learning from Imbalanced Data,Learning from Imbalanced Data
-user:synth-dup-073,openalex:W4406376113,different_source_id,AI governance: a systematic literature review,AI governance: a systematic literature review
-user:synth-dup-074,openalex:W7122473333,different_source_id,AI and AI Governance,AI and AI Governance
-user:synth-dup-075,openalex:W2800297699,different_source_id,Recent advances in the management of lung cancer,Recent advances in the management of lung cancer
-user:synth-dup-076,openalex:W4365600402,different_source_id,Regulatory Markets: The Future of AI Governance,Regulatory Markets: The Future of AI Governance
-user:synth-dup-077,openalex:W2793891261,different_source_id,The power of process: State capacity and climate policy,The power of process: State capacity and climate policy
+user:synth-dup-073,openalex:W4406817136,different_source_id,Foundation models in bioinformatics,Foundation models in bioinformatics
+user:synth-dup-074,openalex:W7124960122,different_source_id,Economic Impact Assessment Agent for Public Policy Evaluation,Economic Impact Assessment Agent for Public Policy Evaluation
+user:synth-dup-075,openalex:W2799670133,different_source_id,Towards a Theory of Ecosystems,Towards a Theory of Ecosystems
+user:synth-dup-076,openalex:W4372259572,different_source_id,Model Checking Guided Testing for Distributed Systems,Model Checking Guided Testing for Distributed Systems
+user:synth-dup-077,openalex:W2793653702,different_source_id,Fragments of History and Science,Fragments of History and Science
 user:synth-dup-078,openalex:W4226334913,different_source_id,Computer Vision Techniques in Manufacturing,Computer Vision Techniques in Manufacturing
-user:synth-dup-079,openalex:W3123597155,different_source_id,Corporate Governance and Blockchains,Corporate Governance and Blockchains
-user:synth-dup-080,openalex:W2964523010,different_source_id,Literature review as a research methodology: An overview and guidelines,Literature review as a research methodology: An overview and guidelines
+user:synth-dup-079,openalex:W3122430554,different_source_id,On the Rise of FinTechs – Credit Scoring using Digital Footprints,On the Rise of FinTechs – Credit Scoring using Digital Footprints
+user:synth-dup-080,openalex:W2964199361,different_source_id,On the Properties of Neural Machine Translation: Encoder–Decoder Approaches,On the Properties of Neural Machine Translation: Encoder–Decoder Approaches

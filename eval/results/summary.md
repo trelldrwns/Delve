@@ -4,24 +4,24 @@ Regenerate with `make eval`.
 
 ## authors
 
-git `903216f` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:47:54+00:00
+git `7fa45a1` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T07:43:32+00:00
 
 | method | precision | recall | f1 | homonym traps kept apart (test) | homonym traps kept apart (all) |
 |---|---|---|---|---|---|
-| Exact normalised name (baseline) | 0.708 | 0.557 | 0.624 | 0/10 | 0/15 |
-| Threshold rule (production) | 1.000 | 0.984 | 0.992 | 10/10 | 15/15 |
-| Logistic regression | 1.000 | 0.984 | 0.992 | 10/10 | 15/15 |
+| Exact normalised name (baseline) | 0.696 | 0.457 | 0.552 | 0/10 | 0/15 |
+| Threshold rule (production) | 0.984 | 0.886 | 0.932 | 10/10 | 15/15 |
+| Logistic regression | 1.000 | 0.929 | 0.963 | 10/10 | 15/15 |
 
 ## dedup
 
-git `903216f` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T03:47:52+00:00
+git `7fa45a1` · corpus `7abd75f7f6bb` · seed 42 · 2026-11-24T07:43:29+00:00
 
 | method | precision | recall | f1 | recall_all_80 | pairs |
 |---|---|---|---|---|---|
-| Exact normalised title (baseline) | 0.136 | 0.441 | 0.208 | 0.525 | 213 |
-| MinHash+LSH, no verification (J≥0.7) | 0.660 | 1.000 | 0.795 | 1.000 | 103 |
-| MinHash+LSH + verify (production, J≥0.7) | 0.764 | 1.000 | 0.866 | 1.000 | 89 |
-| MinHash+LSH + verify (best F1, J≥0.8) | 0.791 | 1.000 | 0.883 | 1.000 | 86 |
+| Exact normalised title (baseline) | 0.142 | 0.441 | 0.214 | 0.525 | 212 |
+| MinHash+LSH, no verification (J≥0.7) | 0.663 | 0.985 | 0.793 | 0.988 | 101 |
+| MinHash+LSH + verify (production, J≥0.7) | 0.774 | 0.956 | 0.855 | 0.963 | 84 |
+| MinHash+LSH + verify (best F1, J≥0.8) | 0.802 | 0.956 | 0.872 | 0.963 | 81 |
 
 ## graph
 
