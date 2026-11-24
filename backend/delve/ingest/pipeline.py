@@ -21,6 +21,7 @@ from sqlalchemy.orm import Session
 
 from delve.core.settings import get_settings
 from delve.db.models import IngestRun, Paper, PaperSource
+from delve.dedup import authors, canonicalise
 from delve.ingest import load, silver, snapshot, state
 from delve.ingest.bronze import Store, bronze_objects, source_of
 from delve.ingest.load import Counts
@@ -95,22 +96,27 @@ def run(db: Session, store: Store, source: str, mode: str, fetch: Callable[[str]
 
 
 def finalize(db: Session, store: Store) -> dict:
-    """Corpus-wide passes after loading: citations, embeddings, chunks, topics, BM25 flag."""
+    """Corpus-wide passes after loading: near-duplicate merge, citations, embeddings, chunks,
+    topics, author entity resolution, BM25 flag."""
+    dedup = canonicalise.sweep(db)
     edges = load.rebuild_citations(db, silver.all_references(store))
     db.commit()
     embedded = load.embed_missing(db)
     chunks = load.chunk_missing(db)
     tagged = load.assign_topics(db)
+    people = authors.resolve(db, store)
     state.mark_bm25_dirty(db)
     db.commit()
     stats = state.corpus_stats(db)
     log.info(
         "corpus",
         extra={
+            "near_dup_merged": dedup["merged"],
             "new_edges": edges,
             "embedded": embedded,
             "new_chunks": chunks,
             "topic_tagged": tagged,
+            "author_clusters": people["authors"],
             **stats,
         },
     )

@@ -28,6 +28,8 @@ const MODES = [
 ] as const
 
 const KEEP_QUERY_MS = 60_000
+// outlives the dock (it unmounts on post pages), so Back from a result restores the query
+const kept = { query: '', mode: 'search' as SearchMode, asked: null as string | null, closedAt: 0 }
 
 type Props = { open: boolean; onOpenChange: (open: boolean) => void }
 
@@ -36,10 +38,9 @@ export function Dock({ open, onOpenChange }: Props) {
   const inputRef = useRef<HTMLInputElement>(null)
   const hideRef = useRef<HTMLDivElement>(null)
   const trapRef = useRef<HTMLDivElement>(null)
-  const closedAt = useRef(0)
-  const [query, setQuery] = useState('')
-  const [mode, setMode] = useState<SearchMode>('search')
-  const [asked, setAsked] = useState<string | null>(null)
+  const [query, setQuery] = useState(kept.query)
+  const [mode, setMode] = useState<SearchMode>(kept.mode)
+  const [asked, setAsked] = useState<string | null>(kept.asked)
   const desktop = useMediaQuery('(min-width: 1024px)')
   const reduced = useReducedMotion()
   const morph = reduced ? { duration: 0 } : spring.snappy
@@ -48,7 +49,7 @@ export function Dock({ open, onOpenChange }: Props) {
     // Must run synchronously inside the tap handler: this is what makes iOS open the keyboard.
     inputRef.current?.focus({ preventScroll: true })
     if (open) return
-    if (Date.now() - closedAt.current > KEEP_QUERY_MS) {
+    if (Date.now() - kept.closedAt > KEEP_QUERY_MS) {
       setQuery('')
       setAsked(null)
     }
@@ -75,9 +76,13 @@ export function Dock({ open, onOpenChange }: Props) {
       window.removeEventListener('popstate', onPop)
       root.style.overflow = ''
       input?.blur()
-      closedAt.current = Date.now()
+      kept.closedAt = Date.now()
     }
   }, [open, onOpenChange])
+
+  useEffect(() => {
+    Object.assign(kept, { query, mode, asked })
+  }, [query, mode, asked])
 
   // keyboard avoidance: CSS vars from visualViewport, written straight to the DOM (no re-render)
   useEffect(() => {

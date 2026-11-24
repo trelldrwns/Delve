@@ -37,6 +37,7 @@ from delve.db.models import (
     UserTopic,
 )
 from delve.db.repositories import school_by_slug
+from delve.search.embed import embed_user
 
 router = APIRouter(tags=["users"])
 
@@ -173,6 +174,8 @@ def update_me(body: ProfileIn, db: Db, me: CurrentUser) -> ProfileOut:
         me.links = links
     for k, v in fields.items():
         setattr(me, k, v.strip() if isinstance(v, str) else v)
+    if {"bio", "interests_text"} & fields.keys():
+        embed_user(db, me)
     db.commit()
     return profile(db, me, me)
 
@@ -366,5 +369,7 @@ def onboarding(body: OnboardingIn, request: Request, db: Db, me: CurrentUser) ->
             log_event(db, request, me, "follow", "user", uid, {"via": "onboarding"})
             notify(db, uid, "follow", me, "user", me.id)
     me.onboarded_at = me.onboarded_at or datetime.now(UTC)
+    db.flush()
+    embed_user(db, me)
     db.commit()
     return profile(db, me, me)

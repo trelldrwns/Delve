@@ -134,8 +134,12 @@ def test_seed_live_loads_dedups_and_links(env):
         assert w1.cited_by_count == 99  # max over sources
         assert w1.venue == "Journal of Machine Learning"  # OpenAlex outranks S2 for fields
 
-        # name-only arXiv author "Kumar, Anil" resolves to OpenAlex author A1
-        assert db.scalar(select(func.count()).select_from(Author)) == 3
+        # entity resolution: the arXiv "Anil Kumar" on W1001's own record joins OpenAlex A1 (and
+        # S2 9001 merges in); the lone arXiv "Kumar, Anil" on another paper, with no co-author or
+        # topic evidence, stays a separate author (a possible homonym)
+        assert db.scalar(select(func.count()).select_from(Author)) == 4
+        a1 = db.scalar(select(Author).where(Author.openalex_id == "A1"))
+        assert a1.s2_id == "9001"
 
         # one-hop expansion fetched the cited-but-missing work by ID
         assert any(

@@ -1,7 +1,18 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from delve.api import admin, auth, health, library, notifications, papers, posts, topics, users
+from delve.api import (
+    admin,
+    auth,
+    health,
+    library,
+    notifications,
+    papers,
+    posts,
+    search,
+    topics,
+    users,
+)
 from delve.core.errors import install_error_handlers
 from delve.core.logging import setup_logging
 from delve.core.settings import get_settings
@@ -29,6 +40,7 @@ def create_app() -> FastAPI:
         library.router,
         papers.router,
         notifications.router,
+        search.router,
     ):
         app.include_router(r, prefix="/api")
     return app

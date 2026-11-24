@@ -41,6 +41,26 @@ def _schema() -> None:
     command.upgrade(Config("alembic.ini"), "head")
 
 
+def fake_embed(texts: list[str]) -> list[list[float]]:
+    """Hash-based unit vectors: deterministic, and no 90 MB model load in tests."""
+    import hashlib
+
+    out = []
+    for t in texts:
+        d = hashlib.sha256(t.encode()).digest()
+        v = [(d[i % 32] - 127.5) / 127.5 for i in range(384)]
+        n = sum(x * x for x in v) ** 0.5
+        out.append([x / n for x in v])
+    return out
+
+
+@pytest.fixture(autouse=True)
+def _fake_embeddings(monkeypatch):
+    from delve.text import embeddings
+
+    monkeypatch.setattr(embeddings, "embed", fake_embed)
+
+
 @pytest.fixture(autouse=True)
 def _clean(_schema: None):
     from delve.core import ratelimit

@@ -190,14 +190,21 @@ def test_generate_is_complete_deterministic_and_clearable(world, tmp_path):
         # every synthetic member is flagged and uses the demo domain
         users = db.execute(select(User.email, User.is_synthetic)).all()
         assert all(e.endswith("@" + DOMAIN) and s for e, s in users)
-        # planted records went through ingestion: the exact-ID variant joined the real paper
-        merged = db.execute(
-            select(Paper.is_synthetic)
-            .join(PaperSource, PaperSource.paper_id == Paper.id)
-            .where(PaperSource.source == "user", PaperSource.source_id.like("synth-dup-%"))
-        ).scalars()
-        kinds = {d["dup_paper_source_id"]: d["variant_type"] for d in dups}
-        assert list(merged).count(False) == list(kinds.values()).count("different_source_id")
+        # planted records went through ingestion: the exact-ID variant joined the real paper at
+        # load, and the MinHash sweep in finalize merged the other variants into theirs
+        on_real = dict(
+            db.execute(
+                select(PaperSource.source_id, ~Paper.is_synthetic)
+                .join(Paper, Paper.id == PaperSource.paper_id)
+                .where(PaperSource.source == "user", PaperSource.source_id.like("synth-dup-%"))
+            ).all()
+        )
+        # the tiny test world has ~10-word abstracts, so only text-identical variants clear the
+        # LSH threshold here; the real corpus is measured by `python -m delve.eval dedup`
+        same_text = ("casing_punct", "missing_doi", "different_source_id")
+        for d in dups:
+            if d["variant_type"] in same_text:
+                assert on_real[d["dup_paper_source_id"].split(":", 1)[1]], d
         # time order holds and nothing lands after the window
         assert not db.scalar(
             text(

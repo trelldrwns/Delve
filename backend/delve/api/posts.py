@@ -41,6 +41,8 @@ from delve.db.models import (
     UserTopic,
     Vote,
 )
+from delve.search.embed import post_text
+from delve.text import embeddings
 
 router = APIRouter(tags=["posts"])
 
@@ -130,6 +132,7 @@ def create_post(body: PostIn, request: Request, db: Db, me: CurrentUser) -> Post
         title=(body.title or "").strip() or None,
         body=body.body.strip(),
     )
+    post.embedding = embeddings.embed([post_text(post)])[0]
     db.add(post)
     db.flush()
     db.add_all(PostTopic(post_id=post.id, topic_id=t) for t in topics)

@@ -721,6 +721,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search */
+        get: operations["search_api_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/search/click": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Search Click */
+        post: operations["search_click_api_search_click_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -743,6 +777,23 @@ export interface components {
              * Format: date-time
              */
             last_saved_at: string;
+        };
+        /** ClickIn */
+        ClickIn: {
+            /** Q */
+            q: string;
+            /**
+             * Panel
+             * @enum {string}
+             */
+            panel: "papers" | "library" | "people" | "posts";
+            /**
+             * Entity Id
+             * Format: uuid
+             */
+            entity_id: string;
+            /** Rank */
+            rank: number;
         };
         /** CollectionDetail */
         CollectionDetail: {
@@ -823,6 +874,29 @@ export interface components {
             upvote_count: number;
             /** Voted */
             voted: boolean;
+        };
+        /**
+         * Explain
+         * @description Why this result: each retriever's rank, the fused score and the boosts.
+         */
+        Explain: {
+            /** Bm25 Rank */
+            bm25_rank: number | null;
+            /** Dense Rank */
+            dense_rank: number | null;
+            /** Rrf */
+            rrf: number;
+            /** Boost */
+            boost: number;
+            /** Prior */
+            prior: number;
+            /** Final */
+            final: number;
+            /**
+             * Exact
+             * @default false
+             */
+            exact: boolean;
         };
         /** FollowOut */
         FollowOut: {
@@ -1006,6 +1080,16 @@ export interface components {
             /** Members */
             members: components["schemas"]["PersonOut"][];
         };
+        /** PaperHit */
+        PaperHit: {
+            paper: components["schemas"]["PaperCard"];
+            explain: components["schemas"]["Explain"];
+        };
+        /** PersonHit */
+        PersonHit: {
+            person: components["schemas"]["PersonOut"];
+            explain: components["schemas"]["Explain"];
+        };
         /** PersonOut */
         PersonOut: {
             user: components["schemas"]["UserBrief"];
@@ -1023,6 +1107,11 @@ export interface components {
             can_resolve: boolean;
             /** Can Delete */
             can_delete: boolean;
+        };
+        /** PostHit */
+        PostHit: {
+            post: components["schemas"]["PostOut"];
+            explain: components["schemas"]["Explain"];
         };
         /** PostIn */
         PostIn: {
@@ -1185,6 +1274,33 @@ export interface components {
             saved_at: string;
             /** Collection Ids */
             collection_ids: string[];
+        };
+        /** SearchOut */
+        SearchOut: {
+            /** Query */
+            query: string;
+            /**
+             * Papers
+             * @default []
+             */
+            papers: components["schemas"]["PaperHit"][];
+            /**
+             * Library
+             * @default []
+             */
+            library: components["schemas"]["PaperHit"][];
+            /**
+             * People
+             * @default []
+             */
+            people: components["schemas"]["PersonHit"][];
+            /**
+             * Posts
+             * @default []
+             */
+            posts: components["schemas"]["PostHit"][];
+            /** Took Ms */
+            took_ms: number;
         };
         /** SourceOut */
         SourceOut: {
@@ -2758,6 +2874,70 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UnreadOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_api_search_get: {
+        parameters: {
+            query: {
+                q: string;
+                panel?: "all" | "papers" | "library" | "people" | "posts";
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_click_api_search_click_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClickIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

@@ -10,6 +10,7 @@ from delve.core.logging import setup_logging
 from delve.db.session import SessionLocal
 from delve.ingest.bronze import get_store
 from delve.ingest.pipeline import ingest_incremental
+from delve.jobs.run import run_jobs
 
 log = logging.getLogger("delve.worker")
 HEARTBEAT_FILE = Path("/tmp/delve-worker-heartbeat")  # read by the compose healthcheck
@@ -21,10 +22,13 @@ def heartbeat() -> None:
 
 
 def ingest_nightly() -> None:
-    """Incremental ingestion; later phases chain embeddings -> BM25 -> dedup -> PageRank -> ..."""
+    """Incremental ingestion, then the downstream jobs (embeddings -> dedup -> authors ->
+    PageRank; later phases append recs, trends, spam, warehouse)."""
     try:
         with SessionLocal() as db:
-            ingest_incremental(db, get_store())
+            store = get_store()
+            ingest_incremental(db, store)
+            run_jobs(db, store=store)
     except Exception:  # keep the scheduler alive; the run row records the failure
         log.exception("nightly ingest failed")
 

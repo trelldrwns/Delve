@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { useState } from 'react'
-import { Outlet, useMatch } from 'react-router'
+import { Outlet, useLocation, useMatch } from 'react-router'
 import { Dock } from '../components/Dock'
 import { Header } from '../components/Header'
 import { dur, ease } from '../design/motion'
@@ -9,6 +9,14 @@ import { ComposeProvider } from '../features/posts/Compose'
 export function AppShell() {
   const [searchOpen, setSearchOpen] = useState(false)
   const onPost = useMatch('/post/:id') // the pinned reply composer replaces the dock here
+  const location = useLocation()
+  // Opening a result pushes a new history entry, so search closes behind it; Back returns to
+  // the entry search pushed when it opened (`delveSearch`), and search reopens there.
+  const [seenKey, setSeenKey] = useState(location.key)
+  if (seenKey !== location.key) {
+    setSeenKey(location.key)
+    setSearchOpen(Boolean(window.history.state?.delveSearch))
+  }
   return (
     <ComposeProvider>
       <motion.div

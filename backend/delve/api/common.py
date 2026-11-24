@@ -285,6 +285,7 @@ def log_event(
     entity_type: str | None = None,
     entity_id: uuid.UUID | None = None,
     meta: dict | None = None,
+    query: str | None = None,
 ) -> None:
     """Every create, view, save and vote lands in `events` (same table as the synthetic stream)."""
     db.add(
@@ -294,6 +295,7 @@ def log_event(
             type=type_,
             entity_type=entity_type,
             entity_id=entity_id,
+            query=query,
             meta=meta,
         )
     )
