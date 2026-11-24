@@ -2,13 +2,14 @@
 is_synthetic on every member-generated table, HNSW (cosine) on every embedding."""
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     BigInteger,
     Boolean,
+    Date,
     DateTime,
     Enum,
     Float,
@@ -394,8 +395,23 @@ class LlmCache(Timestamps, Base):
     response: Mapped[str] = mapped_column(Text)
 
 
+class TopicDaily(Timestamps, Base):
+    """Daily topic activity (IST days), rebuilt by the trends job; trending and charts read it."""
+
+    __tablename__ = "topic_daily"
+    topic_id: Mapped[uuid.UUID] = fk("topics.id", pk=True)
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    posts: Mapped[int] = mapped_column(Integer, server_default="0")
+    saves: Mapped[int] = mapped_column(Integer, server_default="0")
+    searches: Mapped[int] = mapped_column(Integer, server_default="0")
+    views: Mapped[int] = mapped_column(Integer, server_default="0")
+    total: Mapped[int] = mapped_column(Integer, server_default="0")
+    members: Mapped[int] = mapped_column(Integer, server_default="0")  # distinct; what alerts use
+
+
 class TrendAlert(Timestamps, Base):
     __tablename__ = "trend_alerts"
+    __table_args__ = (UniqueConstraint("topic_id", "day", "method"),)
     id: Mapped[uuid.UUID] = uuid_pk()
     topic_id: Mapped[uuid.UUID] = fk("topics.id")
     day: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
@@ -411,7 +427,10 @@ class TrendAlert(Timestamps, Base):
 
 class Flag(Timestamps, Base):
     __tablename__ = "flags"
-    __table_args__ = (Index("ix_flags_entity", "entity_type", "entity_id"),)
+    __table_args__ = (
+        Index("ix_flags_entity", "entity_type", "entity_id"),
+        UniqueConstraint("entity_type", "entity_id", "model"),
+    )
     id: Mapped[uuid.UUID] = uuid_pk()
     entity_type: Mapped[str] = mapped_column(pg_enum("flag_entity", ("user", "post", "comment")))
     entity_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True))

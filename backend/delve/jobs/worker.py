@@ -23,7 +23,7 @@ def heartbeat() -> None:
 
 def ingest_nightly() -> None:
     """Incremental ingestion, then the downstream jobs (embeddings -> dedup -> authors ->
-    PageRank -> recs; later phases append trends, spam, warehouse)."""
+    spam -> PageRank -> recs -> trends; phase 9 appends the warehouse)."""
     try:
         with SessionLocal() as db:
             store = get_store()

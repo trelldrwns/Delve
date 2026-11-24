@@ -236,8 +236,13 @@ function useTopics() {
 function BeforeTyping({ onPick }: { onPick: (text: string, mode: SearchMode) => void }) {
   const [recent, setRecent] = useState(readRecent)
   const topics = useTopics().data ?? []
-  // followed first, then the most followed; trending ones carry a gold spark (F7)
-  const chips = [...topics]
+  // trending (F7) first, highest score; then followed, then the most followed
+  const trending = topics
+    .filter((t) => t.trending)
+    .sort((a, b) => (b.trend_score ?? 0) - (a.trend_score ?? 0))
+    .slice(0, 5)
+  const chips = topics
+    .filter((t) => !t.trending)
     .sort((a, b) => Number(b.followed) - Number(a.followed) || b.followers - a.followers)
     .slice(0, 8)
   return (
@@ -267,12 +272,23 @@ function BeforeTyping({ onPick }: { onPick: (text: string, mode: SearchMode) => 
           </div>
         </Section>
       )}
+      {trending.length > 0 && (
+        <Section label="Trending">
+          <div className="flex flex-wrap gap-2">
+            {trending.map((t) => (
+              <Chip key={t.id} onClick={() => onPick(t.name, 'search')}>
+                <Sparkles size={14} className="text-gold" aria-hidden />
+                {t.name}
+              </Chip>
+            ))}
+          </div>
+        </Section>
+      )}
       {chips.length > 0 && (
         <Section label="Topics">
           <div className="flex flex-wrap gap-2">
             {chips.map((t) => (
               <Chip key={t.id} onClick={() => onPick(t.name, 'search')}>
-                {t.trending && <Sparkles size={14} className="text-gold" aria-label="Trending" />}
                 {t.name}
               </Chip>
             ))}

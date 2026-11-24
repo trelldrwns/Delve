@@ -42,6 +42,7 @@ from delve.db.models import (
     Vote,
 )
 from delve.search.embed import post_text
+from delve.spam import check as spam_check
 from delve.text import embeddings
 
 router = APIRouter(tags=["posts"])
@@ -126,6 +127,7 @@ def create_post(body: PostIn, request: Request, db: Db, me: CurrentUser) -> Post
     papers = list(dict.fromkeys(body.paper_ids))
     if len(set(db.scalars(select(Paper.id).where(Paper.id.in_(papers))))) != len(papers):
         raise ApiError(422, "One of the attached papers no longer exists.")
+    spam_check.rate(me.id)
     post = Post(
         author_id=me.id,
         type=body.type,
@@ -137,6 +139,7 @@ def create_post(body: PostIn, request: Request, db: Db, me: CurrentUser) -> Post
     db.flush()
     db.add_all(PostTopic(post_id=post.id, topic_id=t) for t in topics)
     db.add_all(PostAttachment(post_id=post.id, paper_id=p) for p in papers)
+    spam_check.duplicate(db, post)
     log_event(db, request, me, "post_create", "post", post.id, {"type": body.type})
     db.commit()
     return post_outs(db, [post], me)[0]

@@ -23,6 +23,8 @@ from delve.ingest.bronze import Store, get_store
 from delve.ingest.sources.base import redact
 from delve.recs import job as recs_job
 from delve.search import embed
+from delve.spam import job as spam_job
+from delve.trends import job as trends_job
 
 log = logging.getLogger("delve.jobs")
 
@@ -46,8 +48,10 @@ JOBS: dict[str, Callable[[Session, Store], dict]] = {
     "embeddings": _embeddings,
     "dedup": _dedup,
     "authors": authors.resolve,
+    "spam": spam_job.run,  # before PageRank: its spam guard reads the flags
     "pagerank": lambda db, store: pagerank.run(db),
     "recs": recs_job.run,
+    "trends": trends_job.run,
 }
 
 

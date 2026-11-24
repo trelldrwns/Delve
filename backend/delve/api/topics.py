@@ -1,7 +1,6 @@
 """Topics: list, page, follow, related papers and people, tag suggestions (F1, F2)."""
 
 import uuid
-from datetime import UTC, datetime, timedelta
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
@@ -12,8 +11,9 @@ from delve.api.common import PaperCard, TopicBrief, paper_cards
 from delve.api.users import PersonOut, suggest_people
 from delve.core.deps import CurrentUser, Db
 from delve.core.errors import ApiError
-from delve.db.models import FollowTopic, Paper, PaperTopic, School, Topic, TrendAlert
+from delve.db.models import FollowTopic, Paper, PaperTopic, School, Topic
 from delve.text import embeddings
+from delve.trends import job as trends_job
 
 router = APIRouter(prefix="/topics", tags=["topics"])
 
@@ -27,6 +27,7 @@ class TopicOut(BaseModel):
     followed: bool
     followers: int
     trending: bool
+    trend_score: float | None  # decayed 7-day activity / 28-day baseline, when trending
 
 
 class FollowTopicOut(BaseModel):
@@ -53,13 +54,7 @@ def topic_outs(db: Db, topics: list[Topic], me: CurrentUser) -> list[TopicOut]:
         .all()
     )
     mine = set(db.scalars(select(FollowTopic.topic_id).where(FollowTopic.user_id == me.id)))
-    # trending = an open spike alert in the last 7 days (alerts arrive in phase 7)
-    since = datetime.now(UTC) - timedelta(days=7)
-    hot = set(
-        db.scalars(
-            select(TrendAlert.topic_id).where(TrendAlert.day >= since, TrendAlert.status == "open")
-        )
-    )
+    hot = trends_job.current_trending(db)
     return [
         TopicOut(
             id=t.id,
@@ -70,9 +65,18 @@ def topic_outs(db: Db, topics: list[Topic], me: CurrentUser) -> list[TopicOut]:
             followed=t.id in mine,
             followers=followers.get(t.id, 0),
             trending=t.id in hot,
+            trend_score=hot.get(t.id),
         )
         for t in topics
     ]
+
+
+@router.get("/trending")
+def trending_topics(db: Db, me: CurrentUser) -> list[TopicOut]:
+    """Trending now, highest score first (F7)."""
+    hot = trends_job.current_trending(db)
+    topics = list(db.scalars(select(Topic).where(Topic.id.in_(hot))))
+    return sorted(topic_outs(db, topics, me), key=lambda t: -(t.trend_score or 0))
 
 
 @router.get("")

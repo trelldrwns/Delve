@@ -54,8 +54,12 @@ export function TopicPage() {
             {t.school}
             <span>· {plural(t.followers, 'follower')}</span>
             {t.trending && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-gold-soft px-1.5 py-0.5 type-micro text-gold-text">
+              <span
+                className="inline-flex items-center gap-1 rounded-md bg-gold-soft px-1.5 py-0.5 type-micro text-gold-text"
+                title="Activity this week compared with the four weeks before"
+              >
                 <Sparkles size={12} aria-hidden /> Trending
+                {t.trend_score != null && ` · ${t.trend_score.toFixed(1)}× usual`}
               </span>
             )}
           </p>

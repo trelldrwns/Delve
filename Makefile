@@ -52,7 +52,7 @@ corpus: ## corpus counts, citation edges and corpus hash
 synth: ## synthetic university + ground_truth/ + docs/report/figures/synth_*.png (SEED=42)
 	$(API) sh -c 'alembic upgrade head && python -m delve.synth --seed $(SEED)'
 
-jobs: ## downstream jobs: embeddings, dedup sweep, author resolution, PageRank (JOBS="pagerank" for one)
+jobs: ## downstream jobs: embeddings, dedup, authors, spam, PageRank, recs, trends (JOBS="trends" for one)
 	$(API) python -m delve.jobs $(JOBS)
 
 eval: ## every evaluation runner -> eval/results/*.json, summary.md/json, figures (EVAL="search" for one)

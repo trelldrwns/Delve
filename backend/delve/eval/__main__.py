@@ -4,7 +4,7 @@ from delve.core.logging import setup_logging
 from delve.db.session import SessionLocal
 from delve.ingest.bronze import get_store
 
-RUNNERS = ("search", "dedup", "authors", "graph", "recs")
+RUNNERS = ("search", "dedup", "authors", "graph", "recs", "spikes", "spam")
 
 if __name__ == "__main__":
     setup_logging()
