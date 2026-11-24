@@ -25,9 +25,10 @@ from delve.text import embeddings
 K = 50  # candidates per retriever
 DENSE_MIN_SIM = 0.2  # below this cosine a dense "match" is noise (MiniLM unrelated pairs ~0.0-0.15)
 CHECK_SECONDS = 15.0
-# PageRank weight for papers, chosen on the dev split by `python -m delve.eval search`
-LAMBDA_PAPERS = 0.005
-MU_LIBRARY = 0.005  # save-count prior weight in the Library panel (same tuning)
+# Weights chosen on the 20 dev queries by `python -m delve.eval search` (eval/results/search.json)
+DENSE_WEIGHT = 8.0  # dense list weight in RRF (BM25 = 1): dense ranks first, BM25 adds recall
+LAMBDA_PAPERS = 0.0  # PageRank weight, Papers panel (no dev gain >= 0.005, so off)
+LAMBDA_LIBRARY, MU_LIBRARY = 0.01, 0.01  # PageRank and save-count prior, Library panel
 LAMBDA_PEOPLE = 0.005  # member PageRank; no people relevance labels, so a small fixed weight
 AUTHOR_BOOST = 0.01  # a member linked to an author of a top paper result
 
@@ -132,8 +133,8 @@ def search_papers(db: Session, q: str, qvec: list[float], library: bool = False)
     bm25, dense = paper_candidates(db, q, qvec, library)
     pagerank, prior = paper_signals(db, set(bm25) | set(dense))
     if library:
-        return fuse(bm25, dense, pagerank, LAMBDA_PAPERS, prior, MU_LIBRARY)
-    return fuse(bm25, dense, pagerank, LAMBDA_PAPERS)
+        return fuse(bm25, dense, pagerank, LAMBDA_LIBRARY, prior, MU_LIBRARY, DENSE_WEIGHT)
+    return fuse(bm25, dense, pagerank, LAMBDA_PAPERS, dense_weight=DENSE_WEIGHT)
 
 
 # ---------- people and posts ----------

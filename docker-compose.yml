@@ -10,6 +10,7 @@ x-backend: &backend
     SNAPSHOT_DIR: /data/snapshots/seed_corpus
     GROUND_TRUTH_DIR: /ground_truth
     FIGURES_DIR: /figures
+    EVAL_DIR: /eval
   depends_on:
     db: { condition: service_healthy }
     minio-init: { condition: service_completed_successfully }
@@ -69,6 +70,7 @@ services:
       - ./data/snapshots:/data/snapshots
       - ./ground_truth:/ground_truth
       - ./docs/report/figures:/figures
+      - ./eval:/eval
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request,json,sys; sys.exit(json.load(urllib.request.urlopen('http://localhost:8000/api/health'))['status']!='ok')"]
       interval: 10s

@@ -1,4 +1,4 @@
-# Handover (after phase 4, 24-11-2026)
+# Handover (after phase 5, 24-11-2026)
 
 Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.md` and `PROGRESS.md`.
 
@@ -10,9 +10,10 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 | 1: Data model and auth | Done; verified by the user | `9419eb5` |
 | 2: Ingestion and seed corpus (F4) | Done | `11facfa` |
 | 3: Synthetic university and ground truth | Done | `51e0b5c` |
-| 4: Core social app (F1–F3) | Done | see `git log` (`phase 4: ...`) |
+| 4: Core social app (F1–F3) | Done | `ce7368a` |
+| 5: Search, dedup, author linking, PageRank (F5) | Done | see `git log` (`phase 5: ...`) |
 
-`make test` is green: 70 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
+`make test` is green: 83 pytest tests, ruff, tsc, ESLint, Prettier. Pre-commit hooks are installed and run on every commit.
 
 ## What exists
 
@@ -90,6 +91,18 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 - Front end: `features/{posts,library,papers,people,topics,notifications}/`, shared `components/{PostItem,PaperCard,PersonRow,TopicChip,Sheet,Tabs,Toast,InfiniteList,Markdown,Avatar}.tsx`, `lib/{format,cache}.ts`. Compose sheet is global (`ComposeProvider` in `AppShell`); the dock's + opens it. The dock is hidden on `/post/:id` (reply composer replaces it).
 - Screenshots: a hook now converts large JPEGs to AVIF too. Use `device_scale_factor=1`, JPEG quality ~55, viewport-only (no `full_page`) and they stay readable.
 - For phase 5: the search surface still uses `features/search/fakeData.ts`. `PaperCard`, `PersonRow` and `PostItem` are ready for its panels. For phase 6: `/feed` already merges `recs_cache` posts and `papers/{id}` reads `paper_also_saved`; the Library "For you" rail is not built yet.
+
+## Phase 5 status (24-11): done
+
+- Search: `search/{bm25,fusion,service,embed}.py`, router `api/search.py` (`GET /search`, `POST /search/click`). Weights in `search/service.py` come from `eval/results/search.json` (`production_matches_tuned` must be true).
+- Dedup: `dedup/minhash.py` + `canonicalise.sweep` (run in `pipeline.finalize` and `make jobs`). Author ER: `dedup/authors.py::resolve` (also in `finalize`). Shared name parsing/union-find: `dedup/names.py`.
+- Graphs: `graph/pagerank.py` writes `papers.pagerank`, `users.pagerank`, `users.community_id`.
+- Jobs: `make jobs [JOBS="pagerank"]` = embeddings (papers, posts, member interests) → dedup → authors → pagerank; the worker runs them after nightly ingest. Each writes an `ingest_runs` row with source `job:<name>`.
+- Eval: `make eval [EVAL="search"]` → `eval/results/{search,dedup,authors,graph}.json`, `summary.{md,json}`, `figures/`. Queries: `eval/datasets/queries.jsonl` (`python -m delve.eval build-queries`).
+- Front end: `components/SearchSurface.tsx` on `features/search/useSearch.ts`; `fakeData.ts` deleted. "Why this result?" in dev or after `/?demo=1`.
+- Cut: live federated search. Not built: typeahead `suggest`, desktop ↑/↓ in results.
+- For phase 6: `users.interest_embedding` is filled from bio + interests + topic names (`search/embed.py`); phase 6 profile vectors may replace it. `users.community_id` (Louvain) is ready for people recs. Tests share an autouse fake embedder in `conftest.py`.
+- Dev DB note: it was swept at the old verify threshold (0.5), so it holds one extra natural merge; `make seed && make synth` (or phase 10's `reset-demo`) rebuilds it at 0.7.
 
 ## TODO for the user: fill in `.env`
 

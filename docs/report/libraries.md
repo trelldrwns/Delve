@@ -27,6 +27,12 @@ Every library, service image and pretrained model used by Delve: what it does in
 | PyTorch (CPU wheel) | Runtime for the embedding model | The CPU-only wheel from download.pytorch.org avoids ~3 GB of CUDA libraries in the image |
 | NumPy | Topic assignment (paper vs topic-name cosine matrix); numeric work in later phases | The array library every ML package here already depends on; now a direct dependency |
 | Matplotlib | Report figures: synthetic-data sanity plots (`docs/report/figures/synth_*.png`), evaluation curves later | Standard static plotting for PNG figures in a written report; headless `Agg` backend |
+| bm25s + PyStemmer | BM25 (Lucene variant) indexes for the Papers, Library, People and Posts panels, with English stopwords and Snowball stemming | Pure-Python/NumPy, indexes 2.7k papers in well under a second, so the API keeps the indexes in memory and rebuilds them when rows change; no search server needed |
+| datasketch | MinHash (128 permutations) and LSH for near-duplicate papers | The standard MinHash/LSH implementation; picks bands × rows for a target Jaccard (14 × 9 for 0.7). Also needed for HyperLogLog in phase 7 |
+| rapidfuzz | Jaro-Winkler similarity between author names (entity resolution) | Fast C++ string metrics with a small API; MIT licence |
+| NetworkX | PageRank on the citation and member graphs; Louvain communities | Graphs here are small (2.7k / 121 nodes), so a pure-Python library is fast enough and easy to explain |
+| scikit-learn | Logistic regression for author matching (evaluation); Isolation Forest in phase 7 | The reference implementation of both; already a dependency of the stack |
+| SciPy | Average-rank percentiles for PageRank scores (`rankdata`) | Comes with scikit-learn; ties handled correctly |
 | pytest | Tests | Standard Python test stack |
 | ruff | Lint and format | One fast tool replaces flake8, isort and black |
 

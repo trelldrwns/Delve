@@ -18,7 +18,7 @@ from delve.dedup.names import UnionFind, norm
 
 NUM_PERM, SEED = 128, 1
 LSH_THRESHOLD = 0.7
-VERIFY_THRESHOLD = 0.5  # on the MinHash estimate; swept by the evaluation runner
+VERIFY_THRESHOLD = 0.7  # on the MinHash estimate = the LSH target; swept by `delve.eval dedup`
 TITLE_MIN = 0.7
 
 

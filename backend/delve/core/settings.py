@@ -35,6 +35,10 @@ class Settings(BaseSettings):
     ground_truth_dir: str = "../ground_truth"
     figures_dir: str = "../docs/report/figures"
 
+    # evaluation (phase 5+)
+    eval_dir: str = "../eval"
+    git_sha: str = ""  # passed in by `make eval` (containers have no .git)
+
     @property
     def secrets(self) -> list[str]:
         """Values that must never reach bronze metadata, logs or run errors."""

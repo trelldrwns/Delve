@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "git_sha": "2a6f84b",
+    "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+    "seed": 42,
+    "timestamp": "2026-11-24T03:45:12+00:00"
+  },
+  "table": [
+    {
+      "method": "Exact normalised name (baseline)",
+      "precision": 0.708,
+      "recall": 0.557,
+      "f1": 0.624,
+      "homonym traps kept apart (test)": "0/10",
+      "homonym traps kept apart (all)": "0/15"
+    },
+    {
+      "method": "Threshold rule (production)",
+      "precision": 1.0,
+      "recall": 0.984,
+      "f1": 0.992,
+      "homonym traps kept apart (test)": "10/10",
+      "homonym traps kept apart (all)": "15/15"
+    },
+    {
+      "method": "Logistic regression",
+      "precision": 1.0,
+      "recall": 0.984,
+      "f1": 0.992,
+      "homonym traps kept apart (test)": "10/10",
+      "homonym traps kept apart (all)": "15/15"
+    }
+  ],
+  "mentions": 14022,
+  "planted_mentions": 115,
+  "train_people": 57,
+  "test_people": 58,
+  "train_pairs": 132,
+  "test_pairs": 79,
+  "logreg": {
+    "features": [
+      "jw",
+      "initials",
+      "coauthor",
+      "topic",
+      "exact",
+      "full_given"
+    ],
+    "coef": [
+      0.531,
+      1.305,
+      1.453,
+      4.233,
+      -1.357,
+      0.737
+    ],
+    "intercept": -3.622
+  },
+  "details": {
+    "Exact normalised name (baseline)": {
+      "precision": 0.7083333333333334,
+      "recall": 0.5573770491803278,
+      "f1": 0.6238532110091743,
+      "tp": 34,
+      "fp": 14,
+      "fn": 27,
+      "traps_all": 0,
+      "traps_test": 0,
+      "n_traps_test": 10
+    },
+    "Threshold rule (production)": {
+      "precision": 1.0,
+      "recall": 0.9836065573770492,
+      "f1": 0.9917355371900827,
+      "tp": 60,
+      "fp": 0,
+      "fn": 1,
+      "traps_all": 15,
+      "traps_test": 10,
+      "n_traps_test": 10
+    },
+    "Logistic regression": {
+      "precision": 1.0,
+      "recall": 0.9836065573770492,
+      "f1": 0.9917355371900827,
+      "tp": 60,
+      "fp": 0,
+      "fn": 1,
+      "traps_all": 15,
+      "traps_test": 10,
+      "n_traps_test": 10
+    }
+  }
+}

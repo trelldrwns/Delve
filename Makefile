@@ -55,7 +55,10 @@ synth: ## synthetic university + ground_truth/ + docs/report/figures/synth_*.png
 jobs: ## downstream jobs: embeddings, dedup sweep, author resolution, PageRank (JOBS="pagerank" for one)
 	$(API) python -m delve.jobs $(JOBS)
 
-eval report-figures:
+eval: ## every evaluation runner -> eval/results/*.json, summary.md/json, figures (EVAL="search" for one)
+	$(COMPOSE) run --rm -e GIT_SHA=$$(git rev-parse --short HEAD) api python -m delve.eval $(EVAL)
+
+report-figures:
 	@echo "make $@: not built yet (see PROGRESS.md for the phase that adds it)"; exit 1
 
 reset-demo:

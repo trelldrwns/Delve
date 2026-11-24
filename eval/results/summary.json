@@ -1,0 +1,228 @@
+{
+  "authors": {
+    "meta": {
+      "git_sha": "2a6f84b",
+      "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+      "seed": 42,
+      "timestamp": "2026-11-24T03:45:12+00:00"
+    },
+    "table": [
+      {
+        "method": "Exact normalised name (baseline)",
+        "precision": 0.708,
+        "recall": 0.557,
+        "f1": 0.624,
+        "homonym traps kept apart (test)": "0/10",
+        "homonym traps kept apart (all)": "0/15"
+      },
+      {
+        "method": "Threshold rule (production)",
+        "precision": 1.0,
+        "recall": 0.984,
+        "f1": 0.992,
+        "homonym traps kept apart (test)": "10/10",
+        "homonym traps kept apart (all)": "15/15"
+      },
+      {
+        "method": "Logistic regression",
+        "precision": 1.0,
+        "recall": 0.984,
+        "f1": 0.992,
+        "homonym traps kept apart (test)": "10/10",
+        "homonym traps kept apart (all)": "15/15"
+      }
+    ]
+  },
+  "dedup": {
+    "meta": {
+      "git_sha": "2a6f84b",
+      "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+      "seed": 42,
+      "timestamp": "2026-11-24T03:45:10+00:00"
+    },
+    "table": [
+      {
+        "method": "Exact normalised title (baseline)",
+        "precision": 0.136,
+        "recall": 0.441,
+        "f1": 0.208,
+        "recall_all_80": 0.525,
+        "pairs": 213
+      },
+      {
+        "method": "MinHash+LSH, no verification (J\u22650.7)",
+        "precision": 0.66,
+        "recall": 1.0,
+        "f1": 0.795,
+        "recall_all_80": 1.0,
+        "pairs": 103
+      },
+      {
+        "method": "MinHash+LSH + verify (production, J\u22650.7)",
+        "precision": 0.764,
+        "recall": 1.0,
+        "f1": 0.866,
+        "recall_all_80": 1.0,
+        "pairs": 89
+      },
+      {
+        "method": "MinHash+LSH + verify (best F1, J\u22650.8)",
+        "precision": 0.791,
+        "recall": 1.0,
+        "f1": 0.883,
+        "recall_all_80": 1.0,
+        "pairs": 86
+      }
+    ]
+  },
+  "graph": {
+    "meta": {
+      "git_sha": "2a6f84b",
+      "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+      "seed": 42,
+      "timestamp": "2026-11-24T03:45:13+00:00"
+    },
+    "table": [
+      {
+        "graph": "Citation (papers)",
+        "nodes": 2690,
+        "edges": 5732,
+        "density": 0.000792,
+        "communities": null,
+        "top PageRank": "Quantum theory, the Church\u2013Turing principle and the universal quantum computer"
+      },
+      {
+        "graph": "Member",
+        "nodes": 121,
+        "edges": 4014,
+        "density": 0.276446,
+        "communities": 9,
+        "top PageRank": "kavyakaur"
+      }
+    ]
+  },
+  "search": {
+    "meta": {
+      "git_sha": "2a6f84b",
+      "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+      "seed": 42,
+      "timestamp": "2026-11-24T03:45:08+00:00"
+    },
+    "table": [
+      {
+        "panel": "Papers",
+        "method": "BM25 only",
+        "ndcg@10": 0.4494,
+        "mrr": 0.6311,
+        "recall@10": 0.3053,
+        "recall@50": 0.7534,
+        "queries": 30
+      },
+      {
+        "panel": "Papers",
+        "method": "Dense only",
+        "ndcg@10": 0.6546,
+        "mrr": 0.8672,
+        "recall@10": 0.4474,
+        "recall@50": 0.8582,
+        "queries": 30
+      },
+      {
+        "panel": "Papers",
+        "method": "Hybrid (RRF)",
+        "ndcg@10": 0.5576,
+        "mrr": 0.7023,
+        "recall@10": 0.3945,
+        "recall@50": 0.8755,
+        "queries": 30
+      },
+      {
+        "panel": "Papers",
+        "method": "Hybrid (weighted RRF, w=8.0)",
+        "ndcg@10": 0.6408,
+        "mrr": 0.8501,
+        "recall@10": 0.436,
+        "recall@50": 0.8814,
+        "queries": 30
+      },
+      {
+        "panel": "Papers",
+        "method": "Hybrid + PageRank (w=8.0, \u03bb=0.0)",
+        "ndcg@10": 0.6408,
+        "mrr": 0.8501,
+        "recall@10": 0.436,
+        "recall@50": 0.8814,
+        "queries": 30
+      },
+      {
+        "panel": "Papers",
+        "method": "Hybrid + PageRank (\u03bb=0.005, fixed)",
+        "ndcg@10": 0.6344,
+        "mrr": 0.8168,
+        "recall@10": 0.4372,
+        "recall@50": 0.8846,
+        "queries": 30
+      },
+      {
+        "panel": "Library",
+        "method": "BM25 only",
+        "ndcg@10": 0.5356,
+        "mrr": 0.6372,
+        "recall@10": 0.6032,
+        "recall@50": 0.8644,
+        "queries": 29
+      },
+      {
+        "panel": "Library",
+        "method": "Dense only",
+        "ndcg@10": 0.7203,
+        "mrr": 0.7885,
+        "recall@10": 0.8161,
+        "recall@50": 0.9721,
+        "queries": 29
+      },
+      {
+        "panel": "Library",
+        "method": "Hybrid (w=8.0)",
+        "ndcg@10": 0.7012,
+        "mrr": 0.7626,
+        "recall@10": 0.8056,
+        "recall@50": 0.9721,
+        "queries": 29
+      },
+      {
+        "panel": "Library",
+        "method": "+ PageRank (\u03bb=0.005)",
+        "ndcg@10": 0.6906,
+        "mrr": 0.754,
+        "recall@10": 0.8013,
+        "recall@50": 0.9721,
+        "queries": 29
+      },
+      {
+        "panel": "Library",
+        "method": "+ save prior (\u03bc=0.005)",
+        "ndcg@10": 0.699,
+        "mrr": 0.7626,
+        "recall@10": 0.8013,
+        "recall@50": 0.9721,
+        "queries": 29
+      },
+      {
+        "panel": "Library",
+        "method": "Tuned (\u03bb=0.01, \u03bc=0.01)",
+        "ndcg@10": 0.6803,
+        "mrr": 0.7368,
+        "recall@10": 0.8038,
+        "recall@50": 0.9721,
+        "queries": 29
+      },
+      {
+        "panel": "All four panels",
+        "method": "API latency (ms)",
+        "p50": 44.1,
+        "p95": 50.2
+      }
+    ]
+  }
+}
