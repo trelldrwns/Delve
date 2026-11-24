@@ -1,4 +1,4 @@
-# Handover (after phase 10, 24-11-2026)
+# Handover (phase 11 in progress, 25-11-2026)
 
 Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.md` and `PROGRESS.md`.
 
@@ -156,6 +156,28 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 - Accessibility: axe sweep script (Playwright + `axe-playwright-python`, run with `uv run --no-project --with ...`, not a project dependency) reported 0 violations on 17 pages × 2 themes. To sign in headless, mint an access token inside the api container with `delve.core.security.create_token` and set it as the `delve_access` cookie (tokens expire in minutes).
 - Motion: push slide in `AppShell`, `TabPanel` in `components/Tabs.tsx`. Reply composer is portalled.
 - Not built: see PROGRESS phase 10 notes (shared-element morphs, swipeable tabs, pull to refresh, new-posts pill, typeahead).
+
+## Phase 11 status (25-11): in progress
+
+Done:
+- `ingest` eval runner (`eval/ingest.py`) and tests.
+- Snapshot replay now loads only the manifest's keys (`snapshot.keys`), and `reset-demo` empties silver first (`f3286e5`). Before this, the dev MinIO leaked old live pulls into every reset.
+- Drafts: `docs/report/report.md` (all sections except §6, marked `<!-- EVAL -->`), `README.md`, `docs/demo-script.md`, `docs/demo-accounts.md`, `libraries.md` (LLMs + dev tools).
+
+The 25-11 eval results in `eval/results/` and `eval/datasets/rag_faithfulness.csv` are **uncommitted on purpose**: they came from the polluted DB. Leave them in the working tree. The re-run overwrites the results, and the CSV keeps grades for any answer that comes back identical.
+
+**Next session (26-11), in this order:**
+1. `make reset-demo` (the user agreed to run it on 26-11). `make corpus` must print hash `9cdeefcd…2c2a`, with 2,673 papers before synth.
+2. `git status ground_truth/`: synth on the clean corpus may change it again. Commit whatever it writes.
+3. `make eval` (about 35 min; about 60 Gemini calls, because the reset empties `llm_cache`). If Gemini 503s, run `make eval EVAL=rag` again; cached answers are reused.
+4. Check `production_matches_tuned` in `search.json`, `recs.json` and `rag.json`. If any is false, copy the tuned value into `search/service.py` (λ/μ), `recs/papers.py` (`WARM`) or `rag/retrieve.py` (`ABSTAIN_SIM`). Rebuild the image (`docker compose build api`) and re-run that runner.
+5. Grade the blank rows in `eval/datasets/rag_faithfulness.csv`: faithfulness 1–3 and supported citations, rater `claude (26-11; to be spot-checked)`. Read the full passages from `rag_chunks`; the `cited` column is truncated. Then run `make eval EVAL=rag` again to recompute from the cache.
+6. Write report §6 from `eval/results/summary.md`. Update the numbers quoted in report §1/§4, README "Expected values", `demo-script.md` and the PROGRESS results table (the Ingestion row is still empty).
+7. `make test`, commit the results, tick PROGRESS.
+
+The polluted 25-11 run gave the same picture as earlier phases: dedup F1 0.876, authors 0.982, recs blend Hit@10 0.393 vs topic popularity 0.416, spam IForest PR-AUC 0.917 vs rules 0.625, RAG Gemini 30/30. Expect similar, not identical, numbers.
+
+After phase 11: the user wants to discuss hosting Delve online.
 
 ## TODO for the user: fill in `.env`
 

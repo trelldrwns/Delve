@@ -67,3 +67,16 @@ Every library, service image and pretrained model used by Delve: what it does in
 | `cgr.dev/chainguard/minio` | S3-compatible object storage for bronze/silver | MinIO no longer publishes Docker Hub images; Chainguard builds it from source. Pinned by digest. |
 | `nginx:stable-alpine` | Serves the built SPA and proxies `/api` | Small, standard static server; SSE-friendly proxying |
 | `ollama/ollama` (optional profile) | Local LLM fallback for the research assistant | Keeps F8 working with no hosted key and no internet |
+
+## Language models
+
+| Model | What it does here | Why this one |
+|---|---|---|
+| `gemini-3.1-flash-lite` (Google, hosted) | Ask Delve's first provider: answers from the 6 retrieved passages with `[n]` citations, streamed | Free tier, first token in about 5 s. `gemini-3.8-flash` was tried first, but its free tier allows 20 requests a day and often answered 503 "high demand" |
+| `llama3.2:3b` (Meta, via Ollama) | Local fallback when Gemini fails or there is no key or internet | Fits in about 3 GB of RAM and runs on a laptop CPU; follows the citation format well enough. `llama3.2:1b` is the documented choice for 8 GB machines |
+
+## Development tools (not project dependencies)
+
+| Tool | What it does here | Why this one |
+|---|---|---|
+| Playwright + axe-core (`axe-playwright-python`) | Accessibility sweep: 17 pages × light and dark themes, 0 violations; screenshots during development | Runs the real browser against the real app. Called with `uv run --no-project --with …`, so it never enters the app's dependencies |

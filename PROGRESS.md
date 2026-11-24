@@ -1,6 +1,6 @@
 # Delve: Progress
 
-**Deadline:** 28-11-2026 · **Current phase:** 10 done (polish, performance, resilience); next: 11 · **Last updated:** 24-11-2026
+**Deadline:** 28-11-2026 · **Current phase:** 11 in progress (clean eval re-run pending) · **Last updated:** 25-11-2026
 
 > Claude Code: update this file at the end of every task. Tick the boxes, fill in the evaluation results table, and add to the Decisions log whenever you make a non-trivial choice. Keep entries short.
 
@@ -140,9 +140,14 @@
 
 ### Phase 11: Final evaluation, report, README, demo (target Sat 28)
 - [ ] Clean `make eval`; results committed
+  - 25-11: a full run finished, but on a DB polluted by dev-era bronze/silver (2,779 papers, hash `6e0a61f4`; a clean clone gets 2,673 and `9cdeefcd`). Fixed in `f3286e5`; results not committed. Re-run planned for 26-11 (see HANDOVER)
+  - new `ingest` runner (scratch `delve_eval` DB + `eval-*` buckets): idempotent, 0 new rows on full reprocess, hash `9cdeefcd`
 - [ ] Report complete (architecture, data design, methods + why, evaluation, limitations, deployment plan, libraries)
-- [ ] README (setup, architecture, demo accounts, reproduce results, troubleshooting)
-- [ ] `docs/demo-script.md` + viva Q&A
+  - every section drafted except §6 Evaluation (`<!-- EVAL -->` marker), which waits for the clean run
+- [x] README (setup, architecture, demo accounts, reproduce results, troubleshooting)
+  - expected values table to re-check after the clean run
+- [x] `docs/demo-script.md` + viva Q&A
+  - quoted numbers to re-check after the clean run
 - [ ] Submitted
 
 ---
@@ -302,3 +307,7 @@
 | 24-11 | `content-visibility: auto` on feed items instead of `@tanstack/react-virtual` | Feeds page 20 rows at a time; no new dependency, no scroll-position bookkeeping |
 | 24-11 | Route pages load through React Router `lazy`; Home, sign-in and Settings stay in the entry chunk | Home is the first paint; everything else is precached by the service worker after the first visit |
 | 24-11 | Push transition is enter-only, keyed by pathname; the post reply composer is portalled to `body` | An exit animation needs a frozen outlet; a `fixed` child of a transformed wrapper would pin to the wrapper |
+| 25-11 | Ingestion eval runs on a scratch `delve_eval` DB and `eval-bronze`/`eval-silver` buckets: 90% base, 10% incremental, same-night replay, full reprocess (manifest cleared) | Measures idempotency and incremental vs full without touching the demo data. Incremental is compared with a fresh load (which embeds everything), because a warm reprocess re-embeds nothing |
+| 25-11 | `seed_snapshot` replays only the snapshot manifest's keys; `reset-demo` empties silver before seeding | It used to load every bronze object, so a long-lived MinIO leaked dev-era live pulls into the "clean" demo (2,779 papers vs 2,673 on a clean clone) |
+| 25-11 | Library search boosts λ = μ = 0 | Dev tuning on the (polluted) 25-11 run gave no gain ≥ 0.005; re-check `production_matches_tuned` after the clean run |
+| 25-11 | `make report-figures` = `make eval` | Every report figure comes from the eval runners or `make synth`; no separate figure step |
