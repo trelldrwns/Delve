@@ -8,6 +8,8 @@ SYSTEM = (
     "Answer the question using ONLY the numbered passages below. "
     "Cite every claim with the number of the passage that supports it in square brackets, "
     "like [2]; use [1][3] for several. Never cite a number that is not in the list. "
+    "Write the answer itself: do not refer to the passages in your prose "
+    "(never write 'According to passage [1]' or 'The passages say'); the brackets are enough. "
     "Be concise: at most 150 words, plain prose, no headings. "
     "If the passages do not contain enough to answer, say so in one sentence and do not guess."
 )

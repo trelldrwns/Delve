@@ -2,6 +2,7 @@
 chain, validate citations, cache, log. `ask` yields (event, data) pairs that the API sends as SSE:
 
 passages  {passages, abstained}            first, before any generation
+provider  {provider, previous}             before each provider is tried; `previous` failed
 token     {text}                           streamed answer text
 reset     {provider}                       a provider failed mid-answer; clear and wait for the next
 done      {answer, citations, invalid, provider, model, latency_ms, cached, abstained, log_id}
@@ -25,7 +26,7 @@ from delve.text import embeddings
 
 log = logging.getLogger("delve.rag")
 ABSTAIN_TEXT = "I couldn't find enough in the library to answer that."
-PROMPT_VERSION = "v1"  # bump when SYSTEM or the passage layout changes, so cached answers expire
+PROMPT_VERSION = "v2"  # bump when SYSTEM or the passage layout changes, so cached answers expire
 
 
 def normalise(question: str) -> str:
@@ -41,10 +42,12 @@ def cache_key(question: str, passages: list[Passage], provider: str, model: str)
 def generate(db: Session, req: Request, providers: list[Provider]) -> Iterator[tuple[str, dict]]:
     """Token events from the first provider that works; ends with ("final", {...})."""
     errors: list[str] = []
+    previous: str | None = None  # the provider that just failed, for the "trying X" status line
     for p in providers:
         if reason := p.unavailable():
             log.info("rag provider skipped", extra={"provider": p.name, "reason": reason})
             continue
+        yield "provider", {"provider": p.name, "previous": previous}
         key = cache_key(req.question, req.passages, p.name, p.model)
         cacheable = p.name != "extractive"  # deterministic and local: nothing to protect
         if cacheable and (hit := db.get(LlmCache, key)):
@@ -63,9 +66,11 @@ def generate(db: Session, req: Request, providers: list[Provider]) -> Iterator[t
             log.warning("rag provider failed", extra={"provider": p.name, "error": reason})
             if parts:
                 yield "reset", {"provider": p.name}
+            previous = p.name
             continue
         text = "".join(parts).strip()
         if not text:
+            previous = p.name
             continue
         if cacheable:
             db.execute(

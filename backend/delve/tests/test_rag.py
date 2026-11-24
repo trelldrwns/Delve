@@ -53,7 +53,11 @@ def test_fallback_on_error_timeout_and_reset_then_cache():
     with SessionLocal() as db:
         events = list(service.generate(db, _req(), [broken, slow, good]))
         kinds = [e for e, _ in events]
-        assert kinds == ["token", "reset", "token", "token", "final"]
+        assert kinds == ["provider", "token", "reset", "provider", "provider", "token", "token",
+                         "final"]  # fmt: skip
+        tried = [d for e, d in events if e == "provider"]
+        assert tried == [{"provider": "a", "previous": None}, {"provider": "b", "previous": "a"},
+                         {"provider": "c", "previous": "b"}]  # fmt: skip
         assert events[-1][1] == {"text": "fine answer", "provider": "c", "model": "c-m",
                                  "cached": False}  # fmt: skip
         again = list(service.generate(db, _req(), [good]))
@@ -97,7 +101,7 @@ def test_ask_streams_extractive_answer_with_valid_citations(extractive_only):
     r = c.post("/api/assistant/ask", json={"question": CHUNK})  # identical text: cosine 1
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
     events = _sse(r.text)
-    assert [e for e, _ in events] == ["passages", "token", "done"]
+    assert [e for e, _ in events] == ["passages", "provider", "token", "done"]
     passages, done = events[0][1], events[-1][1]
     assert not passages["abstained"] and passages["passages"][0]["paper_id"] == pid
     assert done["provider"] == "extractive" and done["citations"][0]["paper_id"] == pid

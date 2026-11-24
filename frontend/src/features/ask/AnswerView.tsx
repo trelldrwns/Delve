@@ -47,7 +47,8 @@ export function AnswerView({ question }: { question: string }) {
             </button>
           </div>
         ) : !ask.text ? (
-          <div className="space-y-2 py-1" aria-label="Thinking">
+          <div className="space-y-2 py-1">
+            <p className="type-meta text-muted">{waitLine(status, ask.trying)}</p>
             <div className="skeleton h-4 w-11/12" />
             <div className="skeleton h-4 w-4/5" />
             <div className="skeleton h-4 w-2/3" />
@@ -101,6 +102,22 @@ export function AnswerView({ question }: { question: string }) {
       )}
     </div>
   )
+}
+
+const TRYING: Record<string, string> = {
+  gemini: 'asking Gemini',
+  ollama: 'asking the local model',
+  extractive: 'picking the closest sentences',
+}
+const FAILED: Record<string, string> = { gemini: 'Gemini', ollama: 'The local model' }
+
+/** What the answer area says while no text has arrived yet. */
+function waitLine(status: string, trying: { provider: string; previous: string | null } | null) {
+  if (status === 'retrieving') return 'Searching the library…'
+  if (!trying) return 'Reading the passages…'
+  const now = TRYING[trying.provider] ?? `asking ${trying.provider}`
+  if (!trying.previous) return `${now[0].toUpperCase()}${now.slice(1)}…`
+  return `${FAILED[trying.previous] ?? trying.previous} isn't answering, ${now}…`
 }
 
 const CITE = /(\[\d+\])/

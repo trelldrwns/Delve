@@ -33,6 +33,8 @@ export type AskState = {
   passages: Passage[]
   abstained: boolean
   text: string
+  /** provider being tried now, and the one that just failed (for the status line) */
+  trying: { provider: string; previous: string | null } | null
   done: Done | null
   error: string | null
 }
@@ -42,6 +44,7 @@ const IDLE: AskState = {
   passages: [],
   abstained: false,
   text: '',
+  trying: null,
   done: null,
   error: null,
 }
@@ -89,6 +92,8 @@ async function run(
         switch (event) {
           case 'passages':
             return { ...s, status: 'streaming', passages: d.passages, abstained: d.abstained }
+          case 'provider':
+            return { ...s, trying: d }
           case 'token':
             return { ...s, text: s.text + d.text }
           case 'reset': // a provider failed mid-answer; the next one starts over
