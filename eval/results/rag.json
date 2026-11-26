@@ -1,9 +1,9 @@
 {
   "meta": {
-    "git_sha": "3bad778",
-    "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+    "git_sha": "036156e",
+    "corpus_hash": "9cdeefcd13d107c7174a90d0f52475ef7e5184ac8de74f18cf6d7375af0e2c2a",
     "seed": 42,
-    "timestamp": "2026-11-24T11:49:49+00:00"
+    "timestamp": "2026-11-26T06:32:57+00:00"
   },
   "table": [
     {
@@ -20,19 +20,19 @@
     },
     {
       "metric": "gemini: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms",
-      "value": "30 / 0 / 1.000 / 1.000 / 0.000 / 3.000 / 1.000 / 4604"
+      "value": "22 / 8 / 1.000 / 1.000 / 0.000 / 3.000 / 1.000 / 3423"
     },
     {
       "metric": "ollama: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms",
-      "value": "30 / 0 / 1.000 / 0.958 / 0.000 / 2.636 / 0.917 / 23487"
+      "value": "30 / 0 / 1.000 / 0.667 / 0.000 / 2.500 / 0.833 / 31720"
     },
     {
       "metric": "extractive: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms",
-      "value": "30 / 0 / 1.000 / 1.000 / 0.000 / \u2013 / \u2013 / 135"
+      "value": "30 / 0 / 1.000 / 1.000 / 0.000 / \u2013 / \u2013 / 316"
     },
     {
       "metric": "gemini_no_retrieval: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms",
-      "value": "29 / 1 / 0.931 / \u2013 / 0.000 / \u2013 / \u2013 / 5156"
+      "value": "30 / 0 / 0.900 / \u2013 / 0.000 / \u2013 / \u2013 / 2633"
     }
   ],
   "recall_at_6": {
@@ -56,18 +56,21 @@
     {
       "config": "gemini",
       "model": "gemini-3.1-flash-lite",
-      "answered": 30,
-      "errors": 0,
-      "error_reasons": {},
+      "answered": 22,
+      "errors": 8,
+      "error_reasons": {
+        "gemini: ServerError 503": 7,
+        "gemini: ProviderTimeout": 1
+      },
       "abstention_correct": 1.0,
       "cites_expected": 1.0,
       "uncited_answers": 0.0,
       "citation_error_rate": 0.0,
-      "latency_p50_ms": 4604,
-      "latency_p95_ms": 7928,
+      "latency_p50_ms": 3423,
+      "latency_p95_ms": 45885,
       "faithfulness_mean": 3.0,
       "citation_precision": 1.0,
-      "rated": 9
+      "rated": 1
     },
     {
       "config": "ollama",
@@ -76,14 +79,14 @@
       "errors": 0,
       "error_reasons": {},
       "abstention_correct": 1.0,
-      "cites_expected": 0.9583333333333334,
-      "uncited_answers": 0.041666666666666664,
+      "cites_expected": 0.6666666666666666,
+      "uncited_answers": 0.3333333333333333,
       "citation_error_rate": 0.0,
-      "latency_p50_ms": 23487,
-      "latency_p95_ms": 30502,
-      "faithfulness_mean": 2.6363636363636362,
-      "citation_precision": 0.9166666666666666,
-      "rated": 11
+      "latency_p50_ms": 31720,
+      "latency_p95_ms": 52563,
+      "faithfulness_mean": 2.5,
+      "citation_precision": 0.8333333333333334,
+      "rated": 4
     },
     {
       "config": "extractive",
@@ -95,23 +98,21 @@
       "cites_expected": 1.0,
       "uncited_answers": 0.0,
       "citation_error_rate": 0.0,
-      "latency_p50_ms": 135,
-      "latency_p95_ms": 257
+      "latency_p50_ms": 316,
+      "latency_p95_ms": 587
     },
     {
       "config": "gemini_no_retrieval",
       "model": "gemini-3.1-flash-lite",
-      "answered": 29,
-      "errors": 1,
-      "error_reasons": {
-        "gemini: ServerError 503": 1
-      },
-      "abstention_correct": 0.9310344827586207,
+      "answered": 30,
+      "errors": 0,
+      "error_reasons": {},
+      "abstention_correct": 0.9,
       "cites_expected": null,
       "uncited_answers": null,
       "citation_error_rate": 0.0,
-      "latency_p50_ms": 5156,
-      "latency_p95_ms": 44193
+      "latency_p50_ms": 2633,
+      "latency_p95_ms": 14522
     }
   ],
   "missing_expected": [],
@@ -179,7 +180,7 @@
         "openalex:W4281761441"
       ],
       "answerable": true,
-      "top_sim": 0.7684037685394287,
+      "top_sim": 0.7684037914396465,
       "hit": true
     },
     {
@@ -234,7 +235,7 @@
         "openalex:W4285826960"
       ],
       "answerable": true,
-      "top_sim": 0.5985721828255436,
+      "top_sim": 0.5985722185032248,
       "hit": false
     },
     {
@@ -245,7 +246,7 @@
         "openalex:W3008227503"
       ],
       "answerable": true,
-      "top_sim": 0.8312924604837635,
+      "top_sim": 0.8312925100326538,
       "hit": true
     },
     {
@@ -256,7 +257,7 @@
         "openalex:W3087855121"
       ],
       "answerable": true,
-      "top_sim": 0.8988674343307371,
+      "top_sim": 0.8988674879074161,
       "hit": true
     },
     {
@@ -300,7 +301,7 @@
         "openalex:W2949268808"
       ],
       "answerable": true,
-      "top_sim": 0.6199081397166085,
+      "top_sim": 0.619908176666012,
       "hit": true
     },
     {
@@ -322,7 +323,7 @@
         "arxiv:2611.27965"
       ],
       "answerable": true,
-      "top_sim": 0.6210546493530273,
+      "top_sim": 0.6210547089576721,
       "hit": true
     },
     {
@@ -410,7 +411,7 @@
         "openalex:W3021395787"
       ],
       "answerable": true,
-      "top_sim": 0.8189324032624022,
+      "top_sim": 0.8189323436577539,
       "hit": true
     },
     {
@@ -454,7 +455,7 @@
         "openalex:W7126253612"
       ],
       "answerable": true,
-      "top_sim": 0.8293585181236267,
+      "top_sim": 0.7973861815103198,
       "hit": true
     },
     {
@@ -487,7 +488,7 @@
         "openalex:W2599934248"
       ],
       "answerable": true,
-      "top_sim": 0.7903872257240294,
+      "top_sim": 0.7903872728347778,
       "hit": true
     },
     {
@@ -520,7 +521,7 @@
         "arxiv:2611.27563"
       ],
       "answerable": true,
-      "top_sim": 0.5373698152679325,
+      "top_sim": 0.5373699344772149,
       "hit": true
     },
     {
@@ -562,7 +563,7 @@
       "question": "What was Chanakya University's student intake in 2025?",
       "expected": [],
       "answerable": false,
-      "top_sim": 0.39683759212493896,
+      "top_sim": 0.3930358290672302,
       "hit": false
     },
     {
@@ -580,7 +581,7 @@
       "question": "What is the traditional recipe for Mysore pak?",
       "expected": [],
       "answerable": false,
-      "top_sim": 0.30132804505061883,
+      "top_sim": 0.30132810465526005,
       "hit": false
     },
     {
@@ -589,7 +590,7 @@
       "question": "Which team won the 2023 Cricket World Cup final?",
       "expected": [],
       "answerable": false,
-      "top_sim": 0.2180342712361505,
+      "top_sim": 0.21803424143383165,
       "hit": false
     },
     {
@@ -643,7 +644,7 @@
       "question": "Who is the current head of the School of Biosciences at Chanakya University?",
       "expected": [],
       "answerable": false,
-      "top_sim": 0.38899630308151245,
+      "top_sim": 0.3889963395001692,
       "hit": false
     }
   ],
@@ -651,34 +652,19 @@
     "gemini": [
       {
         "id": "a02",
-        "error": false,
-        "answer": "The Society of Applied Mathematics and Mechanics (GAMM) was founded in 1922 by Ludwig Prandtl and Richard von Mises [1].",
-        "abstained": false,
-        "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "eaea6bf3-788b-441e-9466-16715eb0363e",
-            "title": "The International Association of Applied Mathematics and Mechanics"
-          }
-        ],
-        "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] The International Association of Applied Mathematics and Mechanics: The International Association of Applied Mathematics and Mechanics. The Society of Applied Mathematics and Mechanics (GAMM, \"Gesellschaft f\u00fcr Angewandte Mathematik und Mechanik\") has its roots in the joint meetings of the German Mathematical Society, the German Physical Society, and the German Socie"
-        ],
-        "model": "gemini-3.1-flash-lite"
+        "error": true,
+        "reason": "gemini: ServerError 503"
       },
       {
         "id": "a04",
         "error": false,
-        "answer": "The scBIG++ framework enables perturbation prediction across all assayed protein-coding genes by modeling cellular heterogeneity and gene structure [2]. To overcome the limitations of focusing only on highly variable genes, scBIG++ utilizes Gene-Relation Clustering to organize genes into common windows, while Dynamic SoftSub learns expression-dependent submodule memberships [2]. This shared organization allows a Set-GCAE component to exchange information about corresponding gene groups across control cells, placing individual representations within their source-population context [2]. These representations then condition response generation, allowing the model to decode states into full-gene expression profiles [2].",
+        "answer": "The scBIG++ framework enables full-gene perturbation prediction by modeling cellular heterogeneity through the connection of expression-adaptive gene modules with population-conditioned generation [2]. To preserve shared gene structure while accommodating cellular variation, this approach utilizes Gene-Relation Clustering to organize genes into common windows, where Dynamic SoftSub learns expression-dependent submodule memberships [2]. This shared organization allows Set-GCAE to exchange information about corresponding gene groups across control cells, placing individual representations within their source-population context [2]. These cell representations initialize a latent flow, and their pooled summary, combined with the perturbation representation, conditions the generation of expression profiles that cover all assayed protein-coding genes [2].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 2,
-            "paper_id": "3d3f3957-c7ad-437a-8aad-e0dca284b0df",
+            "paper_id": "b3574182-a8a6-4a4a-ba9d-0085cdb41408",
             "title": "scBIG++: Learning Across Genes and Cells to Predict Single-Cell Perturbation Responses"
           }
         ],
@@ -691,72 +677,24 @@
       },
       {
         "id": "a05",
-        "error": false,
-        "answer": "Climate policy should be treated as macroeconomic policy because the transition to a carbon-neutral economy involves significant, immediate economic implications that require systematic planning [1]. The magnitude and pace of this transformation will cause some equipment to lose value, necessitate the closure of certain plants, require the reallocation of employees, and demand increased investment to repair or rebuild infrastructure and capital stock [1]. Furthermore, climate policy is linked to financial stability; ambitious climate policies can lead to macroeconomic instability due to financial frictions, though this risk can be mitigated through macroprudential policies [3]. Additionally, uncertainty regarding future climate policy introduces risks that impact capital investment decisions [2]. Because pretending these costs are trivial is dangerous, policymakers must design transition strategies that account for these macroeconomic realities [1].",
-        "abstained": false,
-        "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "bb1f48b0-4874-41f8-96a2-d4c52862d942",
-            "title": "Climate policy is macroeconomic policy, and the implications will be significant"
-          },
-          {
-            "n": 3,
-            "paper_id": "86457346-c1f4-4069-85b7-d4bba0e668bc",
-            "title": "Climate Policy, Financial Frictions, and Transition Risk"
-          },
-          {
-            "n": 2,
-            "paper_id": "d47ef156-92c1-4f94-aee5-c8dace356dec",
-            "title": "The Macro Effects of Climate Policy Uncertainty"
-          }
-        ],
-        "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] Climate policy is macroeconomic policy, and the implications will be significant: Climate policy is macroeconomic policy, and the implications will be significant. For all the long-term benefits of urgently addressing climate change, economic policymakers must plan for a challenging transition to carbon neutrality. Pretending that the costs will be trivial is dangerous. Estimates",
-          "[3] Climate Policy, Financial Frictions, and Transition Risk: Climate Policy, Financial Frictions, and Transition Risk. We study climate and macroprudential policies in an economy with financial frictions.Using a dynamic stochastic general equilibrium model featuring both a pollution market failure and a market failure in the financial sector, we explore trans",
-          "[2] The Macro Effects of Climate Policy Uncertainty: The Macro Effects of Climate Policy Uncertainty. Uncertainty surrounding if and when the U.S. government will implement a federal climate policy introduces risk into the decision to invest in capital used in conjunction with fossil fuels. To quantify the macroeconomic impacts of this climate policy "
-        ],
-        "model": "gemini-3.1-flash-lite"
+        "error": true,
+        "reason": "gemini: ServerError 503"
       },
       {
         "id": "a07",
-        "error": false,
-        "answer": "Whether competition law should address economic inequality and poverty is a subject of debate in mainstream scholarship [1]. Some scholars argue that competition law has historically ignored these issues and advocate for a new paradigm that actively engages with economic inequality and its causes [1]. This perspective challenges the traditional separation of economic efficiency from distributive justice, arguing that the institutional and trade-off arguments against incorporating equity concerns into competition law do not withstand serious scrutiny [1]. Conversely, mainstream competition law has traditionally been founded on welfare economics, which prioritizes economic efficiency [1]. Other literature focuses on how developing countries should craft competition laws to incorporate development concerns and reflect their specific economic characteristics, rather than focusing specifically on inequality and poverty [2].",
-        "abstained": false,
-        "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "071501bd-483a-460c-b1ae-f6933bedc838",
-            "title": "Competition Law as a Form of Social Regulation"
-          },
-          {
-            "n": 2,
-            "paper_id": "48c613a8-cc66-4299-8a38-1b80dbc0ef30",
-            "title": "Competition Law in Developing Countries"
-          }
-        ],
-        "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] Competition Law as a Form of Social Regulation: Competition Law as a Form of Social Regulation. For a long time considered a fringe topic, of interest for developing and emergent economies, the question of inequality and poverty has recently taken center stage in mainstream competition law scholarship in the developed countries. Some of this lite",
-          "[2] Competition Law in Developing Countries: Competition Law in Developing Countries. This book explores the relationship between competition law and economic development, which takes on growing importance as more and more developing countries have adopted competition law in recent years. The work tackles two principal questions. The first is "
-        ],
-        "model": "gemini-3.1-flash-lite"
+        "error": true,
+        "reason": "gemini: ServerError 503"
       },
       {
         "id": "a09",
         "error": false,
-        "answer": "CrackNet detects pavement cracks on 3D asphalt surfaces by utilizing a deep-learning architecture that avoids pooling layers, which typically downsize output [1]. Instead, it ensures pixel-perfect accuracy by employing a technique that maintains invariant image width and height across all five of its layers [1]. The network processes input data consisting of feature maps, which are generated by a feature extractor using line filters with various orientations, widths, and lengths [1]. These feature maps are then processed through hidden layers composed of convolutional and fully connected layers to produce predicted class scores for every pixel [1]. This architecture allows CrackNet to achieve high precision and recall in crack detection [1].",
+        "answer": "CrackNet achieves pixel-perfect accuracy for pavement crack detection on 3D asphalt surfaces by utilizing a technique that maintains invariant image width and height across all five of its layers [1]. Unlike standard convolutional neural networks, it avoids pooling layers, which typically downsize the outputs of previous layers [1]. Instead, the network processes input data consisting of feature maps generated by a feature extractor that employs line filters with various orientations, widths, and lengths [1]. The hidden layers of the architecture consist of convolutional and fully connected layers, which are trained using over one million parameters to produce predicted class scores for every pixel [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "a3f792b7-4a73-4989-a4b2-b2f8e6453034",
+            "paper_id": "d31dc56c-1529-4c30-8bf9-3f5e2667ff13",
             "title": "Automated Pixel\u2010Level Pavement Crack Detection on 3D Asphalt Surfaces Using a Deep\u2010Learning Network"
           }
         ],
@@ -770,13 +708,13 @@
       {
         "id": "a10",
         "error": false,
-        "answer": "For imide-based defect double antiperovskites, the calculated exciton binding energies range from 140 to 210 meV [1]. These values were determined across five structural models, including both tetragonal and monoclinic configurations [1]. Additionally, lattice polarization acts as a screening channel that reduces these estimated binding energies by approximately 9\u201316% [1].",
+        "answer": "For imide-based defect double antiperovskites, the calculated exciton binding energies range from 140 to 210 meV [1]. These values are reduced by approximately 9\u201316% when accounting for lattice polarization as an additional screening channel [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "a6938259-da75-43fe-80d8-d8b2e22d8cd7",
+            "paper_id": "1b090226-b811-43e0-a8c7-75585aaa073a",
             "title": "Decoupling Exciton Energetics from Wavefunction Geometry in Imide-Based Defect Double Antiperovskites"
           }
         ],
@@ -790,39 +728,39 @@
       {
         "id": "a12",
         "error": false,
-        "answer": "In the big data era, data mining is applied to medical databases to extract potentially valuable, useful, and understandable knowledge from large, complex datasets [1][3][5]. This process involves data preparation, mining, and the analysis and expression of results [1]. In clinical settings, data mining is used to evaluate patient risks, assist in clinical decision-making, and build disease-prediction models [2][4][6]. By transforming voluminous and complex medical data into meaningful information, these techniques enable more accurate and efficient disease prediction and diagnosis [6]. Researchers utilize various public databases, such as SEER, NHANES, TCGA, and MIMIC, to generate high-quality studies, though these data often require sophisticated handling due to their dimensional heterogeneity and irregularity [2]. Additionally, data mining helps characterize collected data by fitting it to specific models to discover interesting associations and patterns [3].",
+        "answer": "In the big data era, data mining is applied to medical databases to extract potentially valuable, understandable, and useful knowledge from large, complex datasets [1][3][5]. This process involves data preparation, analysis, and the expression of results [1]. By utilizing database technology, researchers can transform voluminous, often irregular clinical data into meaningful information to assist in decision-making [1][2][6].\n\nData mining techniques are used to build disease-prediction models, evaluate patient risks, and diagnose conditions, such as heart disease, with high accuracy and efficiency [2][6]. These applications span clinical and administrative decision-making, often leveraging public databases like SEER, NHANES, TCGA, and MIMIC [2][4]. Furthermore, data mining characterizes collected data by fitting it to specific models, such as those using association rules or sequential algorithms, to discover patterns and trends beneficial to both doctors and patients [2][3][6].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "c3c58adf-4c21-4b19-b466-16868edb3dd5",
+            "paper_id": "82c6fb0e-cc3e-4702-b07a-b8260fea9562",
             "title": "Brief introduction of medical database and data mining technology in big data era"
           },
           {
             "n": 3,
-            "paper_id": "6adbd48f-848d-4784-be14-3586e9af8a6d",
+            "paper_id": "1d2647f3-0645-4a12-843d-39b04cb1b47b",
             "title": "Data Mining and Knowledge Discovery"
           },
           {
             "n": 5,
-            "paper_id": "1d8e3bbc-e843-4cd7-9984-a0d07b8abd97",
+            "paper_id": "9c4dcae3-b7c8-4a34-b05c-8867da251b80",
             "title": "Data mining"
           },
           {
             "n": 2,
-            "paper_id": "43f8e6cd-f818-4aeb-9719-60685e05c2f1",
+            "paper_id": "44d556c6-289c-4149-8ffa-c32369fd232a",
             "title": "Data mining in clinical big data: the frequently used databases, steps, and methodological models"
           },
           {
-            "n": 4,
-            "paper_id": "44c27afb-6e2d-4c39-b34e-e3697ece3008",
-            "title": "A Systematic Review on Healthcare Analytics: Application and Theoretical Perspective of Data Mining"
+            "n": 6,
+            "paper_id": "34591909-d4d7-4aed-b2dc-e2ef29fcb30d",
+            "title": "Applications of Data Mining Techniques in Healthcare and Prediction of Heart Attacks"
           },
           {
-            "n": 6,
-            "paper_id": "7c24f0da-3a41-41fa-a8eb-4abe98a6f8c4",
-            "title": "Applications of Data Mining Techniques in Healthcare and Prediction of Heart Attacks"
+            "n": 4,
+            "paper_id": "ebad5040-97a1-4aa3-a546-64f3bb18929b",
+            "title": "A Systematic Review on Healthcare Analytics: Application and Theoretical Perspective of Data Mining"
           }
         ],
         "invalid": [],
@@ -832,99 +770,63 @@
           "[3] Data Mining and Knowledge Discovery: Data Mining and Knowledge Discovery. Data mining is the art and science of discovering and extracting potentially useful, unexpected, and understandable knowledge from large data sets. Data mining is also referred to as information discovery, information harvesting, data archaeology, induction of kn",
           "[5] Data mining: Data mining. The advancement of technology has resulted in the birth of a number of new fields. Every day, several areas such as research, engineering, health, and business generate and accumulate large volumes of data. Data mining is an important field that organises & extracts necessary informatio",
           "[2] Data mining in clinical big data: the frequently used databases, steps, and methodological models: Data mining in clinical big data: the frequently used databases, steps, and methodological models. Many high quality studies have emerged from public databases, such as Surveillance, Epidemiology, and End Results (SEER), National Health and Nutrition Examination Survey (NHANES), The Cancer Genome At",
-          "[4] A Systematic Review on Healthcare Analytics: Application and Theoretical Perspective of Data Mining: A Systematic Review on Healthcare Analytics: Application and Theoretical Perspective of Data Mining. The growing healthcare industry is generating a large volume of useful data on patient demographics, treatment plans, payment, and insurance coverage\u2014attracting the attention of clinicians and scient",
-          "[6] Applications of Data Mining Techniques in Healthcare and Prediction of Heart Attacks: Applications of Data Mining Techniques in Healthcare and Prediction of Heart Attacks. Data mining is the computer based process of analyzing huge sets of data and then extracting the meaning of the data. Data mining tools predict future trends, allowing business to make positive, knowledge-driven de"
+          "[6] Applications of Data Mining Techniques in Healthcare and Prediction of Heart Attacks: Applications of Data Mining Techniques in Healthcare and Prediction of Heart Attacks. Data mining is the computer based process of analyzing huge sets of data and then extracting the meaning of the data. Data mining tools predict future trends, allowing business to make positive, knowledge-driven de",
+          "[4] A Systematic Review on Healthcare Analytics: Application and Theoretical Perspective of Data Mining: A Systematic Review on Healthcare Analytics: Application and Theoretical Perspective of Data Mining. The growing healthcare industry is generating a large volume of useful data on patient demographics, treatment plans, payment, and insurance coverage\u2014attracting the attention of clinicians and scient"
         ],
         "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a14",
         "error": false,
-        "answer": "Between 1960 and 1980, the claim that development economics functioned as an independent branch separate from neoclassical economics rose and subsequently fell [2]. This period saw the collapse of that doctrinal claim, which led to significant changes in development policy [2]. While structural adjustment programs were a factor, they were not the sole determinant of these policy shifts in developing countries [2]. The decline of the discipline, which had been a \"crown jewel\" of modern economics, was driven by the expansion of neoliberalism and the decisive triumph of neoclassical economics [5]. This shift occurred within the context of the Cold War rearrangement of power and knowledge, as well as the appropriation of development economics by modernization theory and challenges from dependency theory [5].",
+        "answer": "The claim that development economics functioned as an independent branch of economics separate from neoclassical economics rose and fell between 1960 and 1980 [2]. This doctrinal claim eventually collapsed, leading to significant changes in development policy [2]. The decline of development economics, which had once been considered the \"crown jewel\" of modern economics, was driven by the expansion of neoliberalism and the decisive triumph of neoclassical economics [5]. This shift marginalized development economics, pushing it out of the mainstream [5]. The discipline's decline was also marked by unresolved issues and debates that had shaped its earlier rise [6].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 2,
-            "paper_id": "dc555a8b-db91-44e8-a422-f2504d616d75",
+            "paper_id": "ff8f2203-39b1-47b6-b116-39917b37a4bd",
             "title": "The Counterrevolution in Development Economics"
           },
           {
             "n": 5,
-            "paper_id": "ad9eb3a6-d07e-487e-bcd8-841d4f4d0bf2",
+            "paper_id": "875ac670-edce-4774-97b7-beeb31a3da08",
             "title": "Genealogy of Development Economics : Sociotechnical Imaginaires of Development and the Technopolitics of Economics"
+          },
+          {
+            "n": 6,
+            "paper_id": "83a0d4ff-398f-424e-a0e8-0255b7b6883e",
+            "title": "Paul Rosenstein-Rodan and the Birth of Development Economics"
           }
         ],
         "invalid": [],
         "cites_expected": true,
         "cited": [
           "[2] The Counterrevolution in Development Economics: The Counterrevolution in Development Economics. This article charts the rise and fall of the claim that development economics is a separate, independent branch of economics from neoclassical economics, from 1960 to 1980. It also traces the changes in development policy that followed the collapse of ",
-          "[5] Genealogy of Development Economics : Sociotechnical Imaginaires of Development and the Technopolitics of Economics: Genealogy of Development Economics : Sociotechnical Imaginaires of Development and the Technopolitics of Economics. The expansion of Neo-Liberalism marginalized development economics, once crown jewel of modern economics, driving it out of the mainstream economics. This article attempts to explain h"
+          "[5] Genealogy of Development Economics : Sociotechnical Imaginaires of Development and the Technopolitics of Economics: Genealogy of Development Economics : Sociotechnical Imaginaires of Development and the Technopolitics of Economics. The expansion of Neo-Liberalism marginalized development economics, once crown jewel of modern economics, driving it out of the mainstream economics. This article attempts to explain h",
+          "[6] Paul Rosenstein-Rodan and the Birth of Development Economics: Paul Rosenstein-Rodan and the Birth of Development Economics. This article, based on previously untapped archival sources, offers an assessment of the life and thought of Paul Rosenstein-Rodan, a pioneer of development economics and one of the first articulators of both the \u201cBig Push\u201d and \u201cbalanced "
         ],
         "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a15",
-        "error": false,
-        "answer": "VOSviewer is a freely available computer program specifically developed for constructing and viewing bibliometric maps [1]. It is designed to display large bibliometric maps in an easy-to-interpret manner, with a particular focus on graphical representation [1]. Additionally, the R-based web application Biblioshiny, which is part of the Bibliometrix package, can be used for bibliometric analysis, including the automated workflow for social network analysis, citation, and co-citation [5].",
-        "abstained": false,
-        "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "0f28a564-2420-45fe-8580-04c9a90b5fbc",
-            "title": "Software survey: VOSviewer, a computer program for bibliometric mapping"
-          },
-          {
-            "n": 5,
-            "paper_id": "6c8f4603-0085-44fe-930e-5fa8cca88b87",
-            "title": "BEHAVIOURAL FINANCE: A BIBLIOMETRIC ANALYSIS USING SCOPUS DATABASE"
-          }
-        ],
-        "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] Software survey: VOSviewer, a computer program for bibliometric mapping: Software survey: VOSviewer, a computer program for bibliometric mapping. We present VOSviewer, a freely available computer program that we have developed for constructing and viewing bibliometric maps. Unlike most computer programs that are used for bibliometric mapping, VOSviewer pays special atten",
-          "[5] BEHAVIOURAL FINANCE: A BIBLIOMETRIC ANALYSIS USING SCOPUS DATABASE: BEHAVIOURAL FINANCE: A BIBLIOMETRIC ANALYSIS USING SCOPUS DATABASE. A branch of behavioural economics in finance known as \"behavioural finance\" integrates sociological and psychological principles into its paradigms. Behavioural finance assumptions are often created when rational models fall short o"
-        ],
-        "model": "gemini-3.1-flash-lite"
+        "error": true,
+        "reason": "gemini: ServerError 503"
       },
       {
         "id": "a17",
-        "error": false,
-        "answer": "Research indicates that while lenders overall charge Latinx and African-American borrowers more for purchase and refinance mortgages, FinTech algorithms also discriminate, though 40% less than face-to-face lenders [2]. This suggests that removing face-to-face interactions can reduce discrimination [2]. Furthermore, while FinTech lenders do not discriminate in loan approval, they do not necessarily provide cost savings to borrowers, with some research noting they may charge a premium of 14\u201316 basis points, appearing to provide convenience instead [2][4].",
-        "abstained": false,
-        "insufficient": false,
-        "citations": [
-          {
-            "n": 2,
-            "paper_id": "43f631a8-9ec8-4241-9e9d-bddc917eef22",
-            "title": "Consumer-Lending Discrimination in the FinTech Era"
-          },
-          {
-            "n": 4,
-            "paper_id": "10ebc5dc-f342-40bc-9bff-4d59a67dddb2",
-            "title": "Fintech, regulatory arbitrage, and the rise of shadow banks"
-          }
-        ],
-        "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[2] Consumer-Lending Discrimination in the FinTech Era: Consumer-Lending Discrimination in the FinTech Era. Discrimination in lending can occur either in face-to-face decisions or in algorithmic scoring.We provide a workable interpretation of the courts' legitimate-business-necessity defense of statistical discrimination.We then estimate the extent of ra",
-          "[4] Fintech, regulatory arbitrage, and the rise of shadow banks: Fintech, regulatory arbitrage, and the rise of shadow banks. Shadow bank market share in residential mortgage origination nearly doubled from 2007 to 2015, with particularly dramatic growth among online \u201cfintech\u201d lenders. We study how two forces, regulatory differences and technological advantages, "
-        ],
-        "model": "gemini-3.1-flash-lite"
+        "error": true,
+        "reason": "gemini: ProviderTimeout"
       },
       {
         "id": "a19",
         "error": false,
-        "answer": "Recognizing whether a digraph is $k$-inducible is NP-complete for every fixed $k \\geq 3$ [1]. While determining if a digraph is 1-inducible or 2-inducible can be done in polynomial time, the complexity for $k \\geq 3$ was previously an open problem [1]. Researchers proved that deciding if a tournament is 3-inducible is NP-complete, which was then used to demonstrate that the problem is NP-complete for all fixed $k \\geq 3$ [1]. These findings imply that, assuming P $\\neq$ NP, $k$-inducible digraphs cannot be characterized by a finite number of forbidden induced subdigraphs [1].",
+        "answer": "Recognizing $k$-inducible digraphs is NP-complete [1]. While determining whether a digraph is 1-inducible or 2-inducible can be done in polynomial time, the problem is NP-complete for every fixed $k \\geq 3$ [1]. This conclusion is based on the proof that deciding whether a tournament is 3-inducible is NP-complete, which is then leveraged to establish the complexity for all fixed $k \\geq 3$ [1]. Consequently, unless P=NP, $k$-inducible digraphs cannot be characterized by a finite number of forbidden induced subdigraphs [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "3110ff6f-f1e5-456d-8de3-565411dad5b8",
+            "paper_id": "5dde5ac5-d59f-420c-af8b-11d2b70ae61d",
             "title": "Recognizing $k$-inducible Digraphs is NP-complete"
           }
         ],
@@ -938,13 +840,13 @@
       {
         "id": "a20",
         "error": false,
-        "answer": "Performative methods in the history of science are broadly defined as any methodology where a philosopher or historian of science engages in embodied interaction with materials, tools, and sources that are not traditionally used in historical research [1]. The primary objective of employing these methods is to answer a historical research question [1]. While these methods have been utilized in research and education for at least three decades, their increasing popularity has prompted ongoing reflection regarding their proper place, utility, and potential for mandatory inclusion in training new historians of science [1].",
+        "answer": "Performative methods in the history of science involve historians or philosophers engaging in embodied interaction with tools, sources, and materials that are not typically part of traditional historical research [1]. The primary objective of utilizing these methods is to address a historical research question [1]. While these methods have been employed in research and education for at least three decades, their increasing popularity has prompted ongoing discussions regarding their appropriate application, their impact on the field, and whether they should be integrated into the mandatory training for future historians of science [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "7b835149-ff1b-4493-91a2-4096b81a61b8",
+            "paper_id": "818b1cf7-2100-4a43-ae52-2f0f042baaf9",
             "title": "Rethinking Performative Methods in the History of Science"
           }
         ],
@@ -958,33 +860,39 @@
       {
         "id": "a22",
         "error": false,
-        "answer": "Vai\u015be\u1e63ika philosophy understands salvation, referred to as *ni\u1e25\u015breyasa* or *mok\u1e63a*, as a central doctrine of its system [1]. It is considered one of the oldest and most influential philosophical systems in Indian philosophy, emphasizing the ultimate ontological elements of the world and the \u2018self\u2019 [1]. While the provided passages identify *ni\u1e25\u015breyasa* as the Vai\u015be\u1e63ika theory of salvation and note its significance and originality, they do not provide specific details regarding the mechanics or the exact nature of how this salvation is achieved within the Vai\u015be\u1e63ika system [1].",
+        "answer": "Vai\u015be\u1e63ika is one of the oldest philosophical systems in Indian philosophy, and it possesses a unique and original theory of salvation, known as *ni\u1e25\u015breyasa* or *mok\u1e63a* [1]. This system emphasizes the ultimate ontological elements of the world and the \"self\" [1]. While the provided texts identify Vai\u015be\u1e63ika as one of the six *dar\u015banas* that offer distinct perspectives on the philosophical quest for salvation [2], they do not provide specific details regarding the mechanics or definition of how Vai\u015be\u1e63ika understands the state of salvation itself.",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "0a790e26-4fb7-455e-b6f1-dae211c4615b",
+            "paper_id": "3e5272c2-c90e-412a-83dd-79787233ab25",
             "title": "Salvation in Indian Philosophy: Perfection and Simplicity for Vai\u015be\u1e63ika"
+          },
+          {
+            "n": 2,
+            "paper_id": "493a4569-4d46-4508-ba58-e645a5b792ec",
+            "title": "Orthodox Schools of Indian Philosophy"
           }
         ],
         "invalid": [],
         "cites_expected": true,
         "cited": [
-          "[1] Salvation in Indian Philosophy: Perfection and Simplicity for Vai\u015be\u1e63ika: Salvation in Indian Philosophy: Perfection and Simplicity for Vai\u015be\u1e63ika. This book offers a comprehensive description of the \u2018doctrine of salvation\u2019 (ni\u1e25\u015breyasa/ mok\u1e63a) and Vai\u015be\u1e63ika, one of the oldest philosophical systems of Indian philosophy and provides an overview of theories in other related I"
+          "[1] Salvation in Indian Philosophy: Perfection and Simplicity for Vai\u015be\u1e63ika: Salvation in Indian Philosophy: Perfection and Simplicity for Vai\u015be\u1e63ika. This book offers a comprehensive description of the \u2018doctrine of salvation\u2019 (ni\u1e25\u015breyasa/ mok\u1e63a) and Vai\u015be\u1e63ika, one of the oldest philosophical systems of Indian philosophy and provides an overview of theories in other related I",
+          "[2] Orthodox Schools of Indian Philosophy: Orthodox Schools of Indian Philosophy. The Indian Philosophy is regarded as the most mature philosophy in the world. Its approach towards the quest regarding creation, the Almighty and Salvation, makes it unique among others. All the six dar\u015banas namely, Ny\u0101ya, Vai\u015be\u1e63ika, S\u0101\u1e43khya, Yoga, M\u012bm\u0101\u1e43s\u0101 and "
         ],
         "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a24",
         "error": false,
-        "answer": "In autonomous racing, vehicle dynamics models are learned from on-track data by adapting the physical parameters of a nominal model or by learning a residual that captures the remaining mismatch between nominal and actual dynamics [1]. While existing methods often handle these two approaches separately, an interactive semi-parametric learning framework can address this limitation by learning both physical parameters and the residual under a single shared prediction-error objective [1]. In this framework, the parameters and residual are updated recursively, with each update guided by the other and accepted only if the shared objective remains non-increasing and convergent [1]. This approach has been shown to significantly reduce one-step prediction errors for lateral velocity and yaw rate in both simulation and hardware experiments [1].",
+        "answer": "In autonomous racing, vehicle dynamics models are learned from on-track data by adapting the physical parameters of a nominal model or by learning a residual that captures the remaining mismatch between the nominal and actual dynamics [1]. While traditional methods often handle these two components separately, an interactive semi-parametric learning framework can address this by learning both simultaneously under a single shared prediction-error objective [1]. In this approach, the physical parameters and the residual are updated recursively, with each update guided by the other to ensure the objective remains non-increasing and convergent [1]. This method has been shown to significantly reduce one-step prediction errors for lateral velocity and yaw rate in both simulation and hardware experiments [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "054b06b6-7449-438c-b7c6-396c0ebdbc4d",
+            "paper_id": "b3683007-b633-47c0-adad-1846f38ce55b",
             "title": "Interactive Semi-Parametric On-Track Learning for Vehicle Dynamics in Autonomous Racing"
           }
         ],
@@ -998,29 +906,34 @@
       {
         "id": "a25",
         "error": false,
-        "answer": "Big data in marketing analytics offers significant opportunities, including improved customer interaction, better brand positioning, optimized marketing budgets, and enhanced predictive analytics [1]. It allows for more precise measurement and prediction of customer engagement and buying behavior [2]. Furthermore, big data positively impacts marketing capabilities, such as marketing planning, implementation, brand management, customer relationship management, and product development [3].\n\nHowever, organizations face several challenges. These include objective limitations on data use, difficulties in storing and processing streaming data, and time gaps between data receipt and decision-making [1]. Organizations also struggle with a lack of top management support, insufficient funds and resources, and a scarcity of necessary skills [2][6]. Additionally, there is a need to restructure marketing departments and acquire new employee competencies [1]. Finally, firms often face a paradox where the high potential of marketing analytics is undermined by low perceived impact [6].",
+        "answer": "Big data in marketing analytics offers significant opportunities, including improved customer interaction, better brand positioning, and optimized marketing budgets [1]. It enables more precise measurement and prediction of customer engagement and buying behavior [2], while enhancing firm capabilities in marketing planning, implementation, brand management, customer relationship management, and product development [3].\n\nHowever, organizations face several challenges. These include the objective limitations of data use, the time gap between data receipt and decision-making, and difficulties in storing and processing streaming data [1]. Furthermore, there are barriers such as a lack of management support, funds, resources, and enthusiasm [2]. A critical issue is the scarcity of necessary skills among employees, which is partly attributed to educational institutions failing to keep pace with technological changes [1][2][6]. Additionally, firms must address the need to restructure marketing departments and navigate concerns regarding customer privacy and data security [1][4].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "ef3b1d66-26c7-4556-bf0e-19d5248e1910",
+            "paper_id": "d3c43116-a4da-4012-8ab0-f44f336d5525",
             "title": "Big Data in marketing analytics: opportunities and problems of use"
           },
           {
             "n": 2,
-            "paper_id": "292b0339-e502-4ce0-a0cb-1494dc451b79",
+            "paper_id": "220e94b2-3eed-4099-9aa2-61085e511589",
             "title": "IMPROVING THE QUALITY OF MARKETING ANALYTICS SYSTEMS"
           },
           {
             "n": 3,
-            "paper_id": "4f357c62-dfef-4afa-b1c6-7aae03736e8b",
+            "paper_id": "2ed3c5a3-9380-4ab6-a335-86915490aa8d",
             "title": "Big Data, Marketing Analytics, and Firm Marketing Capabilities"
           },
           {
             "n": 6,
-            "paper_id": "5a3a2ad7-258f-4088-8b52-d91167671e1e",
+            "paper_id": "7568463a-2b7c-4436-9d02-031ce195d1a3",
             "title": "Marketing Analytics"
+          },
+          {
+            "n": 4,
+            "paper_id": "64d2453b-ccba-4230-b056-5481d297d8ea",
+            "title": "Marketing Analytics for Data-Rich Environments"
           }
         ],
         "invalid": [],
@@ -1029,25 +942,26 @@
           "[1] Big Data in marketing analytics: opportunities and problems of use: Big Data in marketing analytics: opportunities and problems of use. The relevance of conducting research in the direction of using Big Data to improve marketing activities has been grounded. A bibliometric analysis of publications on the subject of \u00abBig Data and marketing\u00bb in the scientometric datab",
           "[2] IMPROVING THE QUALITY OF MARKETING ANALYTICS SYSTEMS: IMPROVING THE QUALITY OF MARKETING ANALYTICS SYSTEMS. This review aimed at providing a systematic review of the current status of marketing analytics systems, and identifies possible areas of improving their quality.A total of 49 papers were shortlisted and reviewed under different sections.The foll",
           "[3] Big Data, Marketing Analytics, and Firm Marketing Capabilities: Big Data, Marketing Analytics, and Firm Marketing Capabilities. While big data, marketing analytics, and firm marketing capabilities are all potential drivers of competitive advantage, there is limited research that investigates the interrelationship between them. This study aims to address this gap",
-          "[6] Marketing Analytics: Marketing Analytics. The growth in use of social media platforms, data mining, and artificial intelligence has significantly altered the way people behave and buy products and services. Traditional marketing approaches of understanding and segmenting customers for the purposes of targeting are incre"
+          "[6] Marketing Analytics: Marketing Analytics. The growth in use of social media platforms, data mining, and artificial intelligence has significantly altered the way people behave and buy products and services. Traditional marketing approaches of understanding and segmenting customers for the purposes of targeting are incre",
+          "[4] Marketing Analytics for Data-Rich Environments: Marketing Analytics for Data-Rich Environments. The authors provide a critical examination of marketing analytics methods by tracing their historical development, examining their applications to structured and unstructured data generated within or external to a firm, and reviewing their potential to"
         ],
         "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a27",
         "error": false,
-        "answer": "In management research, natural language processing (NLP) is increasingly utilized to automatically analyze and comprehend human language [1]. Researchers employ NLP as a focal analytical technique to harness textual data, which helps advance management theories across various disciplines [1]. By reviewing articles from leading business journals, scholars have identified procedural steps and toolkits for applying NLP, while also highlighting the managerial and technological challenges associated with its use [1]. Furthermore, NLP is integrated with advanced technologies like machine learning and artificial intelligence to process large volumes of unstructured data, which can enhance decision-making and improve operational efficiency within business sectors [2].",
+        "answer": "Natural language processing (NLP) is increasingly utilized in management research to automatically analyze and comprehend human language [1]. Researchers employ NLP as a focal analytical technique to harness textual data, which helps advance management theories across various disciplines [1]. By applying these techniques, scholars can process and analyze large volumes of unstructured data, transforming it into meaningful outcomes that enhance decision-making and improve operational efficiency [2]. Furthermore, NLP applications in this field involve describing procedural steps, toolkits, and the associated advantages and disadvantages of the technology, while also addressing managerial and technological challenges to guide future research [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "ceb5e8a2-fde0-40e5-aa02-598c90971a7d",
+            "paper_id": "5d8c1121-63d7-4fb0-8e0f-f347ed6e753e",
             "title": "Natural language processing (NLP) in management research: A literature review"
           },
           {
             "n": 2,
-            "paper_id": "e20c7e57-7ca5-4754-bc32-1453d3bac522",
+            "paper_id": "01c194f8-a8b6-45c9-bc9e-97e6a09dd267",
             "title": "Natural Language Processing Applications in Business"
           }
         ],
@@ -1061,59 +975,56 @@
       },
       {
         "id": "a29",
-        "error": false,
-        "answer": "A text-to-SQL system can determine when to ask a clarifying question by executing candidate queries across potential repairs [1]. The system identifies a need for clarification only when two executions differ in a specific choice and produce different answers [1]. Once all surviving combinations of queries yield the same known answer, the system returns that result [1]. Alternatively, the system may ask a question at the first sign that a choice matters, which uses more questions per episode but fewer executions [1].",
-        "abstained": false,
-        "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "9b49e457-69ef-43c9-a48a-3051e318f763",
-            "title": "AskWise: Execution-Guided Clarification of Intent and Data in Text-to-SQL"
-          }
-        ],
-        "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] AskWise: Execution-Guided Clarification of Intent and Data in Text-to-SQL: AskWise: Execution-Guided Clarification of Intent and Data in Text-to-SQL. Two interpretations of a database question can agree on the observed records and diverge after a correction. A single record can therefore determine whether the user needs to clarify their intent. AskWise executes candidate q"
-        ],
-        "model": "gemini-3.1-flash-lite"
+        "error": true,
+        "reason": "gemini: ServerError 503"
       },
       {
         "id": "a30",
         "error": false,
-        "answer": "Addressing multi-level threats to public safety, such as terrorism and cybercrime, requires a collaborative approach that extends beyond traditional security organizations [1]. Effective responses involve a diverse range of stakeholders, including central and local government bodies, private institutions, and members of affected communities [1]. Because cultural norms regarding safety differ, organizations must adopt multi-contextual strategies rather than relying on a single, universal approach [1]. Success depends on understanding diversity, embracing complexity, and building new alliances to develop inclusive security solutions [1]. Furthermore, organizations must consider social and cultural factors to overcome potential frictions in priorities or working methods that can hinder collaboration within and across these diverse stakeholder groups [1].",
+        "answer": "Organisations address multi-level threats to public safety, such as cybercrime and terrorism, by adopting multi-contextual approaches that involve collaboration between diverse stakeholders, including national and international crime and crisis response organisations, local governments, affected communities, and private institutions [1]. Because cultural norms regarding safety differ, these collaborations must consider social and cultural aspects to overcome frictions in priorities or working methods [1]. Developing inclusive security solutions requires understanding diversity, embracing complexity, and building new alliances [1]. Furthermore, for human-centered AI systems, governance involves three levels: teams using sound software engineering practices, organizations fostering a safety culture through management strategies, and industry-wide efforts providing trustworthy certification through regulation, external audits, and insurance [3]. Finally, organizations must also navigate the challenges of digital transformation, where motivation, adaptation, and building trust are essential for navigating new operational norms [6].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "0535e8a9-7dcb-4556-b1a9-72fd8317ea2d",
+            "paper_id": "67255874-2928-4111-8215-cf5ce71997a7",
             "title": "Organisational Behaviour and Culture"
+          },
+          {
+            "n": 3,
+            "paper_id": "d80ebf28-8e32-4a34-abf2-ff16111bbb88",
+            "title": "Bridging the Gap Between Ethics and Practice: Guidelines for Reliable, Safe, and Trustworthy Human-centered AI Systems"
+          },
+          {
+            "n": 6,
+            "paper_id": "4d58fa1c-76ad-458c-b434-7ac9c72d3133",
+            "title": "Progressing Organisational Behaviour towards a New Normal"
           }
         ],
         "invalid": [],
         "cites_expected": true,
         "cited": [
-          "[1] Organisational Behaviour and Culture: Organisational Behaviour and Culture. Large-scale migration, forced displacement, organised crime, terrorism and natural disasters, but also the proliferation of child pornography, hacking, identity theft and other types of cybercrime provide very concrete challenges to public safety and can trigger"
+          "[1] Organisational Behaviour and Culture: Organisational Behaviour and Culture. Large-scale migration, forced displacement, organised crime, terrorism and natural disasters, but also the proliferation of child pornography, hacking, identity theft and other types of cybercrime provide very concrete challenges to public safety and can trigger",
+          "[3] Bridging the Gap Between Ethics and Practice: Guidelines for Reliable, Safe, and Trustworthy Human-centered AI Systems: Bridging the Gap Between Ethics and Practice: Guidelines for Reliable, Safe, and Trustworthy Human-centered AI Systems. This article attempts to bridge the gap between widely discussed ethical principles of Human-centered AI (HCAI) and practical steps for effective governance. Since HCAI systems are",
+          "[6] Progressing Organisational Behaviour towards a New Normal: Progressing Organisational Behaviour towards a New Normal. The economic and social impacts of the coronavirus pandemic have affected organisations and businesses in multiple ways. The lockdown restrictions implemented by governing bodies, have resulted in organisations changing their behaviours from"
         ],
         "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a32",
         "error": false,
-        "answer": "Quantum computing and kernel methods in machine learning share a fundamental similarity: both aim to perform computations efficiently within an intractably large Hilbert space [1]. In quantum machine learning, input data can be encoded into a quantum state, which acts as a nonlinear feature map that maps the data into a quantum Hilbert space [1]. A quantum device can then analyze this data within that feature space [1]. One approach involves using a quantum device to estimate the inner products of quantum states, thereby computing a kernel that is classically intractable [1]. This kernel can subsequently be utilized by classical kernel methods, such as support vector machines [1]. Additionally, quantum computers can implement support vector machines directly, using matrix exponentiation techniques to efficiently invert the training data's kernel matrix, potentially offering exponential speedups over classical sampling algorithms [3].",
+        "answer": "Quantum computing and kernel methods share a fundamental similarity: both aim to perform computations efficiently within an intractably large Hilbert space [1]. In quantum machine learning, encoding inputs into a quantum state functions as a nonlinear feature map that projects data into a quantum Hilbert space, where a quantum computer can then analyze it [1]. One approach to building quantum classification models involves using a quantum device to estimate the inner products of quantum states, effectively computing a kernel that is classically intractable [1]. This computed kernel can subsequently be utilized by classical kernel methods, such as support vector machines [1]. Additionally, quantum algorithms can implement support vector machines by efficiently performing matrix inversion of the training data's inner-product kernel matrix, potentially offering exponential speedups over classical sampling algorithms [3].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "2f9e4821-406f-4a8a-8e5c-dbc94bc63d18",
+            "paper_id": "c830551a-0bb5-4e72-b1bf-91c539f47106",
             "title": "Quantum Machine Learning in Feature Hilbert Spaces"
           },
           {
             "n": 3,
-            "paper_id": "53fcea33-6abd-4cad-bc81-961bf02e01a6",
+            "paper_id": "001c978d-43cd-4e0d-96e5-950e0e0d3dcf",
             "title": "Quantum Support Vector Machine for Big Data Classification"
           }
         ],
@@ -1127,60 +1038,51 @@
       },
       {
         "id": "a34",
-        "error": false,
-        "answer": "Research indicates that the increased use of industrial robots between 1990 and 2007 had robust negative effects on US employment and wages across commuting zones [1][3]. Specifically, adding one robot per thousand workers is estimated to have reduced the employment-to-population ratio by approximately 0.18 to 0.34 percentage points [3]. Regarding wages, this same increase in robot exposure is estimated to have reduced wages by 0.25 to 0.5 percent [3]. These negative impacts are distinct from other factors, such as the decline of routine jobs, offshoring, or imports from China and Mexico [3].",
-        "abstained": false,
-        "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "55b11e5e-7135-40c7-8421-96657449852c",
-            "title": "Robots and Jobs: Evidence from US Labor Markets"
-          },
-          {
-            "n": 3,
-            "paper_id": "d0e918f5-90a5-4edf-8864-c6558475c8d7",
-            "title": "Robots and Jobs: Evidence from US Labor Markets"
-          }
-        ],
-        "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] Robots and Jobs: Evidence from US Labor Markets: Robots and Jobs: Evidence from US Labor Markets. We study the effects of industrial robots on US labor markets. We show theoretically that robots may reduce employment and wages and that their local impacts can be estimated using variation in exposure to robots\u2014defined from industry-level advances i",
-          "[3] Robots and Jobs: Evidence from US Labor Markets: Robots and Jobs: Evidence from US Labor Markets. As robots and other computer-assisted technologies take over tasks previously performed by labor, there is increasing concern about the future of jobs and wages.We analyze the effect of the increase in industrial robot usage between 1990 and 2007 on U"
-        ],
-        "model": "gemini-3.1-flash-lite"
+        "error": true,
+        "reason": "gemini: ServerError 503"
       },
       {
         "id": "a35",
         "error": false,
-        "answer": "The belief that women develop thyroid cancer more frequently than men is an oversimplification [1]. While thyroid cancer is diagnosed more often in women, this gender disparity is primarily confined to the detection of small, subclinical papillary thyroid cancers [1]. Autopsy studies reveal that these small cancers are equally common in both sexes, but they are identified during life much more frequently in women than in men [1]. This phenomenon may be linked to gender differences in health care utilization and patterns of clinical thinking [1]. Consequently, women are subject to higher rates of overdetection, while men may face a risk of underdetection [1]. As the lethality of the cancer type increases, the ratio of detection between genders approaches 1:1 [1].",
+        "answer": "The belief that women develop thyroid cancer more frequently than men is an oversimplification [1]. The gender disparity is primarily confined to the detection of small, subclinical papillary thyroid cancers, which are equally common in both sexes at autopsy but are identified much more often in women during life [1]. This phenomenon may be associated with gender differences in health care utilization and patterns of clinical thinking [1]. Furthermore, a significant proportion of thyroid cancer incidence is attributable to overdiagnosis [2], which is likely substantial with population-based screening [3].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "25728246-08ac-4316-92fd-761f23383336",
+            "paper_id": "520c9f3d-1001-42bb-8d6e-705ec8dcc57b",
             "title": "Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy"
+          },
+          {
+            "n": 2,
+            "paper_id": "2c2f5af1-db96-480e-9577-b8073817b6fe",
+            "title": "Thyroid cancer incidence attributable to overdiagnosis in the United States 1981\u20132011"
+          },
+          {
+            "n": 3,
+            "paper_id": "bc8d573a-0bd7-4592-b949-546b9c7debfd",
+            "title": "Screening for Thyroid Cancer: US Preventive Services Task Force Recommendation Statement"
           }
         ],
         "invalid": [],
         "cites_expected": true,
         "cited": [
-          "[1] Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy: Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy. Importance: Thyroid cancer is more common in women than in men, but the associated causes of these differences ar"
+          "[1] Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy: Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy. Importance: Thyroid cancer is more common in women than in men, but the associated causes of these differences ar",
+          "[2] Thyroid cancer incidence attributable to overdiagnosis in the United States 1981\u20132011: Thyroid cancer incidence attributable to overdiagnosis in the United States 1981\u20132011. Papillary thyroid cancer incidence has increased in the United States from 1978 through 2011 for both men and women of all ages and races. Overdiagnosis is partially responsible for this trend, although its magnit",
+          "[3] Screening for Thyroid Cancer: US Preventive Services Task Force Recommendation Statement: Screening for Thyroid Cancer: US Preventive Services Task Force Recommendation Statement. IMPORTANCE: The incidence of thyroid cancer detection has increased by 4.5% per year over the last 10 years, faster than for any other cancer, but without a corresponding change in the mortality rate. In 2013, "
         ],
         "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a37",
         "error": false,
-        "answer": "The 16-cell alga *Gonium pectorale* transforms into a saddle shape during growth due to differential growth rates between its cells [1]. Specifically, the 12 peripheral cells grow faster than the 4 central cells, which generates hoop stress that selects the saddle mode [1]. This transformation occurs without cell division or rearrangement and is consistent with a continuum model of differential growth within F\u00f6ppl\u2013von K\u00e1rm\u00e1n theory [1].",
+        "answer": "The 16-cell alga *Gonium pectorale* transforms from a flat to a buckled saddle shape during growth because of differential growth rates between its cells [1]. Specifically, the 12 peripheral cells grow faster than the 4 central cells, which generates hoop stress that selects the saddle mode [1]. This transformation occurs without cell division or rearrangement [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "c5e9a1e3-8641-4e33-9403-9d728e7dac00",
+            "paper_id": "1e97d0b6-0222-4c10-8f08-352f841951de",
             "title": "Saddle Buckling of a Multicellular Alga Driven by Differential Growth"
           }
         ],
@@ -1193,40 +1095,19 @@
       },
       {
         "id": "a39",
-        "error": false,
-        "answer": "Graph neural networks (GNNs) are neural models that capture the dependence of graphs by utilizing message passing between the nodes of the graphs [1]. By stacking layers where nodes attend to the features of their neighborhoods, models like graph attention networks (GATs) allow nodes to assign different weights to their neighbors without requiring costly matrix operations or prior knowledge of the graph structure [3]. This process enables the model to learn from graph inputs, which is essential for tasks involving complex relational information [1].",
-        "abstained": false,
-        "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "166ed2b7-d6fb-49ba-8e41-1882be9599b3",
-            "title": "Graph neural networks: A review of methods and applications"
-          },
-          {
-            "n": 3,
-            "paper_id": "022d115a-7bcf-441f-b633-2849a6f2f95f",
-            "title": "Graph Attention Networks"
-          }
-        ],
-        "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] Graph neural networks: A review of methods and applications: Graph neural networks: A review of methods and applications. Lots of learning tasks require dealing with graph data which contains rich relation information among elements. Modeling physics systems, learning molecular fingerprints, predicting protein interface, and classifying diseases demand a mode",
-          "[3] Graph Attention Networks: Graph Attention Networks. We present graph attention networks (GATs), novel neural network architectures that operate on graph-structured data, leveraging masked self-attentional layers to address the shortcomings of prior methods based on graph convolutions or their approximations. By stacking laye"
-        ],
-        "model": "gemini-3.1-flash-lite"
+        "error": true,
+        "reason": "gemini: ServerError 503"
       },
       {
         "id": "a40",
         "error": false,
-        "answer": "Research indicates that air pollution resulting from the electricity consumption of data centers can impact communities located far from the facilities [1]. These effects are not localized, with some of the most significant impacts observed in the Midwest [1].",
+        "answer": "Electricity use by data centers generates air pollution that can impact communities located far from the facilities [1]. Research indicates that these effects are particularly significant in regions such as the Midwest [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "f1a75873-6edb-418b-b29e-9bd9201a5ed9",
+            "paper_id": "6d08f815-317a-4dc3-9c5e-4fb82cef53e1",
             "title": "Study reveals data centers\u2019 long-distance damage to air quality"
           }
         ],
@@ -1314,13 +1195,13 @@
       {
         "id": "a02",
         "error": false,
-        "answer": "The Society of Applied Mathematics and Mechanics (GAMM) was founded in 1922 by Ludwig Prandtl and Richard von Mises [1].",
+        "answer": "Ludwig Prandtl and Richard von Mises founded the Society of Applied Mathematics and Mechanics (GAMM) in 1922. [1]",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "eaea6bf3-788b-441e-9466-16715eb0363e",
+            "paper_id": "d08ffbce-900f-45cb-aa3d-b48b5b6bdaf4",
             "title": "The International Association of Applied Mathematics and Mechanics"
           }
         ],
@@ -1334,13 +1215,13 @@
       {
         "id": "a04",
         "error": false,
-        "answer": "[2] suggests that scBIG++ can model heterogeneity by connecting expression-adaptive gene modules with population-conditioned generation, which enables the framework to preserve shared gene structure while accommodating cellular variation. This allows the framework to accommodate a wider range of genes, including those that are not highly variable.",
+        "answer": "Existing models often focus on highly variable genes, restricting the expression changes available for downstream analysis. However, cells exposed to the same intervention can show heterogeneous expression responses, with coordinated gene programs active to different degrees. To address this, scBIG++ proposes a full-gene perturbation prediction framework that models this heterogeneity by connecting expression-adaptive gene modules with population-conditioned generation. Gene-Relation Clustering organizes genes into common windows, within which Dynamic SoftSub learns expression-dependent submodule memberships. This shared organization enables Set-GCAE to exchange information about corresponding gene groups across control cells, placing individual representations in their source-population context. [2]",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 2,
-            "paper_id": "3d3f3957-c7ad-437a-8aad-e0dca284b0df",
+            "paper_id": "b3574182-a8a6-4a4a-ba9d-0085cdb41408",
             "title": "scBIG++: Learning Across Genes and Cells to Predict Single-Cell Perturbation Responses"
           }
         ],
@@ -1354,33 +1235,39 @@
       {
         "id": "a05",
         "error": false,
-        "answer": "According to Jean Pisani-Ferry [1], climate policy is macroeconomic policy because it has significant implications for the economy, including the need for a challenging transition to carbon neutrality, which will lead to serious, immediate economic implications such as equipment losing economic value, plants closing, and employees being reallocated.",
+        "answer": "Climate policy is macroeconomic policy because it has significant implications for the overall economy, including the potential for serious, immediate economic implications, such as equipment losing economic value, plants closing, and employees being reallocated [1]. The transition to a carbon-neutral economy will require significant investment to repair or rebuild infrastructure and the capital stock, which will have macroeconomic effects [1]. Furthermore, climate policy uncertainty can introduce risk into the decision to invest in capital used in conjunction with fossil fuels, reducing carbon emissions, but also affecting the overall economy [2].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "bb1f48b0-4874-41f8-96a2-d4c52862d942",
+            "paper_id": "51f55d9e-d207-48b7-93e2-c31f6ab8164f",
             "title": "Climate policy is macroeconomic policy, and the implications will be significant"
+          },
+          {
+            "n": 2,
+            "paper_id": "9baf0284-cbad-4a6d-a942-4985d3b5128d",
+            "title": "The Macro Effects of Climate Policy Uncertainty"
           }
         ],
         "invalid": [],
         "cites_expected": true,
         "cited": [
-          "[1] Climate policy is macroeconomic policy, and the implications will be significant: Climate policy is macroeconomic policy, and the implications will be significant. For all the long-term benefits of urgently addressing climate change, economic policymakers must plan for a challenging transition to carbon neutrality. Pretending that the costs will be trivial is dangerous. Estimates"
+          "[1] Climate policy is macroeconomic policy, and the implications will be significant: Climate policy is macroeconomic policy, and the implications will be significant. For all the long-term benefits of urgently addressing climate change, economic policymakers must plan for a challenging transition to carbon neutrality. Pretending that the costs will be trivial is dangerous. Estimates",
+          "[2] The Macro Effects of Climate Policy Uncertainty: The Macro Effects of Climate Policy Uncertainty. Uncertainty surrounding if and when the U.S. government will implement a federal climate policy introduces risk into the decision to invest in capital used in conjunction with fossil fuels. To quantify the macroeconomic impacts of this climate policy "
         ],
         "model": "llama3.2:3b"
       },
       {
         "id": "a07",
         "error": false,
-        "answer": "According to [1], mainstream competition law scholarship in developed countries has recently taken center stage in exploring the issue of inequality and poverty, with some literature arguing for a different paradigm that would actively engage with economic inequality and its causes. The study suggests that the economic foundations of mainstream competition law in welfare economics and the separation of economic efficiency from distributive justice are the main difficulties in enriching competition law with equity concerns. However, it concludes that the institutional argument against equity concerns in competition law does not stand serious scrutiny. [1]",
+        "answer": "Competition law should address economic inequality and poverty. [1] The study explores the main difficulty in enriching competition law with equity concerns, which is the economic foundations of mainstream competition law in welfare economics. [1] However, the institutional argument against equity concerns in competition law does not stand serious scrutiny. [1] The study concludes that there is no trade-off between equality and efficiency, and that a fairness-driven competition law is possible. [1] This suggests that competition law can and should address economic inequality and poverty.",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "071501bd-483a-460c-b1ae-f6933bedc838",
+            "paper_id": "4f37c19b-c840-4008-8a4a-bfe25a83a22b",
             "title": "Competition Law as a Form of Social Regulation"
           }
         ],
@@ -1394,21 +1281,13 @@
       {
         "id": "a09",
         "error": false,
-        "answer": "CrackNet detects pavement cracks on 3D asphalt surfaces without pooling layers by using a technique of invariant image width and height through all layers. This allows the network to maintain the same spatial resolution throughout its layers, ensuring pixel-perfect accuracy. [1]",
+        "answer": "CrackNet detects pavement cracks on 3D asphalt surfaces without pooling layers by using a technique of invariant image width and height through all layers.",
         "abstained": false,
         "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "a3f792b7-4a73-4989-a4b2-b2f8e6453034",
-            "title": "Automated Pixel\u2010Level Pavement Crack Detection on 3D Asphalt Surfaces Using a Deep\u2010Learning Network"
-          }
-        ],
+        "citations": [],
         "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] Automated Pixel\u2010Level Pavement Crack Detection on 3D Asphalt Surfaces Using a Deep\u2010Learning Network: Automated Pixel\u2010Level Pavement Crack Detection on 3D Asphalt Surfaces Using a Deep\u2010Learning Network. The CrackNet, an efficient architecture based on the Convolutional Neural Network (CNN), is proposed in this article for automated pavement crack detection on 3D asphalt surfaces with explicit object"
-        ],
+        "cites_expected": false,
+        "cited": [],
         "model": "llama3.2:3b"
       },
       {
@@ -1426,23 +1305,23 @@
       {
         "id": "a12",
         "error": false,
-        "answer": "Data mining is applied to medical databases in the big data era by searching for potentially valuable knowledge from large amounts of data, mainly divided into data preparation and data mining, and expression and analysis of results [1]. It is a mature information processing technology that applies database technology, which is a software science that researches manages, and applies databases [1]. Data mining techniques are used to extract useful and interesting associations among members of large data sets, and algorithms that implement sequential data mining generally deal with categorical patterns [3]. Additionally, data mining has been shown to demonstrate excellent performance in evaluating patient risks and assisting clinical decision-making in building disease-prediction models [2].",
+        "answer": "Data mining is applied to medical databases in the big data era to search for potentially valuable knowledge from large amounts of data, mainly through data preparation and data mining, and expression and analysis of results [1]. It is a mature information processing technology that applies database technology, and database technology is a software science that researches, manages, and applies databases [1]. Data mining techniques are used to extract useful and interesting associations among members of large data sets, and algorithms that implement sequential data mining generally deal with categorical patterns [3]. In clinical big-data research, data mining has unique advantages, especially in large-scale medical public databases, and has been demonstrated to have excellent performance in evaluating patient risks and assisting clinical decision-making in building disease-prediction models [2].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "c3c58adf-4c21-4b19-b466-16868edb3dd5",
+            "paper_id": "82c6fb0e-cc3e-4702-b07a-b8260fea9562",
             "title": "Brief introduction of medical database and data mining technology in big data era"
           },
           {
             "n": 3,
-            "paper_id": "6adbd48f-848d-4784-be14-3586e9af8a6d",
+            "paper_id": "1d2647f3-0645-4a12-843d-39b04cb1b47b",
             "title": "Data Mining and Knowledge Discovery"
           },
           {
             "n": 2,
-            "paper_id": "43f8e6cd-f818-4aeb-9719-60685e05c2f1",
+            "paper_id": "44d556c6-289c-4149-8ffa-c32369fd232a",
             "title": "Data mining in clinical big data: the frequently used databases, steps, and methodological models"
           }
         ],
@@ -1458,33 +1337,39 @@
       {
         "id": "a14",
         "error": false,
-        "answer": "According to John Toye's article [2], the claim that development economics is a separate branch of economics rose and fell between 1960 and 1980. The rise of this claim was tied to the hegemonic shift between Britain and the United States in the central decades of the twentieth century. However, the claim's fall was due to the collapse of the doctrine, which was influenced by the crisis of the discipline between the 1960s and 1970s.",
+        "answer": "The claim that development economics is a separate branch of economics rose and fell between 1960 and 1980 as a result of the collapse of the doctrinal claim that development economics was a distinct and independent branch of economics from neoclassical economics. [2] This collapse was due to the influence of behavioral economics and randomized control trials, which led to a shift in the focus of development policy. [2] The rise of development economics was initially driven by the desire to explain \"change\" in neoclassical models, and it was closely tied to wartime economic management, interwar technocratic rationalization movement, and the Cold War rearrangement of power knowledge nexus. [5] However, the discipline eventually declined as neo-classical economics gained prominence.",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 2,
-            "paper_id": "dc555a8b-db91-44e8-a422-f2504d616d75",
+            "paper_id": "ff8f2203-39b1-47b6-b116-39917b37a4bd",
             "title": "The Counterrevolution in Development Economics"
+          },
+          {
+            "n": 5,
+            "paper_id": "875ac670-edce-4774-97b7-beeb31a3da08",
+            "title": "Genealogy of Development Economics : Sociotechnical Imaginaires of Development and the Technopolitics of Economics"
           }
         ],
         "invalid": [],
         "cites_expected": true,
         "cited": [
-          "[2] The Counterrevolution in Development Economics: The Counterrevolution in Development Economics. This article charts the rise and fall of the claim that development economics is a separate, independent branch of economics from neoclassical economics, from 1960 to 1980. It also traces the changes in development policy that followed the collapse of "
+          "[2] The Counterrevolution in Development Economics: The Counterrevolution in Development Economics. This article charts the rise and fall of the claim that development economics is a separate, independent branch of economics from neoclassical economics, from 1960 to 1980. It also traces the changes in development policy that followed the collapse of ",
+          "[5] Genealogy of Development Economics : Sociotechnical Imaginaires of Development and the Technopolitics of Economics: Genealogy of Development Economics : Sociotechnical Imaginaires of Development and the Technopolitics of Economics. The expansion of Neo-Liberalism marginalized development economics, once crown jewel of modern economics, driving it out of the mainstream economics. This article attempts to explain h"
         ],
         "model": "llama3.2:3b"
       },
       {
         "id": "a15",
         "error": false,
-        "answer": "According to passage [1], the software that can be used to construct and view bibliometric maps is VOSviewer.",
+        "answer": "VOSviewer [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "0f28a564-2420-45fe-8580-04c9a90b5fbc",
+            "paper_id": "034da043-b3ba-469f-a196-cde0f86b7d73",
             "title": "Software survey: VOSviewer, a computer program for bibliometric mapping"
           }
         ],
@@ -1498,13 +1383,13 @@
       {
         "id": "a17",
         "error": false,
-        "answer": "According to passage [2], FinTech lenders charge Latinx/African-American borrowers 7.9 and 3.6 basis points more for purchase and refinance mortgages, respectively, costing them $765M in aggregate per year in extra interest.",
+        "answer": "FinTech lenders charge Latinx and African-American mortgage borrowers more, with a 7.9 basis point difference for purchase mortgages and a 3.6 basis point difference for refinance mortgages, costing them $765M in aggregate per year in extra interest [2].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 2,
-            "paper_id": "43f631a8-9ec8-4241-9e9d-bddc917eef22",
+            "paper_id": "5aa29112-885e-4106-a531-799735e12949",
             "title": "Consumer-Lending Discrimination in the FinTech Era"
           }
         ],
@@ -1518,13 +1403,13 @@
       {
         "id": "a19",
         "error": false,
-        "answer": "[1] states that recognizing k-inducible digraphs is NP-complete for every fixed k \u2265 3.",
+        "answer": "Recognizing k-inducible digraphs is NP-complete [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "3110ff6f-f1e5-456d-8de3-565411dad5b8",
+            "paper_id": "5dde5ac5-d59f-420c-af8b-11d2b70ae61d",
             "title": "Recognizing $k$-inducible Digraphs is NP-complete"
           }
         ],
@@ -1538,13 +1423,13 @@
       {
         "id": "a20",
         "error": false,
-        "answer": "Performative methods in the history of science are understood broadly to cover every methodology in which a historian or philosopher of science engages in embodied interaction with sources, tools, and materials that do not traditionally belong to historical research, with the aim of answering a historical research question. [1]",
+        "answer": "Performative methods in the history of science are methodologies that involve embodied interaction with sources, tools, and materials that do not traditionally belong to historical research, with the aim of answering a historical research question [1]. They cover every methodology in which a historian or philosopher of science engages in embodied interaction with sources, tools, and materials [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "7b835149-ff1b-4493-91a2-4096b81a61b8",
+            "paper_id": "818b1cf7-2100-4a43-ae52-2f0f042baaf9",
             "title": "Rethinking Performative Methods in the History of Science"
           }
         ],
@@ -1558,53 +1443,37 @@
       {
         "id": "a22",
         "error": false,
-        "answer": "According to [1], Vai\u015be\u1e63ika philosophy understands salvation (mok\u1e63a) as the doctrine of salvation (ni\u1e25\u015breyasa), which is a comprehensive description of the concept of salvation in Vai\u015be\u1e63ika.",
+        "answer": "Vai\u015be\u1e63ika philosophy understands salvation (mok\u1e63a) as the attainment of perfection and simplicity, where the individual self (j\u012bv\u0101tman) merges with the ultimate reality (\u0101tman). This is achieved through the realization of the true nature of reality and the self, and is considered essential for the study of other Indian sciences and comparative philosophy.",
         "abstained": false,
         "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "0a790e26-4fb7-455e-b6f1-dae211c4615b",
-            "title": "Salvation in Indian Philosophy: Perfection and Simplicity for Vai\u015be\u1e63ika"
-          }
-        ],
+        "citations": [],
         "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] Salvation in Indian Philosophy: Perfection and Simplicity for Vai\u015be\u1e63ika: Salvation in Indian Philosophy: Perfection and Simplicity for Vai\u015be\u1e63ika. This book offers a comprehensive description of the \u2018doctrine of salvation\u2019 (ni\u1e25\u015breyasa/ mok\u1e63a) and Vai\u015be\u1e63ika, one of the oldest philosophical systems of Indian philosophy and provides an overview of theories in other related I"
-        ],
+        "cites_expected": false,
+        "cited": [],
         "model": "llama3.2:3b"
       },
       {
         "id": "a24",
         "error": false,
-        "answer": "[1] proposes an interactive semi-parametric learning framework that learns both the physical parameters and the residual under a single shared prediction-error objective. This framework recursively updates the physical parameters and the residual in turn, each guided by the other's latest update, and accepts updates only if they do not increase the shared objective.",
+        "answer": "Existing methods learn from on-track data by adapting the physical parameters of the nominal model or by learning a residual that captures the remaining mismatch. However, these methods typically handle either the physical parameters or the residual separately, which restricts their ability to resolve the mismatch. To address this limitation, an interactive semi-parametric learning framework is proposed that learns both the physical parameters and the residual under a single shared prediction-error objective.",
         "abstained": false,
         "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "054b06b6-7449-438c-b7c6-396c0ebdbc4d",
-            "title": "Interactive Semi-Parametric On-Track Learning for Vehicle Dynamics in Autonomous Racing"
-          }
-        ],
+        "citations": [],
         "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] Interactive Semi-Parametric On-Track Learning for Vehicle Dynamics in Autonomous Racing: Interactive Semi-Parametric On-Track Learning for Vehicle Dynamics in Autonomous Racing. Autonomous racing requires an accurate vehicle dynamics model near the limits of handling, yet a mismatch between the nominal and actual dynamics inevitably remains. To reduce this mismatch, existing methods lea"
-        ],
+        "cites_expected": false,
+        "cited": [],
         "model": "llama3.2:3b"
       },
       {
         "id": "a25",
         "error": false,
-        "answer": "According to [1], the main advantages of using big data in marketing analytics include improving interaction with customers, improved positioning of brands, optimization of the marketing budget, and improvement of the effectiveness of predictive analytics. However, the main problems of using big data for the development of marketing analytics include objective limitation of the use of big data, the time gap between the occurrence and receipt of processed data for decision-making, storage and processing of streaming data, the need to acquire new competencies by employees of the marketing department, and the need to improve the structure of the marketing department.",
+        "answer": "The opportunities of using big data in marketing analytics include improving interaction with customers, improved positioning of brands, optimization of the marketing budget, and improvement of the effectiveness of predictive analytics. [1] The main advantages of using big data in marketing analytics have been analyzed. \n\nThe problems of using big data for the development of marketing analytics include objective limitation of the use of Big Data, the time gap between the occurrence and receipt of processed data for decision-making, storage and processing of streaming data, the need to acquire new competencies by employees of the marketing department, and the need to improve the structure of the marketing department. [1]",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "ef3b1d66-26c7-4556-bf0e-19d5248e1910",
+            "paper_id": "d3c43116-a4da-4012-8ab0-f44f336d5525",
             "title": "Big Data in marketing analytics: opportunities and problems of use"
           }
         ],
@@ -1618,13 +1487,13 @@
       {
         "id": "a27",
         "error": false,
-        "answer": "According to the literature review by Yue Kang et al. [1], natural language processing (NLP) has been employed as an analytical technique in management research, particularly in the UT Dallas List of 24 Leading Business Journals. The authors review articles that utilize NLP to analyze and comprehend human language, highlighting its advantages and disadvantages, and providing a walkthrough on how to employ NLP in management research.",
+        "answer": "Natural language processing (NLP) has been used in management research to automatically analyze and comprehend human language, and to harness textual data for advancing management theories across multiple disciplines. Researchers have employed NLP as an analytical technique to analyze articles in the UT Dallas List of 24 Leading Business Journals, describing available toolkits and procedural steps for its application, as well as its advantages and disadvantages. [1]",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "ceb5e8a2-fde0-40e5-aa02-598c90971a7d",
+            "paper_id": "5d8c1121-63d7-4fb0-8e0f-f347ed6e753e",
             "title": "Natural language processing (NLP) in management research: A literature review"
           }
         ],
@@ -1638,13 +1507,13 @@
       {
         "id": "a29",
         "error": false,
-        "answer": "According to passage [1], a text-to-SQL system can decide when to ask the user a clarifying question by executing candidate queries across possible repairs and asking about a choice only when two executions differ in that choice alone and give different answers.",
+        "answer": "A text-to-SQL system can decide when to ask the user a clarifying question by executing candidate queries across possible repairs and asking about a choice only when two executions differ in that choice alone and give different answers [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "9b49e457-69ef-43c9-a48a-3051e318f763",
+            "paper_id": "567cf30b-4873-4bd2-8c71-2e51ff66dfe4",
             "title": "AskWise: Execution-Guided Clarification of Intent and Data in Text-to-SQL"
           }
         ],
@@ -1658,33 +1527,25 @@
       {
         "id": "a30",
         "error": false,
-        "answer": "Organisations respond to multi-level threats to public safety by adopting multi-contextual approaches that involve not only established national and international crime and crisis response organisations, but also central and local government organisations, local members of affected communities, and private institutions. [1] Collaborations within and across security organisations and diverse stakeholders can be hampered by frictions about priorities or ways of working, and considering social and cultural aspects is fundamental to overcoming such obstacles. [1] Understanding diversity, embracing complexity, and building new alliances are key for the development of inclusive security solutions with multiple stakeholder groups and within diverse cultural contexts. [1]",
+        "answer": "Organisations respond to multi-level threats to public safety by adopting multi-contextual approaches that involve not only established national and international crime and crisis response organisations, but also central and local government organisations, local members of affected communities, and private institutions. Collaborations within and across security organisations and diverse stakeholders can be hampered by frictions about priorities or ways of working, and considering social and cultural aspects is fundamental to overcoming such obstacles. Understanding diversity, embracing complexity, and building new alliances are key for the development of inclusive security solutions with multiple stakeholder groups and within diverse cultural contexts.",
         "abstained": false,
         "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "0535e8a9-7dcb-4556-b1a9-72fd8317ea2d",
-            "title": "Organisational Behaviour and Culture"
-          }
-        ],
+        "citations": [],
         "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] Organisational Behaviour and Culture: Organisational Behaviour and Culture. Large-scale migration, forced displacement, organised crime, terrorism and natural disasters, but also the proliferation of child pornography, hacking, identity theft and other types of cybercrime provide very concrete challenges to public safety and can trigger"
-        ],
+        "cites_expected": false,
+        "cited": [],
         "model": "llama3.2:3b"
       },
       {
         "id": "a32",
         "error": false,
-        "answer": "Quantum computing and kernel methods in machine learning are related in that they both aim to efficiently perform computations in an intractably large Hilbert space [1]. The process of encoding inputs in a quantum state is interpreted as a nonlinear feature map that maps data to a quantum Hilbert space, allowing a quantum computer to analyze the input data in this feature space [1]. This connection is similar to the idea of kernel methods in machine learning, which also aim to efficiently perform computations in a high-dimensional space [1].",
+        "answer": "Quantum computing and kernel methods in machine learning are related in that they both aim to efficiently perform computations in an intractably large Hilbert space [1]. The process of encoding inputs in a quantum state is interpreted as a nonlinear feature map that maps data to a quantum Hilbert space, allowing a quantum computer to analyze the input data in this feature space [1]. This link between quantum computing and kernel methods in machine learning opens up a new avenue for the design of quantum machine learning algorithms.",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "2f9e4821-406f-4a8a-8e5c-dbc94bc63d18",
+            "paper_id": "c830551a-0bb5-4e72-b1bf-91c539f47106",
             "title": "Quantum Machine Learning in Feature Hilbert Spaces"
           }
         ],
@@ -1698,13 +1559,13 @@
       {
         "id": "a34",
         "error": false,
-        "answer": "According to the passage [3], the increase in industrial robot usage between 1990 and 2007 had a negative effect on US employment and wages. The study found that robots may reduce employment and wages, and that the local labor market effects of robots can be estimated by regressing the change in employment and wages on the exposure to robots in each local labor market. The estimates suggest that one more robot per thousand workers reduces the employment-to-population ratio by 0.18-0.34 percentage points and wages by 0.25-0.5 percent.",
+        "answer": "According to [3], industrial robots had a negative effect on US employment and wages between 1990 and 2007. The study found that areas most exposed to robots after 1990 did not exhibit any differential trends before then, and that robots' impact is distinct from other capital and technologies. The estimated effect of one more robot per thousand workers is a reduction in the employment-to-population ratio by 0.18-0.34 percentage points and wages by 0.25-0.5 percent.",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 3,
-            "paper_id": "d0e918f5-90a5-4edf-8864-c6558475c8d7",
+            "paper_id": "17a96c84-a715-40cf-8c42-ec8087bd390e",
             "title": "Robots and Jobs: Evidence from US Labor Markets"
           }
         ],
@@ -1718,73 +1579,49 @@
       {
         "id": "a35",
         "error": false,
-        "answer": "The study [1] found that the gender disparity in thyroid cancer diagnosis is mostly confined to the detection of small subclinical PTCs, which are equally common in both sexes at autopsy but identified during life much more often in women than men. As the lethality of the cancer type increases, the ratio of detection by gender approaches 1:1. This phenomenon may be associated with gender differences in healthcare utilization and patterns of clinical thinking, which can harm both women, who are subject to overdetection, and men, who may be at risk of underdetection.",
+        "answer": "The gender disparity in thyroid cancer diagnosis is mostly confined to the detection of small subclinical papillary thyroid cancer (PTC) in women, which are equally common in both sexes at autopsy but identified during life much more often in women than men. As the lethality of the cancer type increases, the ratio of detection by gender approaches 1:1. This phenomenon may be associated with gender differences in healthcare utilization and patterns of clinical thinking, which can harm both women, who are subject to overdetection, and men, who may be at risk of underdetection.",
         "abstained": false,
         "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "25728246-08ac-4316-92fd-761f23383336",
-            "title": "Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy"
-          }
-        ],
+        "citations": [],
         "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy: Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy. Importance: Thyroid cancer is more common in women than in men, but the associated causes of these differences ar"
-        ],
+        "cites_expected": false,
+        "cited": [],
         "model": "llama3.2:3b"
       },
       {
         "id": "a37",
         "error": false,
-        "answer": "According to passage [1], the alga Gonium pectorale buckles into a saddle shape as it grows due to differential growth between the peripheral and central cells. The peripheral cells grow faster than the central cells, producing hoop stress that selects the saddle mode.",
+        "answer": "The alga Gonium pectorale buckles into a saddle shape as it grows due to differential growth between the peripheral and central cells, resulting in hoop stress that selects the saddle mode. This is consistent with a continuum model of differential growth within F\u00f6ppl-von K\u00e1rm\u00e1n theory, which yields information on the mechanical properties of the extracellular matrix.",
         "abstained": false,
         "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "c5e9a1e3-8641-4e33-9403-9d728e7dac00",
-            "title": "Saddle Buckling of a Multicellular Alga Driven by Differential Growth"
-          }
-        ],
+        "citations": [],
         "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] Saddle Buckling of a Multicellular Alga Driven by Differential Growth: Saddle Buckling of a Multicellular Alga Driven by Differential Growth. During development of many simple multicellular organisms there is a complex interplay between cell growth and generation of an extracellular matrix that confers structure. We study this problem quantitatively using $Gonium~pecto"
-        ],
+        "cites_expected": false,
+        "cited": [],
         "model": "llama3.2:3b"
       },
       {
         "id": "a39",
         "error": false,
-        "answer": "Graph neural networks (GNNs) capture the dependence of graphs via message passing between the nodes of graphs. [1]",
+        "answer": "Graph neural networks capture the dependence of graphs via message passing between the nodes of graphs.",
         "abstained": false,
         "insufficient": false,
-        "citations": [
-          {
-            "n": 1,
-            "paper_id": "166ed2b7-d6fb-49ba-8e41-1882be9599b3",
-            "title": "Graph neural networks: A review of methods and applications"
-          }
-        ],
+        "citations": [],
         "invalid": [],
-        "cites_expected": true,
-        "cited": [
-          "[1] Graph neural networks: A review of methods and applications: Graph neural networks: A review of methods and applications. Lots of learning tasks require dealing with graph data which contains rich relation information among elements. Modeling physics systems, learning molecular fingerprints, predicting protein interface, and classifying diseases demand a mode"
-        ],
+        "cites_expected": false,
+        "cited": [],
         "model": "llama3.2:3b"
       },
       {
         "id": "a40",
         "error": false,
-        "answer": "According to a study, air pollution from data center electricity use can affect communities far from the facilities, with some of the highest impacts in the Midwest [1].",
+        "answer": "Research has shown that air pollution from data center electricity use can affect communities far from the facilities, with some of the highest impacts in the Midwest [1].",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "f1a75873-6edb-418b-b29e-9bd9201a5ed9",
+            "paper_id": "6d08f815-317a-4dc3-9c5e-4fb82cef53e1",
             "title": "Study reveals data centers\u2019 long-distance damage to air quality"
           }
         ],
@@ -1878,17 +1715,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "eaea6bf3-788b-441e-9466-16715eb0363e",
+            "paper_id": "d08ffbce-900f-45cb-aa3d-b48b5b6bdaf4",
             "title": "The International Association of Applied Mathematics and Mechanics"
           },
           {
             "n": 2,
-            "paper_id": "53ecde15-b43e-4b96-b53d-9cb95e7a1c8d",
+            "paper_id": "7f977932-d4e6-43f2-bf10-54f899b67828",
             "title": "Journal of Applied Mathematics and Computational Mechanics"
           },
           {
             "n": 3,
-            "paper_id": "df57180b-657a-4062-9a27-3e7e117421a7",
+            "paper_id": "8160cd51-126b-4739-9188-198c9a1aa6a7",
             "title": "The philosophical problems of applied mathematics."
           }
         ],
@@ -1910,17 +1747,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "12084941-0489-4eb6-afcd-10a17c9b8bd0",
+            "paper_id": "acb96c66-9674-4c68-af01-11f12e6714c3",
             "title": "OCCAM: Improved Single-Cell Representation Learning and Perturbation Effect Prediction"
           },
           {
             "n": 2,
-            "paper_id": "3d3f3957-c7ad-437a-8aad-e0dca284b0df",
+            "paper_id": "b3574182-a8a6-4a4a-ba9d-0085cdb41408",
             "title": "scBIG++: Learning Across Genes and Cells to Predict Single-Cell Perturbation Responses"
           },
           {
             "n": 3,
-            "paper_id": "287d2e00-ce0c-42fd-aaf0-a4f92fb7f693",
+            "paper_id": "4e947a99-2667-4c29-9919-e2c4e2a86cc9",
             "title": "S1Pert: Scalable Target-Specific Gene Response Prediction with System-One Intelligence"
           }
         ],
@@ -1942,17 +1779,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "bb1f48b0-4874-41f8-96a2-d4c52862d942",
+            "paper_id": "51f55d9e-d207-48b7-93e2-c31f6ab8164f",
             "title": "Climate policy is macroeconomic policy, and the implications will be significant"
           },
           {
             "n": 2,
-            "paper_id": "d47ef156-92c1-4f94-aee5-c8dace356dec",
+            "paper_id": "9baf0284-cbad-4a6d-a942-4985d3b5128d",
             "title": "The Macro Effects of Climate Policy Uncertainty"
           },
           {
             "n": 3,
-            "paper_id": "86457346-c1f4-4069-85b7-d4bba0e668bc",
+            "paper_id": "e2b71201-ceb5-412b-8502-2876f675453d",
             "title": "Climate Policy, Financial Frictions, and Transition Risk"
           }
         ],
@@ -1974,17 +1811,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "071501bd-483a-460c-b1ae-f6933bedc838",
+            "paper_id": "4f37c19b-c840-4008-8a4a-bfe25a83a22b",
             "title": "Competition Law as a Form of Social Regulation"
           },
           {
             "n": 2,
-            "paper_id": "48c613a8-cc66-4299-8a38-1b80dbc0ef30",
+            "paper_id": "48c0b891-b7d8-487e-bd6e-5c6889c71576",
             "title": "Competition Law in Developing Countries"
           },
           {
             "n": 3,
-            "paper_id": "1f637ddd-ef7b-4d33-a08c-93a2a3a3d396",
+            "paper_id": "fde1d45e-cbfa-4de6-a466-9bd42b5ec84c",
             "title": "Competition law"
           }
         ],
@@ -2006,17 +1843,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "a3f792b7-4a73-4989-a4b2-b2f8e6453034",
+            "paper_id": "d31dc56c-1529-4c30-8bf9-3f5e2667ff13",
             "title": "Automated Pixel\u2010Level Pavement Crack Detection on 3D Asphalt Surfaces Using a Deep\u2010Learning Network"
           },
           {
             "n": 2,
-            "paper_id": "75f100c9-da87-4b45-bb24-4faed30584bf",
+            "paper_id": "1b9be510-707f-4fdd-93cd-fd8b7d0cb94f",
             "title": "Quantitative Measurement of Pavement Distress based on Vehicle Camera and Perspective Correction"
           },
           {
             "n": 3,
-            "paper_id": "99f2675f-50e4-40e8-b293-ca0f7630958c",
+            "paper_id": "f193bb91-51eb-44d5-8660-b2012c672417",
             "title": "A review of convolutional neural networks in computer vision"
           }
         ],
@@ -2038,17 +1875,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "a6938259-da75-43fe-80d8-d8b2e22d8cd7",
+            "paper_id": "1b090226-b811-43e0-a8c7-75585aaa073a",
             "title": "Decoupling Exciton Energetics from Wavefunction Geometry in Imide-Based Defect Double Antiperovskites"
           },
           {
             "n": 2,
-            "paper_id": "829fe8b4-ee99-45dc-a8d4-13da8f48d2f7",
+            "paper_id": "f891a35a-55c0-4f03-ac01-b1ed5bd3b763",
             "title": "A Comprehensive Review of Condensed Matter Physics"
           },
           {
             "n": 3,
-            "paper_id": "7ee10f21-336e-458f-a99c-1ad6fc279090",
+            "paper_id": "3399ca50-77a8-4201-b1ce-d4d2ad825730",
             "title": "Frustration-Stabilized Hexamerons and Their Topological Magnons in Janus MXene"
           }
         ],
@@ -2070,17 +1907,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "c3c58adf-4c21-4b19-b466-16868edb3dd5",
+            "paper_id": "82c6fb0e-cc3e-4702-b07a-b8260fea9562",
             "title": "Brief introduction of medical database and data mining technology in big data era"
           },
           {
             "n": 2,
-            "paper_id": "43f8e6cd-f818-4aeb-9719-60685e05c2f1",
+            "paper_id": "44d556c6-289c-4149-8ffa-c32369fd232a",
             "title": "Data mining in clinical big data: the frequently used databases, steps, and methodological models"
           },
           {
             "n": 3,
-            "paper_id": "6adbd48f-848d-4784-be14-3586e9af8a6d",
+            "paper_id": "1d2647f3-0645-4a12-843d-39b04cb1b47b",
             "title": "Data Mining and Knowledge Discovery"
           }
         ],
@@ -2102,17 +1939,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "34a26ce5-8896-409b-8d58-10d2268a2af6",
+            "paper_id": "1dcb6219-9af4-42a1-a9b7-62135385fe62",
             "title": "The Birth of Development Economics"
           },
           {
             "n": 2,
-            "paper_id": "dc555a8b-db91-44e8-a422-f2504d616d75",
+            "paper_id": "ff8f2203-39b1-47b6-b116-39917b37a4bd",
             "title": "The Counterrevolution in Development Economics"
           },
           {
             "n": 3,
-            "paper_id": "9c95cdad-8970-4647-9b03-1dbf9a8cbb5d",
+            "paper_id": "a50da7c8-f98e-4d99-aec6-8bd96317ca7f",
             "title": "Writing the History of Development Economics"
           }
         ],
@@ -2134,17 +1971,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "0f28a564-2420-45fe-8580-04c9a90b5fbc",
+            "paper_id": "034da043-b3ba-469f-a196-cde0f86b7d73",
             "title": "Software survey: VOSviewer, a computer program for bibliometric mapping"
           },
           {
             "n": 2,
-            "paper_id": "57eb12f7-7cde-4493-88ee-6815c9c7eb69",
+            "paper_id": "10dba331-0a1a-4b7f-832a-3aedddf9a051",
             "title": "Digital Humanities"
           },
           {
             "n": 3,
-            "paper_id": "c2e60bfe-363b-4180-ae52-fb474a8ca120",
+            "paper_id": "8951468e-8b90-44da-8fde-d8ccbf65e70b",
             "title": "Review on 100% Renewable Energy System Analyses\u2014A Bibliometric Perspective"
           }
         ],
@@ -2166,17 +2003,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "e345f88e-1be5-419e-a1d1-a56a283770dd",
+            "paper_id": "7e85f3e1-2cbb-44d9-8638-3f3c4e44be99",
             "title": "The Role of Technology in Mortgage Lending"
           },
           {
             "n": 2,
-            "paper_id": "43f631a8-9ec8-4241-9e9d-bddc917eef22",
+            "paper_id": "5aa29112-885e-4106-a531-799735e12949",
             "title": "Consumer-Lending Discrimination in the FinTech Era"
           },
           {
             "n": 3,
-            "paper_id": "20035b61-846a-4f79-9e8e-250b5b2d0362",
+            "paper_id": "38564f79-91f3-40d6-809e-7de76fc5b828",
             "title": "The Role of Technology in Mortgage Lending"
           }
         ],
@@ -2198,17 +2035,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "3110ff6f-f1e5-456d-8de3-565411dad5b8",
+            "paper_id": "5dde5ac5-d59f-420c-af8b-11d2b70ae61d",
             "title": "Recognizing $k$-inducible Digraphs is NP-complete"
           },
           {
             "n": 2,
-            "paper_id": "f5edb205-1bb0-4440-8a01-f3e432f68105",
+            "paper_id": "8f523c09-3ae9-4995-a165-e8b822645905",
             "title": "Graph Theory"
           },
           {
             "n": 3,
-            "paper_id": "5161290d-9e32-4f92-a389-11001fe04b07",
+            "paper_id": "ca03527e-a03b-45a1-8a00-9d15ff50ff7a",
             "title": "On the factorization of Dirac hypergraphs"
           }
         ],
@@ -2230,17 +2067,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "7b835149-ff1b-4493-91a2-4096b81a61b8",
+            "paper_id": "818b1cf7-2100-4a43-ae52-2f0f042baaf9",
             "title": "Rethinking Performative Methods in the History of Science"
           },
           {
             "n": 2,
-            "paper_id": "ec9ad8e5-197f-4885-9286-d52121f1f663",
+            "paper_id": "21c183c3-d98a-4677-88c0-e15defdaadc1",
             "title": "Introduction: Launching a Labor History of Science"
           },
           {
             "n": 3,
-            "paper_id": "b8a2fb31-3fa5-42a1-a8ab-f82692cc4741",
+            "paper_id": "0c841bf4-847d-4494-a394-69003e7bb6b7",
             "title": "Historiography of Science and History of Science"
           }
         ],
@@ -2262,17 +2099,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "0a790e26-4fb7-455e-b6f1-dae211c4615b",
+            "paper_id": "3e5272c2-c90e-412a-83dd-79787233ab25",
             "title": "Salvation in Indian Philosophy: Perfection and Simplicity for Vai\u015be\u1e63ika"
           },
           {
             "n": 2,
-            "paper_id": "4ca556bb-f537-42be-b982-fa76c5863110",
+            "paper_id": "493a4569-4d46-4508-ba58-e645a5b792ec",
             "title": "Orthodox Schools of Indian Philosophy"
           },
           {
             "n": 3,
-            "paper_id": "b6b340ae-35c2-466d-ac8d-c7bfa1df0dd5",
+            "paper_id": "2543c962-6355-4d37-96da-f8b292a841cd",
             "title": "Introduction to Indian philosophy and Vai\u015be\u1e63ika"
           }
         ],
@@ -2294,17 +2131,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "054b06b6-7449-438c-b7c6-396c0ebdbc4d",
+            "paper_id": "b3683007-b633-47c0-adad-1846f38ce55b",
             "title": "Interactive Semi-Parametric On-Track Learning for Vehicle Dynamics in Autonomous Racing"
           },
           {
             "n": 2,
-            "paper_id": "d3f335e5-2db4-446a-aeb4-5f1103f8bb01",
+            "paper_id": "170bf8b3-9073-4a56-8c76-b60d62bf597d",
             "title": "Computer Vision for Autonomous Vehicles"
           },
           {
             "n": 3,
-            "paper_id": "8ce7a09a-3f6f-41cf-ba9d-00cb32ae745b",
+            "paper_id": "0a952a82-cbf6-43c6-bf78-932a0a18b2f9",
             "title": "Machine learning for combustion"
           }
         ],
@@ -2326,17 +2163,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "ef3b1d66-26c7-4556-bf0e-19d5248e1910",
+            "paper_id": "d3c43116-a4da-4012-8ab0-f44f336d5525",
             "title": "Big Data in marketing analytics: opportunities and problems of use"
           },
           {
             "n": 2,
-            "paper_id": "292b0339-e502-4ce0-a0cb-1494dc451b79",
+            "paper_id": "220e94b2-3eed-4099-9aa2-61085e511589",
             "title": "IMPROVING THE QUALITY OF MARKETING ANALYTICS SYSTEMS"
           },
           {
             "n": 3,
-            "paper_id": "4f357c62-dfef-4afa-b1c6-7aae03736e8b",
+            "paper_id": "2ed3c5a3-9380-4ab6-a335-86915490aa8d",
             "title": "Big Data, Marketing Analytics, and Firm Marketing Capabilities"
           }
         ],
@@ -2358,17 +2195,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "ceb5e8a2-fde0-40e5-aa02-598c90971a7d",
+            "paper_id": "5d8c1121-63d7-4fb0-8e0f-f347ed6e753e",
             "title": "Natural language processing (NLP) in management research: A literature review"
           },
           {
             "n": 2,
-            "paper_id": "e20c7e57-7ca5-4754-bc32-1453d3bac522",
+            "paper_id": "01c194f8-a8b6-45c9-bc9e-97e6a09dd267",
             "title": "Natural Language Processing Applications in Business"
           },
           {
             "n": 3,
-            "paper_id": "2557ca17-789d-49fe-8e64-54bd3d884071",
+            "paper_id": "44e90cd9-8de0-4c35-bdd9-16a62142a2e5",
             "title": "What Is Natural Language Processing?"
           }
         ],
@@ -2390,17 +2227,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "9b49e457-69ef-43c9-a48a-3051e318f763",
+            "paper_id": "567cf30b-4873-4bd2-8c71-2e51ff66dfe4",
             "title": "AskWise: Execution-Guided Clarification of Intent and Data in Text-to-SQL"
           },
           {
             "n": 2,
-            "paper_id": "12f92235-d0a1-4040-a240-b4cac4b4c80b",
+            "paper_id": "a06c4ca3-7a72-4eab-8f4d-5cb29d33ba43",
             "title": "MoL-SQL: A Controlled Benchmark for Mixture-of-Language Text-to-SQL"
           },
           {
             "n": 3,
-            "paper_id": "2658ee4a-04fa-4d68-aa40-20c90434fdf7",
+            "paper_id": "29247c23-89b5-4076-af29-8932a2bdab67",
             "title": "Analyzing the Past to Prepare for the Future: Writing a Literature Review"
           }
         ],
@@ -2422,17 +2259,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "0535e8a9-7dcb-4556-b1a9-72fd8317ea2d",
+            "paper_id": "67255874-2928-4111-8215-cf5ce71997a7",
             "title": "Organisational Behaviour and Culture"
           },
           {
             "n": 2,
-            "paper_id": "68b1838e-9768-48b3-8fc3-24ec6d42efdb",
+            "paper_id": "24348cb5-1878-4a47-8381-e9bae562b908",
             "title": "ORGANISATIONAL BEHAVIOUR IN HUMAN RESOURCE DEVELOPMENT"
           },
           {
             "n": 3,
-            "paper_id": "00b3b1ca-784b-4f85-bde5-ee606f6d4724",
+            "paper_id": "d80ebf28-8e32-4a34-abf2-ff16111bbb88",
             "title": "Bridging the Gap Between Ethics and Practice: Guidelines for Reliable, Safe, and Trustworthy Human-centered AI Systems"
           }
         ],
@@ -2454,17 +2291,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "2f9e4821-406f-4a8a-8e5c-dbc94bc63d18",
+            "paper_id": "c830551a-0bb5-4e72-b1bf-91c539f47106",
             "title": "Quantum Machine Learning in Feature Hilbert Spaces"
           },
           {
             "n": 2,
-            "paper_id": "a7912bf5-ef07-4b15-89c7-db9d9183d8a8",
+            "paper_id": "647f5282-db49-4046-b5db-b2fb990ac56f",
             "title": "Quantum machine learning: a classical perspective"
           },
           {
             "n": 3,
-            "paper_id": "53fcea33-6abd-4cad-bc81-961bf02e01a6",
+            "paper_id": "001c978d-43cd-4e0d-96e5-950e0e0d3dcf",
             "title": "Quantum Support Vector Machine for Big Data Classification"
           }
         ],
@@ -2486,17 +2323,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "55b11e5e-7135-40c7-8421-96657449852c",
+            "paper_id": "a418c010-1354-4633-98b3-7f493fab6466",
             "title": "Robots and Jobs: Evidence from US Labor Markets"
           },
           {
             "n": 2,
-            "paper_id": "1cc6d622-ee72-4474-b59c-14ce20e05468",
+            "paper_id": "9ae082c3-2455-4b77-8c14-b02ee7ff97f4",
             "title": "Robots at Work"
           },
           {
             "n": 3,
-            "paper_id": "d0e918f5-90a5-4edf-8864-c6558475c8d7",
+            "paper_id": "17a96c84-a715-40cf-8c42-ec8087bd390e",
             "title": "Robots and Jobs: Evidence from US Labor Markets"
           }
         ],
@@ -2518,17 +2355,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "25728246-08ac-4316-92fd-761f23383336",
+            "paper_id": "520c9f3d-1001-42bb-8d6e-705ec8dcc57b",
             "title": "Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy"
           },
           {
             "n": 2,
-            "paper_id": "db256c37-97cf-4d73-ad05-38a5ecac2329",
+            "paper_id": "2c2f5af1-db96-480e-9577-b8073817b6fe",
             "title": "Thyroid cancer incidence attributable to overdiagnosis in the United States 1981\u20132011"
           },
           {
             "n": 3,
-            "paper_id": "fee87ee0-6607-421f-94a9-3ca2f9f705ac",
+            "paper_id": "bc8d573a-0bd7-4592-b949-546b9c7debfd",
             "title": "Screening for Thyroid Cancer: US Preventive Services Task Force Recommendation Statement"
           }
         ],
@@ -2544,32 +2381,32 @@
       {
         "id": "a37",
         "error": false,
-        "answer": "No language model is available right now. The closest passages in the library say:\n\n\u2022 We study this problem quantitatively using $Gonium~pectorale$, a 16-cell alga that transforms from a flat to a buckled shape during growth without cell division or rearrangement. [1]\n\n\u2022 We have previously shown that such cell rearrangements are driven by oscillating membrane protrusions, called junction-based lamellipodia (JBL), which provide a ratchet mechanism driving convergent cell movements to connect local lumens, and generate vascular patency. [2]\n\n\u2022 Mercantilist trade also consisted in exploration and colonialism, profits from the slave trade, and the plunder of metals in India and Latin America, leading to the accumulation of capital that could subsequently be invested in the industrial revolution. [3]",
+        "answer": "No language model is available right now. The closest passages in the library say:\n\n\u2022 We study this problem quantitatively using $Gonium~pectorale$, a 16-cell alga that transforms from a flat to a buckled shape during growth without cell division or rearrangement. [1]\n\n\u2022 The recursive ARCUS procedure (Adaptive Ricci Curvature Unsupervised Surgery) stops the flow at each node once a curvature gap ratio $G$ exceeds $G_{\\min}$ and the surgery set is stable. [2]\n\n\u2022 We have previously shown that such cell rearrangements are driven by oscillating membrane protrusions, called junction-based lamellipodia (JBL), which provide a ratchet mechanism driving convergent cell movements to connect local lumens, and generate vascular patency. [3]",
         "abstained": false,
         "insufficient": false,
         "citations": [
           {
             "n": 1,
-            "paper_id": "c5e9a1e3-8641-4e33-9403-9d728e7dac00",
+            "paper_id": "1e97d0b6-0222-4c10-8f08-352f841951de",
             "title": "Saddle Buckling of a Multicellular Alga Driven by Differential Growth"
           },
           {
             "n": 2,
-            "paper_id": "810d19ef-df1e-4ea8-81c3-66521e59c9c1",
-            "title": "Junctional and actomyosin dynamics drive endothelial cell rearrangements during vascular tube formation"
+            "paper_id": "179be9f9-cccc-4711-b5ec-bfb039470bfc",
+            "title": "Neckpinches in a Positively Curved Market: Ricci Flow with Surgery on the Nikkei-225"
           },
           {
             "n": 3,
-            "paper_id": "7a823e61-73ab-46ee-97ac-dc4f6b24ee69",
-            "title": "History of Thought in Development Economics"
+            "paper_id": "407668f8-ed0e-4e13-a8c8-ad1984674e9d",
+            "title": "Junctional and actomyosin dynamics drive endothelial cell rearrangements during vascular tube formation"
           }
         ],
         "invalid": [],
         "cites_expected": true,
         "cited": [
           "[1] Saddle Buckling of a Multicellular Alga Driven by Differential Growth: Saddle Buckling of a Multicellular Alga Driven by Differential Growth. During development of many simple multicellular organisms there is a complex interplay between cell growth and generation of an extracellular matrix that confers structure. We study this problem quantitatively using $Gonium~pecto",
-          "[2] Junctional and actomyosin dynamics drive endothelial cell rearrangements during vascular tube formation: Junctional and actomyosin dynamics drive endothelial cell rearrangements during vascular tube formation. Lumen formation is a key process during the morphogenesis of tubular organs, such as the vertebrate vascular network. At the cellular level, lumen formation can be achieved by cell shape changes ",
-          "[3] History of Thought in Development Economics: History of Thought in Development Economics. History matters in understanding present patterns of development and underdevelopment across countries. Not only does the history of institutions matter for present day's development performance, but the history of ideas does too. The history of thought i"
+          "[2] Neckpinches in a Positively Curved Market: Ricci Flow with Surgery on the Nikkei-225: Neckpinches in a Positively Curved Market: Ricci Flow with Surgery on the Nikkei-225. We study the intrinsic geometry of the Nikkei-225 through the discrete Ollivier-Ricci curvature (ORC) of its empirical correlation graph, using the graph Ricci flow and surgery methodology of arXiv:2510.15942. The ",
+          "[3] Junctional and actomyosin dynamics drive endothelial cell rearrangements during vascular tube formation: Junctional and actomyosin dynamics drive endothelial cell rearrangements during vascular tube formation. Lumen formation is a key process during the morphogenesis of tubular organs, such as the vertebrate vascular network. At the cellular level, lumen formation can be achieved by cell shape changes "
         ],
         "model": "top-sentences"
       },
@@ -2582,17 +2419,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "166ed2b7-d6fb-49ba-8e41-1882be9599b3",
+            "paper_id": "c1d43d70-04ef-43f1-93d2-2b42a999031b",
             "title": "Graph neural networks: A review of methods and applications"
           },
           {
             "n": 2,
-            "paper_id": "4b5060db-4c07-485a-8f64-ee0effae9c7d",
+            "paper_id": "1850f081-fc95-4d1d-967d-ef2217b64591",
             "title": "Graph Neural Networks for Natural Language Processing: A Survey"
           },
           {
             "n": 3,
-            "paper_id": "022d115a-7bcf-441f-b633-2849a6f2f95f",
+            "paper_id": "6a077eee-0777-4f7e-9415-6ff8679cf3cb",
             "title": "Graph Attention Networks"
           }
         ],
@@ -2614,17 +2451,17 @@
         "citations": [
           {
             "n": 1,
-            "paper_id": "f1a75873-6edb-418b-b29e-9bd9201a5ed9",
+            "paper_id": "6d08f815-317a-4dc3-9c5e-4fb82cef53e1",
             "title": "Study reveals data centers\u2019 long-distance damage to air quality"
           },
           {
             "n": 2,
-            "paper_id": "49402b95-54ec-49b4-9bc3-ca45db8a2e1d",
+            "paper_id": "4e46e330-3dfd-4dc7-aa50-e947b4ab297d",
             "title": "International and national climate policies for aviation: a review"
           },
           {
             "n": 3,
-            "paper_id": "9767db3a-a760-4ff9-9990-41fd86e743e0",
+            "paper_id": "553822e5-d195-4f1a-a344-1479ae2e3621",
             "title": "Climate policy co-benefits: a review"
           }
         ],
@@ -3013,8 +2850,15 @@
       },
       {
         "id": "u06",
-        "error": true,
-        "reason": "gemini: ServerError 503"
+        "error": false,
+        "answer": "Neptune has 16 known moons. The most recent addition, S/2002 N 5, was confirmed in early 2024. Triton is the largest and most well-known of these moons, accounting for more than 99% of the mass in orbit around the planet.",
+        "abstained": false,
+        "insufficient": false,
+        "citations": [],
+        "invalid": [],
+        "cites_expected": false,
+        "cited": [],
+        "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "u07",

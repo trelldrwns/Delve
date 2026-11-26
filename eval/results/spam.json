@@ -1,40 +1,40 @@
 {
   "meta": {
-    "git_sha": "42489d0",
-    "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+    "git_sha": "036156e",
+    "corpus_hash": "9cdeefcd13d107c7174a90d0f52475ef7e5184ac8de74f18cf6d7375af0e2c2a",
     "seed": 42,
-    "timestamp": "2026-11-24T08:28:21+00:00"
+    "timestamp": "2026-11-26T06:05:02+00:00"
   },
   "table": [
     {
       "method": "Rules (baseline)",
       "split": "test",
-      "precision": 0.667,
+      "precision": 0.5,
       "recall": 1.0,
-      "f1": 0.8,
-      "roc_auc": 0.987,
-      "pr_auc": 0.75,
-      "flagged": 6
+      "f1": 0.667,
+      "roc_auc": 0.973,
+      "pr_auc": 0.625,
+      "flagged": 8
     },
     {
-      "method": "Isolation Forest (dev threshold 0.547)",
+      "method": "Isolation Forest (dev threshold 0.551)",
       "split": "test",
-      "precision": 0.8,
-      "recall": 1.0,
-      "f1": 0.889,
-      "roc_auc": 0.996,
-      "pr_auc": 0.95,
-      "flagged": 5
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857,
+      "roc_auc": 0.991,
+      "pr_auc": 0.917,
+      "flagged": 3
     },
     {
       "method": "Rules (baseline)",
       "split": "all",
-      "precision": 0.8,
+      "precision": 0.571,
       "recall": 1.0,
-      "f1": 0.889,
-      "roc_auc": 0.993,
-      "pr_auc": 0.85,
-      "flagged": 10
+      "f1": 0.727,
+      "roc_auc": 0.98,
+      "pr_auc": 0.679,
+      "flagged": 14
     },
     {
       "method": "Isolation Forest (production \u2265 0.5)",
@@ -42,70 +42,70 @@
       "precision": 0.571,
       "recall": 1.0,
       "f1": 0.727,
-      "roc_auc": 0.998,
-      "pr_auc": 0.97,
+      "roc_auc": 0.995,
+      "pr_auc": 0.958,
       "flagged": 14
     },
     {
       "method": "IForest without rate features",
       "split": "all",
-      "precision": 0.615,
+      "precision": 0.533,
       "recall": 1.0,
-      "f1": 0.762,
-      "roc_auc": 0.991,
-      "pr_auc": 0.906,
-      "flagged": 13
+      "f1": 0.696,
+      "roc_auc": 0.993,
+      "pr_auc": 0.92,
+      "flagged": 15
     },
     {
       "method": "IForest without content features",
       "split": "all",
-      "precision": 0.533,
+      "precision": 0.444,
       "recall": 1.0,
-      "f1": 0.696,
-      "roc_auc": 0.994,
-      "pr_auc": 0.929,
-      "flagged": 15
+      "f1": 0.615,
+      "roc_auc": 0.992,
+      "pr_auc": 0.913,
+      "flagged": 18
     },
     {
       "method": "IForest without social features",
       "split": "all",
-      "precision": 0.462,
-      "recall": 0.75,
-      "f1": 0.571,
-      "roc_auc": 0.964,
-      "pr_auc": 0.785,
-      "flagged": 13
+      "precision": 0.278,
+      "recall": 0.625,
+      "f1": 0.385,
+      "roc_auc": 0.931,
+      "pr_auc": 0.727,
+      "flagged": 18
     },
     {
       "method": "IForest without profile features",
       "split": "all",
-      "precision": 0.667,
+      "precision": 0.5,
       "recall": 1.0,
-      "f1": 0.8,
-      "roc_auc": 0.995,
-      "pr_auc": 0.947,
-      "flagged": 12
+      "f1": 0.667,
+      "roc_auc": 0.989,
+      "pr_auc": 0.896,
+      "flagged": 16
     }
   ],
-  "dev_threshold": 0.5470135217810558,
+  "dev_threshold": 0.5505951926445841,
   "results": {
     "rules_test": {
-      "precision": 0.6666666666666666,
+      "precision": 0.5,
       "recall": 1.0,
-      "f1": 0.8,
-      "roc_auc": 0.9866071428571429,
-      "pr_auc": 0.75,
-      "flagged": 6,
+      "f1": 0.6666666666666666,
+      "roc_auc": 0.9732142857142857,
+      "pr_auc": 0.625,
+      "flagged": 8,
       "accounts": 60,
       "spam": 4
     },
     "iforest_test": {
-      "precision": 0.8,
-      "recall": 1.0,
-      "f1": 0.888888888888889,
-      "roc_auc": 0.9955357142857142,
-      "pr_auc": 0.95,
-      "flagged": 5,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "roc_auc": 0.9910714285714286,
+      "pr_auc": 0.9166666666666666,
+      "flagged": 3,
       "accounts": 60,
       "spam": 4
     },
@@ -113,154 +113,151 @@
       "precision": 0.5714285714285714,
       "recall": 1.0,
       "f1": 0.7272727272727273,
-      "roc_auc": 0.9977477477477478,
-      "pr_auc": 0.9704861111111112,
+      "roc_auc": 0.9954954954954955,
+      "pr_auc": 0.9583333333333333,
       "flagged": 14,
       "accounts": 119,
       "spam": 8,
       "precision_at_8": 0.875
     },
     "rules_all": {
-      "precision": 0.8,
+      "precision": 0.5714285714285714,
       "recall": 1.0,
-      "f1": 0.888888888888889,
-      "roc_auc": 0.9932432432432432,
-      "pr_auc": 0.8500000000000001,
-      "flagged": 10,
+      "f1": 0.7272727272727273,
+      "roc_auc": 0.9797297297297297,
+      "pr_auc": 0.6785714285714286,
+      "flagged": 14,
       "accounts": 119,
       "spam": 8
     }
   },
   "planted_ranks": {
-    "nehafernandes": {
-      "behaviour": "link_spam",
-      "rank": 1,
-      "score": 0.688,
-      "rules_fired": 0.6666666666666666,
-      "reasons": [
-        "1.4 posts and comments a day (typical 0.1)",
-        "26 posts and comments within 7 days (typical 4)",
-        "96% of posts and comments carry links (typical 0%)"
-      ]
-    },
     "snehajoshi": {
       "behaviour": "link_spam",
-      "rank": 2,
-      "score": 0.686,
+      "rank": 1,
+      "score": 0.705,
       "rules_fired": 0.6666666666666666,
       "reasons": [
-        "Follows 12.0 members per follower (typical 1.0)",
-        "99% of posts and comments carry links (typical 0%)",
-        "0.9 posts and comments a day (typical 0.1)"
+        "26 posts and comments within 7 days (typical 4)",
+        "Follows 10.0 members per follower (typical 1.0)",
+        "Posts in bursts: gap variation 3.7 (typical 1.2)"
+      ]
+    },
+    "nehafernandes": {
+      "behaviour": "link_spam",
+      "rank": 2,
+      "score": 0.699,
+      "rules_fired": 0.6666666666666666,
+      "reasons": [
+        "23 posts and comments within 7 days (typical 4)",
+        "1.3 posts and comments a day (typical 0.1)",
+        "97% of posts and comments carry links (typical 0%)"
       ]
     },
     "gurpreetkaur": {
       "behaviour": "burst",
       "rank": 3,
-      "score": 0.66,
+      "score": 0.646,
       "rules_fired": 0.3333333333333333,
       "reasons": [
         "45 posts and comments within 24 hours (typical 3)",
-        "Posts in bursts: gap variation 5.6 (typical 1.1)",
-        "47 posts and comments within 7 days (typical 4)"
+        "45 posts and comments within 7 days (typical 4)",
+        "Follows 6.0 members per follower (typical 1.0)"
       ]
     },
-    "sunitabhat": {
-      "behaviour": "vote_ring",
+    "ananyakulkarni": {
+      "behaviour": "duplicate_crosspost",
       "rank": 4,
-      "score": 0.604,
+      "score": 0.603,
       "rules_fired": 0.3333333333333333,
       "reasons": [
-        "92% of upvotes go to members who upvote back (typical 0%)",
-        "0.5 posts and comments a day (typical 0.1)"
+        "Follows 16.5 members per follower (typical 1.0)",
+        "15 posts and comments within 7 days (typical 4)",
+        "0.8 posts and comments a day (typical 0.1)"
       ]
     },
     "chitrahegde": {
       "behaviour": "duplicate_crosspost",
       "rank": 5,
-      "score": 0.598,
+      "score": 0.588,
       "rules_fired": 0.3333333333333333,
       "reasons": [
-        "Follows 8.5 members per follower (typical 1.0)",
-        "Posts in bursts: gap variation 3.4 (typical 1.1)",
-        "94% of posts and comments are near-copies of each other (typical 10%)"
+        "15 posts and comments within 7 days (typical 4)",
+        "0.7 posts and comments a day (typical 0.1)",
+        "Posts in bursts: gap variation 2.6 (typical 1.2)"
       ]
     },
-    "ananyakulkarni": {
-      "behaviour": "duplicate_crosspost",
-      "rank": 6,
-      "score": 0.592,
-      "rules_fired": 0.3333333333333333,
-      "reasons": [
-        "Follows 16.0 members per follower (typical 1.0)",
-        "0.8 posts and comments a day (typical 0.1)",
-        "99% of posts and comments are near-copies of each other (typical 10%)"
-      ]
-    },
-    "gurpreetnaidu": {
+    "sunitabhat": {
       "behaviour": "vote_ring",
-      "rank": 8,
-      "score": 0.557,
+      "rank": 6,
+      "score": 0.574,
       "rules_fired": 0.3333333333333333,
       "reasons": [
-        "100% of upvotes go to members who upvote back (typical 0%)",
-        "57% of posts and comments are near-copies of each other (typical 10%)"
+        "90% of upvotes go to members who upvote back (typical 0%)"
       ]
     },
     "gurpreettiwari": {
       "behaviour": "vote_ring",
-      "rank": 9,
-      "score": 0.547,
+      "rank": 7,
+      "score": 0.551,
       "rules_fired": 0.3333333333333333,
       "reasons": [
-        "Posts in bursts: gap variation 2.3 (typical 1.1)",
-        "80% of upvotes go to members who upvote back (typical 0%)"
+        "92% of upvotes go to members who upvote back (typical 0%)"
+      ]
+    },
+    "gurpreetnaidu": {
+      "behaviour": "vote_ring",
+      "rank": 12,
+      "score": 0.517,
+      "rules_fired": 0.3333333333333333,
+      "reasons": [
+        "86% of upvotes go to members who upvote back (typical 0%)"
       ]
     }
   },
   "ablation": {
     "rate": {
-      "precision": 0.6153846153846154,
-      "recall": 1.0,
-      "f1": 0.761904761904762,
-      "roc_auc": 0.990990990990991,
-      "pr_auc": 0.9062881562881563,
-      "flagged": 13,
-      "accounts": 119,
-      "spam": 8
-    },
-    "content": {
       "precision": 0.5333333333333333,
       "recall": 1.0,
       "f1": 0.6956521739130436,
-      "roc_auc": 0.9943693693693694,
-      "pr_auc": 0.9293650793650794,
+      "roc_auc": 0.9932432432432433,
+      "pr_auc": 0.9202741702741702,
       "flagged": 15,
       "accounts": 119,
       "spam": 8
     },
+    "content": {
+      "precision": 0.4444444444444444,
+      "recall": 1.0,
+      "f1": 0.6153846153846153,
+      "roc_auc": 0.9921171171171171,
+      "pr_auc": 0.9126984126984127,
+      "flagged": 18,
+      "accounts": 119,
+      "spam": 8
+    },
     "social": {
-      "precision": 0.46153846153846156,
-      "recall": 0.75,
-      "f1": 0.5714285714285714,
-      "roc_auc": 0.963963963963964,
-      "pr_auc": 0.7849893162393162,
-      "flagged": 13,
+      "precision": 0.2777777777777778,
+      "recall": 0.625,
+      "f1": 0.3846153846153846,
+      "roc_auc": 0.9313063063063063,
+      "pr_auc": 0.7265730431848854,
+      "flagged": 18,
       "accounts": 119,
       "spam": 8
     },
     "profile": {
-      "precision": 0.6666666666666666,
+      "precision": 0.5,
       "recall": 1.0,
-      "f1": 0.8,
-      "roc_auc": 0.9954954954954954,
-      "pr_auc": 0.9472222222222222,
-      "flagged": 12,
+      "f1": 0.6666666666666666,
+      "roc_auc": 0.9887387387387387,
+      "pr_auc": 0.896031746031746,
+      "flagged": 16,
       "accounts": 119,
       "spam": 8
     }
   },
   "accounts": 119,
-  "scored": 110,
+  "scored": 109,
   "spam": 8
 }

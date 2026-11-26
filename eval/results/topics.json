@@ -1,64 +1,65 @@
 {
   "meta": {
-    "git_sha": "7f09b8b",
-    "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+    "git_sha": "036156e",
+    "corpus_hash": "9cdeefcd13d107c7174a90d0f52475ef7e5184ac8de74f18cf6d7375af0e2c2a",
     "seed": 42,
-    "timestamp": "2026-11-24T17:04:48+00:00"
+    "timestamp": "2026-11-26T06:32:58+00:00"
   },
   "table": [
     {
       "grouping": "Ward k=8 (coarse, cluster_l1)",
-      "silhouette": 0.1007427174929625,
-      "ARI vs schools": 0.47981171268354
+      "silhouette": 0.09927696920472577,
+      "ARI vs schools": 0.5299313742741509
     },
     {
-      "grouping": "Ward k=14 (fine, cluster_l2)",
-      "silhouette": 0.12668538148718342,
-      "ARI vs schools": 0.32269853047031594
+      "grouping": "Ward k=15 (fine, cluster_l2)",
+      "silhouette": 0.13578393744347403,
+      "ARI vs schools": 0.33090351260259554
     },
     {
       "grouping": "Schools (reference)",
-      "silhouette": 0.07391002825312683,
+      "silhouette": 0.07538677715580021,
       "ARI vs schools": 1.0
     }
   ],
   "topics": 38,
   "silhouette_by_k": {
-    "2": 0.0794141201684675,
-    "3": 0.08253708061656466,
-    "4": 0.07830705346433264,
-    "5": 0.08573939868624812,
-    "6": 0.09969714283239245,
-    "7": 0.10003170869494915,
-    "8": 0.1007427174929625,
-    "9": 0.10849286338467798,
-    "10": 0.11227954423360746,
-    "11": 0.1179616379851098,
-    "12": 0.12290789648392163,
-    "13": 0.12428491712908545,
-    "14": 0.12668538148718342,
-    "15": 0.12425107367244227,
-    "16": 0.12110911172750799
+    "2": 0.0832088981691877,
+    "3": 0.08516038855924567,
+    "4": 0.08445068146734135,
+    "5": 0.082371518278081,
+    "6": 0.0880068740690555,
+    "7": 0.0949641157168763,
+    "8": 0.09927696920472577,
+    "9": 0.10458019915152712,
+    "10": 0.11238482602540617,
+    "11": 0.1259097757153779,
+    "12": 0.1275836866749646,
+    "13": 0.1319952220318228,
+    "14": 0.13370451771599834,
+    "15": 0.13578393744347403,
+    "16": 0.13218430022245484
   },
   "clusters": {
-    "machine learning +5": [
+    "machine learning +7": [
       "AI governance",
       "computer vision",
       "data mining",
+      "linguistics",
       "machine learning",
+      "natural language processing",
       "neuroscience",
       "robotics"
     ],
-    "quantum computing +5": [
+    "quantum computing +3": [
       "applied mathematics",
       "condensed matter physics",
-      "distributed systems",
       "graph theory",
-      "quantum computing",
-      "VLSI design"
+      "quantum computing"
     ],
-    "operations research +5": [
+    "behavioural finance +6": [
       "behavioural finance",
+      "development economics",
       "fintech",
       "marketing analytics",
       "operations research",
@@ -72,18 +73,16 @@
       "microbiology",
       "synthetic biology"
     ],
-    "climate policy +2": [
+    "climate policy +3": [
       "climate policy",
       "climate science",
-      "renewable energy systems"
-    ],
-    "competition law +5": [
-      "competition law",
-      "constitutional law",
-      "data protection law",
-      "development economics",
       "public policy evaluation",
       "statistics"
+    ],
+    "competition law +2": [
+      "competition law",
+      "constitutional law",
+      "data protection law"
     ],
     "digital humanities +3": [
       "computational social science",
@@ -91,11 +90,12 @@
       "history of science",
       "Indian philosophy"
     ],
-    "linguistics +1": [
-      "linguistics",
-      "natural language processing"
+    "VLSI design +2": [
+      "distributed systems",
+      "renewable energy systems",
+      "VLSI design"
     ]
   },
   "k_l1": 8,
-  "k_l2": 14
+  "k_l2": 15
 }

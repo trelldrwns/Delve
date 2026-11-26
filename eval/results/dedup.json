@@ -1,305 +1,305 @@
 {
   "meta": {
-    "git_sha": "7fa45a1",
-    "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+    "git_sha": "036156e",
+    "corpus_hash": "9cdeefcd13d107c7174a90d0f52475ef7e5184ac8de74f18cf6d7375af0e2c2a",
     "seed": 42,
-    "timestamp": "2026-11-24T07:43:29+00:00"
+    "timestamp": "2026-11-26T06:04:48+00:00"
   },
   "table": [
     {
       "method": "Exact normalised title (baseline)",
-      "precision": 0.142,
-      "recall": 0.441,
-      "f1": 0.214,
+      "precision": 0.148,
+      "recall": 0.449,
+      "f1": 0.222,
       "recall_all_80": 0.525,
-      "pairs": 212
+      "pairs": 210
     },
     {
       "method": "MinHash+LSH, no verification (J\u22650.7)",
-      "precision": 0.663,
-      "recall": 0.985,
-      "f1": 0.793,
+      "precision": 0.673,
+      "recall": 0.986,
+      "f1": 0.8,
       "recall_all_80": 0.988,
       "pairs": 101
     },
     {
       "method": "MinHash+LSH + verify (production, J\u22650.7)",
-      "precision": 0.774,
-      "recall": 0.956,
-      "f1": 0.855,
-      "recall_all_80": 0.963,
-      "pairs": 84
+      "precision": 0.788,
+      "recall": 0.971,
+      "f1": 0.87,
+      "recall_all_80": 0.975,
+      "pairs": 85
     },
     {
       "method": "MinHash+LSH + verify (best F1, J\u22650.8)",
-      "precision": 0.802,
-      "recall": 0.956,
-      "f1": 0.872,
-      "recall_all_80": 0.963,
-      "pairs": 81
+      "precision": 0.817,
+      "recall": 0.971,
+      "f1": 0.887,
+      "recall_all_80": 0.975,
+      "pairs": 82
     }
   ],
-  "planted_near_duplicates": 68,
-  "planted_exact_id": 12,
-  "candidates_from_lsh": 107,
+  "planted_near_duplicates": 69,
+  "planted_exact_id": 11,
+  "candidates_from_lsh": 105,
   "sweep": {
     "0.3": {
-      "precision": 0.7647058823529411,
-      "recall": 0.9558823529411765,
-      "f1": 0.849673202614379,
-      "recall_all_80": 0.9625,
-      "pairs": 85,
-      "true_pairs": 65,
-      "found": 65,
+      "precision": 0.7790697674418605,
+      "recall": 0.9710144927536232,
+      "f1": 0.8645161290322582,
+      "recall_all_80": 0.975,
+      "pairs": 86,
+      "true_pairs": 67,
+      "found": 67,
       "by_variant": {
         "casing_punct": [
-          15,
+          16,
           16
         ],
         "subtitle_added": [
-          21,
-          21
+          18,
+          18
         ],
         "subtitle_dropped": [
-          3,
-          3
+          5,
+          6
         ],
         "preprint_title": [
-          12,
+          13,
           14
         ],
         "missing_doi": [
-          14,
-          14
+          15,
+          15
         ]
       }
     },
     "0.4": {
-      "precision": 0.7647058823529411,
-      "recall": 0.9558823529411765,
-      "f1": 0.849673202614379,
-      "recall_all_80": 0.9625,
-      "pairs": 85,
-      "true_pairs": 65,
-      "found": 65,
+      "precision": 0.7790697674418605,
+      "recall": 0.9710144927536232,
+      "f1": 0.8645161290322582,
+      "recall_all_80": 0.975,
+      "pairs": 86,
+      "true_pairs": 67,
+      "found": 67,
       "by_variant": {
         "casing_punct": [
-          15,
+          16,
           16
         ],
         "subtitle_added": [
-          21,
-          21
+          18,
+          18
         ],
         "subtitle_dropped": [
-          3,
-          3
+          5,
+          6
         ],
         "preprint_title": [
-          12,
+          13,
           14
         ],
         "missing_doi": [
-          14,
-          14
+          15,
+          15
         ]
       }
     },
     "0.5": {
-      "precision": 0.7647058823529411,
-      "recall": 0.9558823529411765,
-      "f1": 0.849673202614379,
-      "recall_all_80": 0.9625,
-      "pairs": 85,
-      "true_pairs": 65,
-      "found": 65,
+      "precision": 0.7790697674418605,
+      "recall": 0.9710144927536232,
+      "f1": 0.8645161290322582,
+      "recall_all_80": 0.975,
+      "pairs": 86,
+      "true_pairs": 67,
+      "found": 67,
       "by_variant": {
         "casing_punct": [
-          15,
+          16,
           16
         ],
         "subtitle_added": [
-          21,
-          21
+          18,
+          18
         ],
         "subtitle_dropped": [
-          3,
-          3
+          5,
+          6
         ],
         "preprint_title": [
-          12,
+          13,
           14
         ],
         "missing_doi": [
-          14,
-          14
+          15,
+          15
         ]
       }
     },
     "0.6": {
-      "precision": 0.7647058823529411,
-      "recall": 0.9558823529411765,
-      "f1": 0.849673202614379,
-      "recall_all_80": 0.9625,
-      "pairs": 85,
-      "true_pairs": 65,
-      "found": 65,
+      "precision": 0.7790697674418605,
+      "recall": 0.9710144927536232,
+      "f1": 0.8645161290322582,
+      "recall_all_80": 0.975,
+      "pairs": 86,
+      "true_pairs": 67,
+      "found": 67,
       "by_variant": {
         "casing_punct": [
-          15,
+          16,
           16
         ],
         "subtitle_added": [
-          21,
-          21
+          18,
+          18
         ],
         "subtitle_dropped": [
-          3,
-          3
+          5,
+          6
         ],
         "preprint_title": [
-          12,
+          13,
           14
         ],
         "missing_doi": [
-          14,
-          14
+          15,
+          15
         ]
       }
     },
     "0.7": {
-      "precision": 0.7738095238095238,
-      "recall": 0.9558823529411765,
-      "f1": 0.8552631578947368,
-      "recall_all_80": 0.9625,
-      "pairs": 84,
-      "true_pairs": 65,
-      "found": 65,
+      "precision": 0.788235294117647,
+      "recall": 0.9710144927536232,
+      "f1": 0.8701298701298701,
+      "recall_all_80": 0.975,
+      "pairs": 85,
+      "true_pairs": 67,
+      "found": 67,
       "by_variant": {
         "casing_punct": [
-          15,
+          16,
           16
         ],
         "subtitle_added": [
-          21,
-          21
+          18,
+          18
         ],
         "subtitle_dropped": [
-          3,
-          3
+          5,
+          6
         ],
         "preprint_title": [
-          12,
+          13,
           14
         ],
         "missing_doi": [
-          14,
-          14
+          15,
+          15
         ]
       }
     },
     "0.8": {
-      "precision": 0.8024691358024691,
-      "recall": 0.9558823529411765,
-      "f1": 0.87248322147651,
-      "recall_all_80": 0.9625,
-      "pairs": 81,
-      "true_pairs": 65,
-      "found": 65,
+      "precision": 0.8170731707317073,
+      "recall": 0.9710144927536232,
+      "f1": 0.8874172185430462,
+      "recall_all_80": 0.975,
+      "pairs": 82,
+      "true_pairs": 67,
+      "found": 67,
       "by_variant": {
         "casing_punct": [
-          15,
+          16,
           16
         ],
         "subtitle_added": [
-          21,
-          21
+          18,
+          18
         ],
         "subtitle_dropped": [
-          3,
-          3
+          5,
+          6
         ],
         "preprint_title": [
-          12,
+          13,
           14
         ],
         "missing_doi": [
-          14,
-          14
+          15,
+          15
         ]
       }
     },
     "0.9": {
-      "precision": 0.7818181818181819,
-      "recall": 0.6323529411764706,
-      "f1": 0.6991869918699187,
-      "recall_all_80": 0.6875,
-      "pairs": 55,
-      "true_pairs": 43,
-      "found": 43,
+      "precision": 0.8135593220338984,
+      "recall": 0.6956521739130435,
+      "f1": 0.75,
+      "recall_all_80": 0.7375,
+      "pairs": 59,
+      "true_pairs": 48,
+      "found": 48,
       "by_variant": {
         "casing_punct": [
-          15,
+          16,
           16
         ],
         "subtitle_added": [
-          6,
-          21
+          7,
+          18
         ],
         "subtitle_dropped": [
-          0,
-          3
+          1,
+          6
         ],
         "preprint_title": [
-          8,
+          9,
           14
         ],
         "missing_doi": [
-          14,
-          14
+          15,
+          15
         ]
       }
     },
     "0.95": {
-      "precision": 0.75,
-      "recall": 0.4852941176470588,
-      "f1": 0.5892857142857142,
-      "recall_all_80": 0.5625,
-      "pairs": 44,
-      "true_pairs": 33,
-      "found": 33,
+      "precision": 0.7777777777777778,
+      "recall": 0.5072463768115942,
+      "f1": 0.6140350877192984,
+      "recall_all_80": 0.575,
+      "pairs": 45,
+      "true_pairs": 35,
+      "found": 35,
       "by_variant": {
         "casing_punct": [
-          15,
+          16,
           16
         ],
         "subtitle_added": [
-          0,
-          21
+          1,
+          18
         ],
         "subtitle_dropped": [
           0,
-          3
+          6
         ],
         "preprint_title": [
-          4,
+          3,
           14
         ],
         "missing_doi": [
-          14,
-          14
+          15,
+          15
         ]
       }
     }
   },
   "baseline": {
-    "precision": 0.14150943396226415,
-    "recall": 0.4411764705882353,
-    "f1": 0.2142857142857143,
+    "precision": 0.14761904761904762,
+    "recall": 0.4492753623188406,
+    "f1": 0.2222222222222222,
     "recall_all_80": 0.525,
-    "pairs": 212,
-    "true_pairs": 30,
-    "found": 30,
+    "pairs": 210,
+    "true_pairs": 31,
+    "found": 31,
     "by_variant": {
       "casing_punct": [
         16,
@@ -307,153 +307,125 @@
       ],
       "subtitle_added": [
         0,
-        21
+        18
       ],
       "subtitle_dropped": [
         0,
-        3
+        6
       ],
       "preprint_title": [
         0,
         14
       ],
       "missing_doi": [
-        14,
-        14
+        15,
+        15
       ]
     },
     "false_pairs": [
       [
-        "Digital Humanities",
-        "Digital Humanities"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Digital Humanities",
-        "Digital Humanities"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Digital Humanities",
-        "Digital Humanities"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Digital Humanities",
-        "Digital Humanities"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Digital Humanities",
-        "Digital Humanities"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Digital Humanities",
-        "Digital humanities"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Digital Humanities",
-        "Digital Humanities"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Digital Humanities",
-        "Digital humanities"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Digital Humanities",
-        "Digital Humanities"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Digital Humanities",
-        "Digital Humanities"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Classification And Regression Trees",
-        "Classification and Regression Trees."
+        "Graph Theory",
+        "Graph theory"
       ],
       [
-        "Marketing Analytics",
-        "Marketing Analytics"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Marketing Analytics",
-        "MARKETING ANALYTICS"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Marketing Analytics",
-        "Marketing Analytics"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Introduction to Corpus Linguistics",
-        "Introduction to Corpus Linguistics"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Immunology",
-        "Immunology"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Immunology",
-        "Immunology"
+        "Graph Theory",
+        "Graph theory"
       ],
       [
-        "Immunology",
-        "Immunology"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Immunology",
-        "Immunology"
+        "Graph Theory",
+        "Graph theory"
       ],
       [
-        "Immunology",
-        "Immunology"
+        "Graph Theory",
+        "Graph Theory"
       ],
       [
-        "Immunology",
-        "Immunology"
+        "Data Mining",
+        "Data mining"
       ],
       [
-        "Immunology",
-        "Immunology"
+        "The History of Science and the New Humanism",
+        "The History of Science and the New Humanism"
       ],
       [
-        "Immunology",
-        "Immunology"
+        "Introduction to Graph Theory",
+        "Introduction to graph theory"
       ],
       [
-        "Immunology",
-        "Immunology"
+        "Introduction to Graph Theory",
+        "Introduction to Graph Theory"
       ],
       [
-        "Immunology",
-        "Immunology"
+        "Fintech: A Literature Review",
+        "Fintech: A Literature Review"
       ],
       [
-        "Immunology",
-        "Immunology"
-      ],
-      [
-        "Immunology",
-        "Immunology"
-      ],
-      [
-        "Immunology",
-        "Immunology"
-      ],
-      [
-        "Immunology",
-        "Immunology"
-      ],
-      [
-        "Immunology",
-        "Immunology"
-      ],
-      [
-        "Bioinformatics",
-        "Bioinformatics"
-      ],
-      [
-        "Bioinformatics",
-        "Bioinformatics"
-      ],
-      [
-        "Bioinformatics",
-        "Bioinformatics"
+        "Fintech, regulatory arbitrage, and the rise of shadow banks",
+        "Fintech, Regulatory Arbitrage, and the Rise of Shadow Banks"
       ],
       [
         "Bioinformatics",
@@ -480,276 +452,40 @@
         "Bioinformatics"
       ],
       [
-        "Graph Theory",
-        "Graph Theory"
+        "Bioinformatics",
+        "Bioinformatics"
       ],
       [
-        "Graph Theory",
-        "Graph Theory"
+        "Bioinformatics",
+        "Bioinformatics"
       ],
       [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Graph Theory",
-        "Graph Theory"
-      ],
-      [
-        "Cognitive neuroscience",
-        "Cognitive Neuroscience"
-      ],
-      [
-        "Competition law",
-        "Competition law"
-      ],
-      [
-        "Competition law",
-        "Competition Law"
-      ],
-      [
-        "Competition law",
-        "Competition law"
-      ],
-      [
-        "Competition law",
-        "Competition Law"
-      ],
-      [
-        "Competition law",
-        "Competition Law"
-      ],
-      [
-        "Competition law",
-        "Competition Law"
-      ],
-      [
-        "Competition law",
-        "Competition Law"
-      ],
-      [
-        "Competition law",
-        "Competition Law"
-      ],
-      [
-        "Competition law",
-        "Competition Law"
-      ],
-      [
-        "Competition law",
-        "COMPETITION LAW"
-      ],
-      [
-        "Competition law",
-        "Competition Law"
-      ],
-      [
-        "Competition law",
-        "Competition law"
-      ],
-      [
-        "Competition law",
-        "Competition Law"
-      ],
-      [
-        "Fintech, regulatory arbitrage, and the rise of shadow banks",
-        "Fintech, Regulatory Arbitrage, and the Rise of Shadow Banks"
-      ],
-      [
-        "the role of technology in mortgage lending",
-        "The Role of Technology in Mortgage Lending"
-      ],
-      [
-        "The History of Science and the New Humanism",
-        "The History of Science and the New Humanism"
-      ],
-      [
-        "Genomics",
-        "Genomics"
-      ],
-      [
-        "Computational Social Science of Social Cohesion and Polarization",
-        "Computational Social Science of Social Cohesion and Polarization"
-      ],
-      [
-        "AI Governance",
-        "AI Governance"
-      ],
-      [
-        "Fintech: A Literature Review",
-        "Fintech: A Literature Review"
-      ],
-      [
-        "Latent Dirichlet Allocation",
-        "Latent dirichlet allocation"
-      ],
-      [
-        "Climate Science Basics",
-        "Climate Science Basics"
-      ],
-      [
-        "The FinTech Opportunity",
-        "The FinTech Opportunity"
-      ],
-      [
-        "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
-        "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale"
-      ],
-      [
-        "Modern Condensed Matter Physics",
-        "Modern condensed matter physics"
-      ],
-      [
-        "Women in the History of Science",
-        "Women in the History of Science"
-      ],
-      [
-        "Women in the History of Science",
-        "Women in the History of Science"
-      ],
-      [
-        "Public Policy Evaluation in the Middle East and North Africa",
-        "Public Policy Evaluation in the Middle East and North Africa"
-      ],
-      [
-        "Public Policy Evaluation in the Middle East and North Africa",
-        "Public Policy Evaluation in the Middle East and North Africa"
-      ],
-      [
-        "Introduction to Graph Theory",
-        "Introduction to graph theory"
-      ],
-      [
-        "Introduction to Graph Theory",
-        "Introduction to Graph Theory"
+        "Bioinformatics",
+        "Bioinformatics"
       ],
       [
         "Introduction to Machine Learning",
         "Introduction to machine learning"
       ],
       [
-        "Data mining",
-        "Data Mining"
-      ],
-      [
-        "Public policy evaluation in the Middle East and North Africa region: politics and context",
-        "Public policy evaluation in the Middle East and North Africa region: politics and context"
-      ],
-      [
-        "Constitutional law",
-        "Constitutional Law"
-      ],
-      [
-        "Constitutional law",
-        "Constitutional Law"
-      ],
-      [
-        "Constitutional law",
-        "Constitutional Law"
-      ],
-      [
-        "Organisational Behaviour",
-        "ORGANISATIONAL BEHAVIOUR"
-      ],
-      [
-        "Organisational Behaviour",
-        "ORGANISATIONAL BEHAVIOUR"
-      ],
-      [
-        "Organisational Behaviour",
+        "ORGANISATIONAL BEHAVIOUR",
         "Organisational Behaviour"
       ],
       [
-        "Organisational Behaviour",
+        "ORGANISATIONAL BEHAVIOUR",
         "Organisational Behaviour"
       ],
       [
-        "Organisational Behaviour",
+        "ORGANISATIONAL BEHAVIOUR",
+        "Organisational Behaviour"
+      ],
+      [
+        "ORGANISATIONAL BEHAVIOUR",
         "Organisational behaviour"
       ],
       [
-        "The Governance of Public Policy Evaluation Systems: Policy Effectiveness and Accountability",
-        "The Governance of Public Policy Evaluation Systems: Policy Effectiveness and Accountability"
-      ],
-      [
-        "Deep Learning for Computer Vision: A Brief Review",
-        "Deep Learning for Computer Vision: A Brief Review"
-      ],
-      [
-        "Linguistics",
-        "Linguistics"
-      ],
-      [
-        "Linguistics",
-        "LINGUISTICS"
-      ],
-      [
-        "VLSI Design Conference History",
-        "VLSI Design Conference History"
+        "ORGANISATIONAL BEHAVIOUR",
+        "ORGANISATIONAL BEHAVIOUR"
       ],
       [
         "Operations Research",
@@ -772,52 +508,152 @@
         "OPERATIONS RESEARCH"
       ],
       [
-        "Neuroscience",
-        "Neuroscience"
+        "Constitutional Law",
+        "Constitutional Law"
       ],
       [
-        "Neuroscience",
-        "Neuroscience"
+        "Constitutional Law",
+        "Constitutional Law"
       ],
       [
-        "Neuroscience",
-        "Neuroscience"
+        "Constitutional Law",
+        "Constitutional law"
       ],
       [
-        "Constitutional law of Russia",
-        "Constitutional law of Russia"
+        "Latent dirichlet allocation",
+        "Latent Dirichlet Allocation"
       ],
       [
-        "Renewable Energy Systems",
-        "Renewable Energy Systems"
+        "COMPETITION LAW",
+        "Competition Law"
       ],
       [
-        "Renewable Energy Systems",
-        "Renewable Energy Systems"
+        "COMPETITION LAW",
+        "Competition Law"
       ],
       [
-        "Renewable Energy Systems",
-        "Renewable Energy Systems"
+        "COMPETITION LAW",
+        "Competition law"
       ],
       [
-        "Quantum Computing",
-        "Quantum computing"
+        "COMPETITION LAW",
+        "Competition law"
       ],
       [
-        "Microbiology",
-        "Microbiology"
+        "COMPETITION LAW",
+        "Competition law"
       ],
       [
-        "Microbiology",
-        "Microbiology"
+        "COMPETITION LAW",
+        "Competition Law"
       ],
       [
-        "Microbiology",
-        "Microbiology"
+        "COMPETITION LAW",
+        "Competition Law"
       ],
       [
-        "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier",
-        "\u201cWhy Should I Trust You?\u201d: Explaining the Predictions of Any Classifier"
+        "COMPETITION LAW",
+        "Competition Law"
+      ],
+      [
+        "COMPETITION LAW",
+        "Competition Law"
+      ],
+      [
+        "COMPETITION LAW",
+        "Competition Law"
+      ],
+      [
+        "COMPETITION LAW",
+        "Competition Law"
+      ],
+      [
+        "COMPETITION LAW",
+        "Competition Law"
+      ],
+      [
+        "COMPETITION LAW",
+        "Competition law"
+      ],
+      [
+        "Computational Social Science",
+        "Computational Social Science"
+      ],
+      [
+        "Computational Social Science",
+        "Computational Social Science"
+      ],
+      [
+        "Computational Social Science",
+        "Computational Social Science"
+      ],
+      [
+        "Vulnerability and Data Protection Law",
+        "Vulnerability and Data Protection Law"
+      ],
+      [
+        "Future of public policy evaluation in the Middle East and North Africa region",
+        "Future of public policy evaluation in the Middle East and North Africa region"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
       ],
       [
         "Applied Mathematics",
@@ -828,24 +664,216 @@
         "Applied Mathematics"
       ],
       [
-        "Data Protection Law",
-        "Data Protection Law"
+        "Digital Humanities",
+        "Digital Humanities"
       ],
       [
-        "Fundamentals of VLSI Design",
-        "Fundamentals Of VLSI Design"
+        "Digital Humanities",
+        "Digital Humanities"
       ],
       [
-        "Attention is not Explanation",
-        "Attention is not Explanation"
+        "Digital Humanities",
+        "Digital humanities"
       ],
       [
-        "Condensed Matter Physics",
-        "Condensed matter physics"
+        "Digital Humanities",
+        "Digital Humanities"
       ],
       [
-        "Condensed Matter Physics",
-        "Condensed Matter Physics"
+        "Digital Humanities",
+        "Digital Humanities"
+      ],
+      [
+        "Digital Humanities",
+        "Digital Humanities"
+      ],
+      [
+        "Digital Humanities",
+        "Digital Humanities"
+      ],
+      [
+        "Digital Humanities",
+        "Digital Humanities"
+      ],
+      [
+        "Digital Humanities",
+        "Digital Humanities"
+      ],
+      [
+        "Digital Humanities",
+        "Digital humanities"
+      ],
+      [
+        "Fault-tolerant quantum computation",
+        "FAULT-TOLERANT QUANTUM COMPUTATION"
+      ],
+      [
+        "Robots and Jobs: Evidence from US Labor Markets",
+        "Robots and Jobs: Evidence from US Labor Markets"
+      ],
+      [
+        "Critique of development economics",
+        "Critique of Development Economics"
+      ],
+      [
+        "Neuroscience",
+        "Neuroscience"
+      ],
+      [
+        "Neuroscience",
+        "Neuroscience"
+      ],
+      [
+        "Neuroscience",
+        "Neuroscience"
+      ],
+      [
+        "Computer Vision",
+        "Computer Vision"
+      ],
+      [
+        "Renewable Energy Systems",
+        "Renewable Energy Systems"
+      ],
+      [
+        "Renewable Energy Systems",
+        "Renewable Energy Systems"
+      ],
+      [
+        "Renewable Energy Systems",
+        "Renewable Energy Systems"
+      ],
+      [
+        "Public Policy Evaluation in the Middle East and North Africa",
+        "Public Policy Evaluation in the Middle East and North Africa"
+      ],
+      [
+        "Public Policy Evaluation in the Middle East and North Africa",
+        "Public Policy Evaluation in the Middle East and North Africa"
+      ],
+      [
+        "The Governance of Public Policy Evaluation Systems: Policy Effectiveness and Accountability",
+        "The Governance of Public Policy Evaluation Systems: Policy Effectiveness and Accountability"
+      ],
+      [
+        "Quantum complexity theory",
+        "Quantum Complexity Theory"
+      ],
+      [
+        "Deep Learning for Computer Vision: A Brief Review",
+        "Deep Learning for Computer Vision: A Brief Review"
+      ],
+      [
+        "Classification and Regression Trees.",
+        "Classification And Regression Trees"
+      ],
+      [
+        "The journey towards institutionalising public policy evaluation in Morocco",
+        "The journey towards institutionalising public policy evaluation in Morocco"
+      ],
+      [
+        "Modern condensed matter physics",
+        "Modern Condensed Matter Physics"
+      ],
+      [
+        "VLSI Design Conference History",
+        "VLSI Design Conference History"
+      ],
+      [
+        "An introduction to graph theory",
+        "An Introduction to Graph Theory"
+      ],
+      [
+        "Kuhn and the History of Science",
+        "Kuhn and the History of Science"
+      ],
+      [
+        "Quantum computing",
+        "Quantum Computing"
+      ],
+      [
+        "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+        "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer"
+      ],
+      [
+        "Public policy evaluation in the Middle East and North Africa region: politics and context",
+        "Public policy evaluation in the Middle East and North Africa region: politics and context"
+      ],
+      [
+        "The Role of Technology in Mortgage Lending",
+        "The Role of Technology in Mortgage Lending"
+      ],
+      [
+        "Introduction to Data Mining",
+        "Introduction to Data Mining"
+      ],
+      [
+        "Introduction to Data Mining",
+        "Introduction to Data Mining"
+      ],
+      [
+        "Indian philosophy : a reader",
+        "Indian Philosophy: A Reader"
+      ],
+      [
+        "Natural Language Processing",
+        "Natural language processing"
+      ],
+      [
+        "Natural Language Processing",
+        "Natural Language Processing"
+      ],
+      [
+        "Natural Language Processing",
+        "Natural Language Processing"
+      ],
+      [
+        "Natural Language Processing",
+        "Natural Language Processing"
+      ],
+      [
+        "Natural Language Processing",
+        "Natural Language Processing"
+      ],
+      [
+        "Computational Social Science of Social Cohesion and Polarization",
+        "Computational Social Science of Social Cohesion and Polarization"
+      ],
+      [
+        "Fighting climate change: International attitudes toward climate policies",
+        "Fighting Climate Change: International Attitudes Toward Climate Policies"
+      ],
+      [
+        "Fighting climate change: International attitudes toward climate policies",
+        "Fighting Climate Change: International Attitudes Toward Climate Policies"
+      ],
+      [
+        "Corpus Linguistics",
+        "Corpus linguistics"
+      ],
+      [
+        "Marketing Analytics",
+        "Marketing Analytics"
+      ],
+      [
+        "Marketing Analytics",
+        "Marketing Analytics"
+      ],
+      [
+        "Marketing Analytics",
+        "MARKETING ANALYTICS"
+      ],
+      [
+        "Cognitive neuroscience",
+        "Cognitive Neuroscience"
+      ],
+      [
+        "Climate Policy",
+        "CLIMATE POLICY"
+      ],
+      [
+        "Distributed Systems",
+        "Distributed Systems"
       ],
       [
         "Distributed Systems",
@@ -864,140 +892,60 @@
         "Distributed systems"
       ],
       [
-        "Distributed Systems",
-        "Distributed Systems"
+        "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+        "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale"
       ],
       [
-        "Introduction to Data Mining",
-        "Introduction to Data Mining"
+        "Condensed matter physics",
+        "Condensed Matter Physics"
       ],
       [
-        "Introduction to Data Mining",
-        "Introduction to Data Mining"
-      ],
-      [
-        "THE CONCEPT OF \u2018THE OTHER\u2019 IN INDIAN PHILOSOPHY",
-        "THE CONCEPT OF \u2018THE OTHER\u2019 IN INDIAN PHILOSOPHY"
-      ],
-      [
-        "FAULT-TOLERANT QUANTUM COMPUTATION",
-        "Fault-tolerant quantum computation"
-      ],
-      [
-        "Computer Vision",
-        "Computer Vision"
-      ],
-      [
-        "Introducing Constitutional Law",
-        "Introducing Constitutional Law"
-      ],
-      [
-        "On the Rise of FinTechs \u2013 Credit Scoring using Digital Footprints",
-        "On the Rise of FinTechs: Credit Scoring Using Digital Footprints"
-      ],
-      [
-        "Robots and Jobs: Evidence from US Labor Markets",
-        "Robots and Jobs: Evidence from US Labor Markets"
+        "Condensed matter physics",
+        "Condensed Matter Physics"
       ],
       [
         "The Elements of Statistical Learning: Data Mining, Inference, and Prediction",
         "The Elements of Statistical Learning: Data Mining, Inference, and Prediction"
       ],
       [
-        "Social organisation behaviour",
-        "Social organisation behaviour"
-      ],
-      [
-        "Quantum complexity theory",
-        "Quantum Complexity Theory"
-      ],
-      [
-        "Computational Social Science",
-        "Computational Social Science"
-      ],
-      [
-        "Computational Social Science",
-        "Computational Social Science"
-      ],
-      [
-        "Computational Social Science",
-        "Computational Social Science"
-      ],
-      [
-        "Climate Policy",
-        "CLIMATE POLICY"
-      ],
-      [
-        "Generative Adversarial Networks",
-        "Generative Adversarial Networks"
-      ],
-      [
-        "Corpus linguistics",
-        "Corpus Linguistics"
-      ],
-      [
-        "Fighting Climate Change: International Attitudes Toward Climate Policies",
-        "Fighting Climate Change: International Attitudes Toward Climate Policies"
-      ],
-      [
-        "Fighting Climate Change: International Attitudes Toward Climate Policies",
-        "Fighting climate change: International attitudes toward climate policies"
-      ],
-      [
-        "Agricultural Robotics: The Future of Robotic Agriculture",
-        "Agricultural Robotics: The Future of Robotic Agriculture"
-      ],
-      [
-        "Physiological Models in Microbiology",
-        "Physiological Models in Microbiology"
-      ],
-      [
-        "Kuhn and the History of Science",
-        "Kuhn and the History of Science"
-      ],
-      [
-        "An introduction to graph theory",
-        "An Introduction to Graph Theory"
-      ],
-      [
-        "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
-        "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer"
-      ],
-      [
-        "Critique of development economics",
-        "Critique of Development Economics"
-      ],
-      [
         "History of Science",
         "History of Science"
       ],
       [
-        "Natural language processing",
-        "Natural Language Processing"
+        "Genomics",
+        "Genomics"
       ],
       [
-        "Natural language processing",
-        "Natural Language Processing"
+        "Philosophy and Climate Science",
+        "Philosophy and Climate Science"
       ],
       [
-        "Natural language processing",
-        "Natural Language Processing"
+        "Microbiology",
+        "Microbiology"
       ],
       [
-        "Natural language processing",
-        "Natural Language Processing"
+        "Microbiology",
+        "Microbiology"
       ],
       [
-        "Natural language processing",
-        "Natural Language Processing"
+        "Microbiology",
+        "Microbiology"
+      ],
+      [
+        "Fundamentals Of VLSI Design",
+        "Fundamentals of VLSI Design"
       ],
       [
         "The Physical Implementation of Quantum Computation",
         "The Physical Implementation of Quantum Computation"
       ],
       [
-        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
-        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+        "Linguistics",
+        "LINGUISTICS"
+      ],
+      [
+        "Linguistics",
+        "Linguistics"
       ],
       [
         "Learning with Kernels: Support Vector Machines, Regularization, Optimization, and Beyond",
@@ -1008,85 +956,133 @@
         "Essays in Development Economics"
       ],
       [
-        "Approach to Microbiology",
-        "Approach to Microbiology"
-      ],
-      [
-        "Philosophy and Climate Science",
-        "Philosophy and Climate Science"
-      ],
-      [
-        "Marketing Anal\u00edtico / Marketing Analytics",
-        "Marketing Anal\u00edtico / Marketing Analytics"
-      ],
-      [
-        "Graph Theory and Its Applications",
-        "Graph Theory and Its Applications"
-      ],
-      [
-        "Future of public policy evaluation in the Middle East and North Africa region",
-        "Future of public policy evaluation in the Middle East and North Africa region"
-      ],
-      [
-        "The Future of Fintech",
-        "The future of fintech"
-      ],
-      [
-        "Vulnerability and Data Protection Law",
-        "Vulnerability and Data Protection Law"
+        "On the Rise of FinTechs: Credit Scoring Using Digital Footprints",
+        "On the Rise of FinTechs \u2013 Credit Scoring using Digital Footprints"
       ],
       [
         "Behavioural Finance: A Review",
         "Behavioural Finance: A Review"
       ],
       [
+        "THE CONCEPT OF \u2018THE OTHER\u2019 IN INDIAN PHILOSOPHY",
+        "THE CONCEPT OF \u2018THE OTHER\u2019 IN INDIAN PHILOSOPHY"
+      ],
+      [
+        "Graph Theory and Its Applications",
+        "Graph Theory and Its Applications"
+      ],
+      [
+        "Physiological Models in Microbiology",
+        "Physiological Models in Microbiology"
+      ],
+      [
+        "Introducing Constitutional Law",
+        "Introducing Constitutional Law"
+      ],
+      [
+        "The FinTech Opportunity",
+        "The FinTech Opportunity"
+      ],
+      [
+        "Data Protection Law",
+        "Data Protection Law"
+      ],
+      [
+        "AI Governance",
+        "AI Governance"
+      ],
+      [
+        "Approach to Microbiology",
+        "Approach to Microbiology"
+      ],
+      [
+        "Social organisation behaviour",
+        "Social organisation behaviour"
+      ],
+      [
+        "Constitutional law of Russia",
+        "Constitutional law of Russia"
+      ],
+      [
+        "Generative Adversarial Networks",
+        "Generative Adversarial Networks"
+      ],
+      [
+        "Climate Science Basics",
+        "Climate Science Basics"
+      ],
+      [
+        "Women in the History of Science",
+        "Women in the History of Science"
+      ],
+      [
+        "Women in the History of Science",
+        "Women in the History of Science"
+      ],
+      [
+        "The Future of Fintech",
+        "The future of fintech"
+      ],
+      [
+        "Introduction to Corpus Linguistics",
+        "Introduction to Corpus Linguistics"
+      ],
+      [
+        "Marketing Anal\u00edtico / Marketing Analytics",
+        "Marketing Anal\u00edtico / Marketing Analytics"
+      ],
+      [
         "Debates in the Digital Humanities 2019",
         "Debates in the Digital Humanities 2019"
       ],
       [
-        "Indian Philosophy: A Reader",
-        "Indian philosophy : a reader"
-      ],
-      [
-        "The journey towards institutionalising public policy evaluation in Morocco",
-        "The journey towards institutionalising public policy evaluation in Morocco"
+        "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier",
+        "\u201cWhy Should I Trust You?\u201d: Explaining the Predictions of Any Classifier"
       ]
     ]
   },
   "production": {
-    "precision": 0.7738095238095238,
-    "recall": 0.9558823529411765,
-    "f1": 0.8552631578947368,
-    "recall_all_80": 0.9625,
-    "pairs": 84,
-    "true_pairs": 65,
-    "found": 65,
+    "precision": 0.788235294117647,
+    "recall": 0.9710144927536232,
+    "f1": 0.8701298701298701,
+    "recall_all_80": 0.975,
+    "pairs": 85,
+    "true_pairs": 67,
+    "found": 67,
     "by_variant": {
       "casing_punct": [
-        15,
+        16,
         16
       ],
       "subtitle_added": [
-        21,
-        21
+        18,
+        18
       ],
       "subtitle_dropped": [
-        3,
-        3
+        5,
+        6
       ],
       "preprint_title": [
-        12,
+        13,
         14
       ],
       "missing_doi": [
-        14,
-        14
+        15,
+        15
       ]
     },
     "false_pairs": [
       [
-        "7 The journey towards institutionalising public policy evaluation in Morocco",
-        "The journey towards institutionalising public policy evaluation in Morocco"
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Immunology",
+        "Immunology"
+      ],
+      [
+        "Physiological Models in Microbiology",
+        "Physiological Models in Microbiology"
       ],
       [
         "The Physical Implementation of Quantum Computation",
@@ -1097,40 +1093,12 @@
         "Immunology"
       ],
       [
-        "Future of public policy evaluation in the Middle East and North Africa region",
-        "10 Future of public policy evaluation in the Middle East and North Africa region"
+        "Fintech, regulatory arbitrage, and the rise of shadow banks",
+        "Fintech, Regulatory Arbitrage, and the Rise of Shadow Banks"
       ],
       [
-        "Attention is not Explanation",
-        "Attention is not Explanation"
-      ],
-      [
-        "Physiological Models in Microbiology",
-        "Physiological Models in Microbiology"
-      ],
-      [
-        "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
-        "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale"
-      ],
-      [
-        "The Physical Implementation of Quantum Computation: Methods and Applications",
-        "The Physical Implementation of Quantum Computation"
-      ],
-      [
-        "THE CONCEPT OF \u2018THE OTHER\u2019 IN INDIAN PHILOSOPHY",
-        "THE CONCEPT OF \u2018THE OTHER\u2019 IN INDIAN PHILOSOPHY"
-      ],
-      [
-        "Immunology",
-        "Immunology"
-      ],
-      [
-        "Agricultural Robotics: The Future of Robotic Agriculture",
-        "Agricultural Robotics: The Future of Robotic Agriculture"
-      ],
-      [
-        "Immunology",
-        "Immunology"
+        "The journey towards institutionalising public policy evaluation in Morocco",
+        "7 The journey towards institutionalising public policy evaluation in Morocco"
       ],
       [
         "Graph Theory",
@@ -1141,20 +1109,36 @@
         "Immunology"
       ],
       [
-        "Public Policy Evaluation in the Middle East and North Africa",
-        "Public Policy Evaluation in the Middle East and North Africa"
+        "The Physical Implementation of Quantum Computation: Methods and Applications",
+        "The Physical Implementation of Quantum Computation"
+      ],
+      [
+        "Operations Research: Theory and Practice",
+        "Operations Research: Operations Research: Theory and Practice"
+      ],
+      [
+        "THE CONCEPT OF \u2018THE OTHER\u2019 IN INDIAN PHILOSOPHY",
+        "THE CONCEPT OF \u2018THE OTHER\u2019 IN INDIAN PHILOSOPHY"
       ],
       [
         "The Governance of Public Policy Evaluation Systems: Policy Effectiveness and Accountability",
         "The Governance of Public Policy Evaluation Systems: Policy Effectiveness and Accountability"
       ],
       [
-        "Immunology",
-        "Immunology"
+        "10 Future of public policy evaluation in the Middle East and North Africa region",
+        "Future of public policy evaluation in the Middle East and North Africa region"
       ],
       [
-        "Fintech, regulatory arbitrage, and the rise of shadow banks",
-        "Fintech, Regulatory Arbitrage, and the Rise of Shadow Banks"
+        "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+        "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale"
+      ],
+      [
+        "Public Policy Evaluation in the Middle East and North Africa",
+        "Public Policy Evaluation in the Middle East and North Africa"
+      ],
+      [
+        "Immunology",
+        "Immunology"
       ],
       [
         "Immunology",

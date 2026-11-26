@@ -157,27 +157,16 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 - Motion: push slide in `AppShell`, `TabPanel` in `components/Tabs.tsx`. Reply composer is portalled.
 - Not built: see PROGRESS phase 10 notes (shared-element morphs, swipeable tabs, pull to refresh, new-posts pill, typeahead).
 
-## Phase 11 status (25-11): in progress
+## Phase 11 status (26-11): clean eval done, finish steps 4-7
 
-Done:
-- `ingest` eval runner (`eval/ingest.py`) and tests.
-- Snapshot replay now loads only the manifest's keys (`snapshot.keys`), and `reset-demo` empties silver first (`f3286e5`). Before this, the dev MinIO leaked old live pulls into every reset.
-- Drafts: `docs/report/report.md` (all sections except §6, marked `<!-- EVAL -->`), `README.md`, `docs/demo-script.md`, `docs/demo-accounts.md`, `libraries.md` (LLMs + dev tools).
+Done on 26-11: `make reset-demo` (corpus hash 9cdeefcd…2c2a, 2,673 papers), ground_truth committed (036156e), `make eval` finished (exit 0), results committed.
 
-The 25-11 eval results in `eval/results/` and `eval/datasets/rag_faithfulness.csv` are **uncommitted on purpose**: they came from the polluted DB. Leave them in the working tree. The re-run overwrites the results, and the CSV keeps grades for any answer that comes back identical.
-
-**Next session (26-11), in this order:**
-1. `make reset-demo` (the user agreed to run it on 26-11). `make corpus` must print hash `9cdeefcd…2c2a`, with 2,673 papers before synth.
-2. `git status ground_truth/`: synth on the clean corpus may change it again. Commit whatever it writes.
-3. `make eval` (about 35 min; about 60 Gemini calls, because the reset empties `llm_cache`). If Gemini 503s, run `make eval EVAL=rag` again; cached answers are reused.
-4. Check `production_matches_tuned` in `search.json`, `recs.json` and `rag.json`. If any is false, copy the tuned value into `search/service.py` (λ/μ), `recs/papers.py` (`WARM`) or `rag/retrieve.py` (`ABSTAIN_SIM`). Rebuild the image (`docker compose build api`) and re-run that runner.
-5. Grade the blank rows in `eval/datasets/rag_faithfulness.csv`: faithfulness 1–3 and supported citations, rater `claude (26-11; to be spot-checked)`. Read the full passages from `rag_chunks`; the `cited` column is truncated. Then run `make eval EVAL=rag` again to recompute from the cache.
-6. Write report §6 from `eval/results/summary.md`. Update the numbers quoted in report §1/§4, README "Expected values", `demo-script.md` and the PROGRESS results table (the Ingestion row is still empty).
-7. `make test`, commit the results, tick PROGRESS.
-
-The polluted 25-11 run gave the same picture as earlier phases: dedup F1 0.876, authors 0.982, recs blend Hit@10 0.393 vs topic popularity 0.416, spam IForest PR-AUC 0.917 vs rules 0.625, RAG Gemini 30/30. Expect similar, not identical, numbers.
-
-After phase 11: the user wants to discuss hosting Delve online.
+**Left, in order:**
+1. `production_matches_tuned` is **false** in `eval/results/search.json` (tuned λ/library_λ/library_μ vs production all 0.0; see the `tuned` and `production` blocks near line 120) and in `eval/results/recs.json` (tuned weights in `validation` block vs `WARM` in `backend/delve/recs/papers.py:48`). `rag.json` is true. Copy tuned values into `search/service.py` (λ/μ) and `recs/papers.py` (`WARM`), `docker compose build api`, then `make eval EVAL="search recs"`. If the tuned value equals the old one within noise, say so in the decisions log instead of changing code.
+2. Grade blank rows in `eval/datasets/rag_faithfulness.csv` (faithfulness 1–3, citations_total, citations_supported; rater `claude (26-11; to be spot-checked)`). Read full passages from `rag_chunks`; the `cited` column is truncated. Then `make eval EVAL=rag`.
+3. Write report §6 (`<!-- EVAL -->` in `docs/report/report.md`) from `eval/results/summary.md`. Update numbers in report §1/§4, README "Expected values", `docs/demo-script.md`, PROGRESS results table (Ingestion row empty). Ingest numbers: base 90% 82.7 s; incremental 11.2 s; replay 3.1 s, 0 new; full reprocess 7.8 s, 0 changed.
+4. `make test`, commit, tick PROGRESS Phase 11 boxes.
+5. Then discuss hosting Delve online (user request).
 
 ## TODO for the user: fill in `.env`
 

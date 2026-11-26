@@ -1,41 +1,41 @@
 {
   "meta": {
-    "git_sha": "7fa45a1",
-    "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+    "git_sha": "036156e",
+    "corpus_hash": "9cdeefcd13d107c7174a90d0f52475ef7e5184ac8de74f18cf6d7375af0e2c2a",
     "seed": 42,
-    "timestamp": "2026-11-24T07:43:32+00:00"
+    "timestamp": "2026-11-26T06:04:50+00:00"
   },
   "table": [
     {
       "method": "Exact normalised name (baseline)",
-      "precision": 0.696,
-      "recall": 0.457,
-      "f1": 0.552,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.667,
       "homonym traps kept apart (test)": "0/10",
       "homonym traps kept apart (all)": "0/15"
     },
     {
       "method": "Threshold rule (production)",
-      "precision": 0.984,
-      "recall": 0.886,
-      "f1": 0.932,
+      "precision": 1.0,
+      "recall": 0.871,
+      "f1": 0.931,
       "homonym traps kept apart (test)": "10/10",
       "homonym traps kept apart (all)": "15/15"
     },
     {
       "method": "Logistic regression",
       "precision": 1.0,
-      "recall": 0.929,
-      "f1": 0.963,
+      "recall": 0.986,
+      "f1": 0.993,
       "homonym traps kept apart (test)": "10/10",
       "homonym traps kept apart (all)": "15/15"
     }
   ],
-  "mentions": 14038,
+  "mentions": 14030,
   "planted_mentions": 115,
   "train_people": 57,
   "test_people": 58,
-  "train_pairs": 93,
+  "train_pairs": 75,
   "test_pairs": 91,
   "logreg": {
     "features": [
@@ -47,45 +47,45 @@
       "full_given"
     ],
     "coef": [
-      0.358,
-      1.298,
-      1.315,
-      3.555,
-      0.225,
-      -0.162
+      0.478,
+      1.201,
+      1.453,
+      2.998,
+      -0.215,
+      0.187
     ],
-    "intercept": -3.17
+    "intercept": -3.272
   },
   "details": {
     "Exact normalised name (baseline)": {
-      "precision": 0.6956521739130435,
-      "recall": 0.45714285714285713,
-      "f1": 0.5517241379310345,
-      "tp": 32,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6666666666666665,
+      "tp": 42,
       "fp": 14,
-      "fn": 38,
+      "fn": 28,
       "traps_all": 0,
       "traps_test": 0,
       "n_traps_test": 10
     },
     "Threshold rule (production)": {
-      "precision": 0.9841269841269841,
-      "recall": 0.8857142857142857,
-      "f1": 0.9323308270676691,
-      "tp": 62,
-      "fp": 1,
-      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.8714285714285714,
+      "f1": 0.9312977099236641,
+      "tp": 61,
+      "fp": 0,
+      "fn": 9,
       "traps_all": 15,
       "traps_test": 10,
       "n_traps_test": 10
     },
     "Logistic regression": {
       "precision": 1.0,
-      "recall": 0.9285714285714286,
-      "f1": 0.962962962962963,
-      "tp": 65,
+      "recall": 0.9857142857142858,
+      "f1": 0.9928057553956835,
+      "tp": 69,
       "fp": 0,
-      "fn": 5,
+      "fn": 1,
       "traps_all": 15,
       "traps_test": 10,
       "n_traps_test": 10

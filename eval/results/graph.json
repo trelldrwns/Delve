@@ -1,142 +1,142 @@
 {
   "meta": {
-    "git_sha": "903216f",
-    "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+    "git_sha": "036156e",
+    "corpus_hash": "9cdeefcd13d107c7174a90d0f52475ef7e5184ac8de74f18cf6d7375af0e2c2a",
     "seed": 42,
-    "timestamp": "2026-11-24T03:47:55+00:00"
+    "timestamp": "2026-11-26T06:04:51+00:00"
   },
   "table": [
     {
       "graph": "Citation (papers)",
       "nodes": 2690,
-      "edges": 5732,
-      "density": 0.000792,
+      "edges": 5734,
+      "density": 0.000793,
       "communities": null,
       "top PageRank": "Quantum theory, the Church\u2013Turing principle and the universal quantum computer"
     },
     {
       "graph": "Member",
-      "nodes": 121,
-      "edges": 4014,
-      "density": 0.276446,
-      "communities": 9,
+      "nodes": 119,
+      "edges": 4019,
+      "density": 0.286213,
+      "communities": 7,
       "top PageRank": "kavyakaur"
     }
   ],
   "citation": {
     "nodes": 2690,
-    "edges": 5732,
-    "density": 0.000792,
+    "edges": 5734,
+    "density": 0.000793,
     "top10": [
       {
-        "id": "1fbeff4c-933d-40af-9588-6eed50b4e9fc",
+        "id": "8ad9a32e-23ef-4391-9f9e-13c3cb634b82",
         "label": "Quantum theory, the Church\u2013Turing principle and the universal quantum computer",
-        "pagerank": 0.011323773835864664
+        "pagerank": 0.011322508747591756
       },
       {
-        "id": "66c01a24-810e-4d26-a8a8-c08a4978e6e9",
+        "id": "c0a4bae4-4333-400e-b7b3-075ac751900d",
         "label": "Gradient-based learning applied to document recognition",
-        "pagerank": 0.010705601598830711
+        "pagerank": 0.010718576526671708
       },
       {
-        "id": "fc823dc3-f998-4866-a436-1b633ee44cf4",
+        "id": "0368747a-9d32-4edd-909c-3dd7a6e7efcc",
         "label": "On the Einstein Podolsky Rosen paradox",
-        "pagerank": 0.010073671524074847
+        "pagerank": 0.010072725753337475
       },
       {
-        "id": "9b0244d5-b876-4a84-b3ef-5130189d1190",
+        "id": "d27aa89e-e567-45a4-8519-b8f1f38816af",
         "label": "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?",
-        "pagerank": 0.008926852906803593
+        "pagerank": 0.008926255954561025
       },
       {
-        "id": "f0cae6ec-bb19-4ab4-a99b-192caddddf76",
+        "id": "c5ded00f-410d-41b1-9f6d-d1ab43a5dee9",
         "label": "Backpropagation Applied to Handwritten Zip Code Recognition",
-        "pagerank": 0.007764846151805983
+        "pagerank": 0.007772738829261717
       },
       {
-        "id": "c8ea4393-ca40-4df2-b158-5e0035f11ee3",
+        "id": "45a7643f-2507-43ff-9091-68e6dee6967e",
         "label": "Statistical Learning Theory",
-        "pagerank": 0.0072637163133765625
+        "pagerank": 0.007289541588863981
       },
       {
-        "id": "5fac8f6a-1c0a-49b8-9d56-8ef570fc52ae",
+        "id": "a8da2154-fd89-4c61-b33d-b3f8a198e556",
         "label": "ImageNet classification with deep convolutional neural networks",
-        "pagerank": 0.006138054953731809
+        "pagerank": 0.006046224979873208
       },
       {
-        "id": "7773cb9a-d556-475c-b523-17a2df72700b",
+        "id": "d3aa0991-ffb6-44ed-9e89-ef6776ef14f6",
         "label": "A unified architecture for natural language processing: deep neural networks with multitask learning",
-        "pagerank": 0.0050569801734348975
+        "pagerank": 0.0050749169769748964
       },
       {
-        "id": "77823565-98df-4f14-890a-c6f5839d1705",
+        "id": "107c6b5f-f469-4bbf-9d6f-5e65174b5e1b",
         "label": "ImageNet: A large-scale hierarchical image database",
-        "pagerank": 0.004967100117569317
+        "pagerank": 0.004951001493209475
       },
       {
-        "id": "cdda4f91-03b7-4935-9d3c-0e58792281b3",
+        "id": "9a3c6084-1027-4bdb-b09c-0a9e785a7222",
         "label": "A Fast Learning Algorithm for Deep Belief Nets",
-        "pagerank": 0.004342799482001446
+        "pagerank": 0.004331552055073991
       }
     ]
   },
   "member": {
-    "nodes": 121,
-    "edges": 4014,
-    "density": 0.276446,
+    "nodes": 119,
+    "edges": 4019,
+    "density": 0.286213,
     "top10": [
       {
         "id": "c84718fb-5e22-49e9-ab4b-a9aed8293d1e",
         "label": "kavyakaur",
-        "pagerank": 0.042053542656812555
-      },
-      {
-        "id": "a76bb9c8-9599-4c3d-9046-9667db0e5e65",
-        "label": "chetanmukherjee",
-        "pagerank": 0.03498357016271354
+        "pagerank": 0.03563964595568967
       },
       {
         "id": "715d6cfc-755b-4935-9781-2880106e4bad",
         "label": "naveenghosh",
-        "pagerank": 0.029975126472705522
-      },
-      {
-        "id": "3e54b2e3-2d0c-4dc3-974b-26e63797d9f9",
-        "label": "kiranbanerjee",
-        "pagerank": 0.02838375173154034
-      },
-      {
-        "id": "c80ad8ef-545d-496e-a88a-7295be8d4ce7",
-        "label": "naveenmalhotra",
-        "pagerank": 0.023828515526395488
+        "pagerank": 0.028956045350222913
       },
       {
         "id": "879f1ead-38f3-472b-b642-905a7e3c3360",
         "label": "arjunpatel",
-        "pagerank": 0.018620209232003578
+        "pagerank": 0.02791855813387011
       },
       {
         "id": "3e17077c-b14c-4dbe-a6c2-6109935d8dc0",
         "label": "siddharthnaidu",
-        "pagerank": 0.018208746444682167
+        "pagerank": 0.02344248063083777
       },
       {
-        "id": "e011b85c-8fb0-4631-a6a5-726e1a018954",
-        "label": "aishamathew",
-        "pagerank": 0.017450360051152834
+        "id": "a76bb9c8-9599-4c3d-9046-9667db0e5e65",
+        "label": "chetanmukherjee",
+        "pagerank": 0.023435768447813848
       },
       {
-        "id": "7befe900-0022-47c1-b1b7-da0629f21ce0",
-        "label": "akashnair",
-        "pagerank": 0.01702950260252933
+        "id": "e61cf82c-cd91-44e7-a381-77384522258f",
+        "label": "rheasaxena",
+        "pagerank": 0.02182023279636736
       },
       {
-        "id": "e4d48d11-0a11-4e51-a5a1-ecfdc64e51c0",
-        "label": "divyajoshi",
-        "pagerank": 0.016762269489641803
+        "id": "a10c0c81-3c34-4f55-bb53-1455dcac75c6",
+        "label": "bhavnashetty",
+        "pagerank": 0.02136461303869965
+      },
+      {
+        "id": "c80ad8ef-545d-496e-a88a-7295be8d4ce7",
+        "label": "naveenmalhotra",
+        "pagerank": 0.020374538487580585
+      },
+      {
+        "id": "9b3b0493-2770-4646-91cf-e589b9ed733e",
+        "label": "marypandey",
+        "pagerank": 0.018353078304602248
+      },
+      {
+        "id": "3e54b2e3-2d0c-4dc3-974b-26e63797d9f9",
+        "label": "kiranbanerjee",
+        "pagerank": 0.017028593839187853
       }
     ],
-    "communities": 9
+    "communities": 7
   },
   "ms": 670
 }

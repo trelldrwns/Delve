@@ -1,150 +1,150 @@
 {
   "meta": {
-    "git_sha": "48f1105",
-    "corpus_hash": "7abd75f7f6bba5f8ef1eaa61fdfde1c9897d879eab684b7e18f573dd2fe6ea85",
+    "git_sha": "036156e",
+    "corpus_hash": "9cdeefcd13d107c7174a90d0f52475ef7e5184ac8de74f18cf6d7375af0e2c2a",
     "seed": 42,
-    "timestamp": "2026-11-24T07:27:18+00:00"
+    "timestamp": "2026-11-26T06:04:56+00:00"
   },
   "table": [
     {
       "method": "random",
       "Hit@10": 0.011111111111111112,
-      "nDCG@10": 0.0017380693556398386,
-      "coverage": 0.28481247679168215,
-      "ILD": 0.929650463660558
+      "nDCG@10": 0.0022456371833394174,
+      "coverage": 0.28810408921933084,
+      "ILD": 0.9289786140124003
     },
     {
       "method": "popularity (global)",
-      "Hit@10": 0.07777777777777778,
-      "nDCG@10": 0.016336315214856702,
-      "coverage": 0.005941329372447085,
-      "ILD": 0.892428727944692
+      "Hit@10": 0.16666666666666666,
+      "nDCG@10": 0.04800395644787526,
+      "coverage": 0.005947955390334572,
+      "ILD": 0.9190686311986711
     },
     {
       "method": "content",
-      "Hit@10": 0.05555555555555555,
-      "nDCG@10": 0.012762223593967116,
-      "coverage": 0.17229855180096545,
-      "ILD": 0.44779200553894044
+      "Hit@10": 0.12222222222222222,
+      "nDCG@10": 0.027538223167830757,
+      "coverage": 0.1788104089219331,
+      "ILD": 0.44217529760466684
     },
     {
       "method": "itemitem",
-      "Hit@10": 0.06666666666666667,
-      "nDCG@10": 0.02541702932536968,
-      "coverage": 0.16152989231340512,
-      "ILD": 0.8552155137062073
+      "Hit@10": 0.13333333333333333,
+      "nDCG@10": 0.02764583586184185,
+      "coverage": 0.16171003717472118,
+      "ILD": 0.8546520756350623
     },
     {
       "method": "rules",
-      "Hit@10": 0.15555555555555556,
-      "nDCG@10": 0.042966722873747615,
-      "coverage": 0.05087263275157817,
-      "ILD": 0.9135713345474668
+      "Hit@10": 0.2111111111111111,
+      "nDCG@10": 0.059593518419285355,
+      "coverage": 0.048327137546468404,
+      "ILD": 0.9182475765546163
     },
     {
       "method": "social",
-      "Hit@10": 0.1111111111111111,
-      "nDCG@10": 0.025028660948046705,
-      "coverage": 0.08095061269959153,
-      "ILD": 0.893737033340666
+      "Hit@10": 0.14444444444444443,
+      "nDCG@10": 0.04687663671830015,
+      "coverage": 0.08475836431226766,
+      "ILD": 0.9088551137182448
     },
     {
       "method": "popularity",
-      "Hit@10": 0.4,
-      "nDCG@10": 0.1016185422177475,
-      "coverage": 0.06869662086891942,
-      "ILD": 0.8110109984874725
+      "Hit@10": 0.45555555555555555,
+      "nDCG@10": 0.14982041039691532,
+      "coverage": 0.0687732342007435,
+      "ILD": 0.8211450192663404
     },
     {
       "method": "blend",
-      "Hit@10": 0.35555555555555557,
-      "nDCG@10": 0.10488134549326943,
-      "coverage": 0.09580393613070924,
-      "ILD": 0.7938653270403544
+      "Hit@10": 0.5,
+      "nDCG@10": 0.16561069512328536,
+      "coverage": 0.10111524163568773,
+      "ILD": 0.7941662251949311
     },
     {
       "method": "blend @ 0 saves",
-      "Hit@10": 0.26153846153846155,
-      "nDCG@10": 0.07152999605350328,
+      "Hit@10": 0.44285714285714284,
+      "nDCG@10": 0.1339914712230502,
       "coverage": null,
       "ILD": null
     },
     {
       "method": "popularity (global) @ 0 saves",
-      "Hit@10": 0.09230769230769231,
-      "nDCG@10": 0.01947516879613257,
+      "Hit@10": 0.14285714285714285,
+      "nDCG@10": 0.0474305478868868,
       "coverage": null,
       "ILD": null
     },
     {
       "method": "blend @ 1 saves",
-      "Hit@10": 0.3230769230769231,
-      "nDCG@10": 0.09082266455488586,
+      "Hit@10": 0.5142857142857142,
+      "nDCG@10": 0.15472109285716015,
       "coverage": null,
       "ILD": null
     },
     {
       "method": "popularity (global) @ 1 saves",
-      "Hit@10": 0.09230769230769231,
-      "nDCG@10": 0.01947516879613257,
+      "Hit@10": 0.14285714285714285,
+      "nDCG@10": 0.0474305478868868,
       "coverage": null,
       "ILD": null
     },
     {
       "method": "blend @ 3 saves",
-      "Hit@10": 0.2923076923076923,
-      "nDCG@10": 0.08566794386407871,
+      "Hit@10": 0.5,
+      "nDCG@10": 0.15346239522977206,
       "coverage": null,
       "ILD": null
     },
     {
       "method": "popularity (global) @ 3 saves",
-      "Hit@10": 0.09230769230769231,
-      "nDCG@10": 0.01947516879613257,
+      "Hit@10": 0.14285714285714285,
+      "nDCG@10": 0.0474305478868868,
       "coverage": null,
       "ILD": null
     },
     {
       "method": "blend @ 5 saves",
-      "Hit@10": 0.35384615384615387,
-      "nDCG@10": 0.10020793976219494,
+      "Hit@10": 0.4857142857142857,
+      "nDCG@10": 0.1628175926008425,
       "coverage": null,
       "ILD": null
     },
     {
       "method": "popularity (global) @ 5 saves",
-      "Hit@10": 0.09230769230769231,
-      "nDCG@10": 0.01947516879613257,
+      "Hit@10": 0.14285714285714285,
+      "nDCG@10": 0.0474305478868868,
       "coverage": null,
       "ILD": null
     },
     {
       "method": "leave-one-out: random",
-      "Hit@10": 0.0,
-      "nDCG@10": 0.0,
-      "coverage": 0.3356851095432603,
-      "ILD": 0.927121531421488
+      "Hit@10": 0.00909090909090909,
+      "nDCG@10": 0.0030303030303030303,
+      "coverage": 0.33345724907063196,
+      "ILD": 0.9234309581193056
     },
     {
       "method": "leave-one-out: popularity (global)",
-      "Hit@10": 0.09090909090909091,
-      "nDCG@10": 0.04260388927502969,
-      "coverage": 0.007055328629780914,
-      "ILD": 0.9414818606593393
+      "Hit@10": 0.05454545454545454,
+      "nDCG@10": 0.03175969146254808,
+      "coverage": 0.006319702602230483,
+      "ILD": 0.9365474906834689
     },
     {
       "method": "leave-one-out: blend",
-      "Hit@10": 0.16363636363636364,
-      "nDCG@10": 0.0988109658001144,
-      "coverage": 0.10954326030449313,
-      "ILD": 0.7975834147496657
+      "Hit@10": 0.22727272727272727,
+      "nDCG@10": 0.12872826477544902,
+      "coverage": 0.10594795539033457,
+      "ILD": 0.791273852370002
     }
   ],
   "split": {
-    "validation_cut": "2026-09-20 02:34:47+00:00",
-    "test_cut": "2026-10-18 02:34:47+00:00",
-    "end": "2026-11-15 02:34:47+00:00",
-    "validation_users": 77,
+    "validation_cut": "2026-09-20 11:27:00+00:00",
+    "test_cut": "2026-10-18 11:27:00+00:00",
+    "end": "2026-11-15 11:27:00+00:00",
+    "validation_users": 80,
     "test_users": 90,
     "test_saves": 268
   },
@@ -165,84 +165,84 @@
     },
     "warm_tuned": {
       "content": 1.0,
-      "itemitem": 2.0,
-      "rules": 1.0,
-      "social": 1.0,
+      "itemitem": 0.0,
+      "rules": 0.5,
+      "social": 0.5,
       "popularity": 2.0
     },
-    "validation_nDCG@10": 0.18118637054607745,
+    "validation_nDCG@10": 0.1771915098063757,
     "grid_top10": [
       {
         "content": 1.0,
-        "itemitem": 2.0,
-        "rules": 1.0,
-        "social": 1.0,
-        "popularity": 2.0,
-        "nDCG@10": 0.18118637054607745
-      },
-      {
-        "content": 1.0,
-        "itemitem": 2.0,
-        "rules": 0.5,
-        "social": 1.0,
-        "popularity": 2.0,
-        "nDCG@10": 0.1808952424389894
-      },
-      {
-        "content": 0.5,
-        "itemitem": 1.0,
+        "itemitem": 0.0,
         "rules": 0.5,
         "social": 0.5,
-        "popularity": 1.0,
-        "nDCG@10": 0.18009903400063337
-      },
-      {
-        "content": 1.0,
-        "itemitem": 2.0,
-        "rules": 0.0,
-        "social": 0.0,
         "popularity": 2.0,
-        "nDCG@10": 0.1794055816785685
-      },
-      {
-        "content": 1.0,
-        "itemitem": 1.0,
-        "rules": 1.0,
-        "social": 0.0,
-        "popularity": 2.0,
-        "nDCG@10": 0.1788077565301233
+        "nDCG@10": 0.1771915098063757
       },
       {
         "content": 0.5,
         "itemitem": 0.5,
         "rules": 0.5,
-        "social": 0.0,
+        "social": 0.5,
         "popularity": 1.0,
-        "nDCG@10": 0.1785576482951526
+        "nDCG@10": 0.1771905741548166
+      },
+      {
+        "content": 1.0,
+        "itemitem": 1.0,
+        "rules": 1.0,
+        "social": 1.0,
+        "popularity": 2.0,
+        "nDCG@10": 0.1771905741548166
       },
       {
         "content": 0.5,
-        "itemitem": 1.0,
-        "rules": 0.0,
-        "social": 0.0,
-        "popularity": 1.0,
-        "nDCG@10": 0.1784520188681026
-      },
-      {
-        "content": 1.0,
-        "itemitem": 2.0,
+        "itemitem": 0.0,
         "rules": 0.5,
         "social": 0.5,
-        "popularity": 2.0,
-        "nDCG@10": 0.1781938567436044
+        "popularity": 1.0,
+        "nDCG@10": 0.17593046524065575
       },
       {
         "content": 1.0,
-        "itemitem": 2.0,
+        "itemitem": 0.0,
+        "rules": 1.0,
+        "social": 1.0,
+        "popularity": 2.0,
+        "nDCG@10": 0.17593046524065575
+      },
+      {
+        "content": 1.0,
+        "itemitem": 0.0,
         "rules": 1.0,
         "social": 0.5,
         "popularity": 2.0,
-        "nDCG@10": 0.17775300994588153
+        "nDCG@10": 0.175561651760008
+      },
+      {
+        "content": 1.0,
+        "itemitem": 0.5,
+        "rules": 0.5,
+        "social": 0.5,
+        "popularity": 2.0,
+        "nDCG@10": 0.17525876104368632
+      },
+      {
+        "content": 1.0,
+        "itemitem": 0.5,
+        "rules": 1.0,
+        "social": 1.0,
+        "popularity": 2.0,
+        "nDCG@10": 0.17396076724320378
+      },
+      {
+        "content": 1.0,
+        "itemitem": 0.5,
+        "rules": 1.0,
+        "social": 0.5,
+        "popularity": 2.0,
+        "nDCG@10": 0.17326397784152653
       },
       {
         "content": 1.0,
@@ -250,66 +250,66 @@
         "rules": 0.5,
         "social": 1.0,
         "popularity": 2.0,
-        "nDCG@10": 0.17741991310682848
+        "nDCG@10": 0.17288611897788841
       }
     ],
-    "production_matches_tuned": true
+    "production_matches_tuned": false
   },
   "test": {
     "random": {
       "Hit@10": 0.011111111111111112,
-      "nDCG@10": 0.0017380693556398386,
-      "coverage": 0.28481247679168215,
-      "ILD": 0.929650463660558,
+      "nDCG@10": 0.0022456371833394174,
+      "coverage": 0.28810408921933084,
+      "ILD": 0.9289786140124003,
       "users": 90
     },
     "popularity (global)": {
-      "Hit@10": 0.07777777777777778,
-      "nDCG@10": 0.016336315214856702,
-      "coverage": 0.005941329372447085,
-      "ILD": 0.892428727944692,
+      "Hit@10": 0.16666666666666666,
+      "nDCG@10": 0.04800395644787526,
+      "coverage": 0.005947955390334572,
+      "ILD": 0.9190686311986711,
       "users": 90
     },
     "content": {
-      "Hit@10": 0.05555555555555555,
-      "nDCG@10": 0.012762223593967116,
-      "coverage": 0.17229855180096545,
-      "ILD": 0.44779200553894044,
+      "Hit@10": 0.12222222222222222,
+      "nDCG@10": 0.027538223167830757,
+      "coverage": 0.1788104089219331,
+      "ILD": 0.44217529760466684,
       "users": 90
     },
     "itemitem": {
-      "Hit@10": 0.06666666666666667,
-      "nDCG@10": 0.02541702932536968,
-      "coverage": 0.16152989231340512,
-      "ILD": 0.8552155137062073,
+      "Hit@10": 0.13333333333333333,
+      "nDCG@10": 0.02764583586184185,
+      "coverage": 0.16171003717472118,
+      "ILD": 0.8546520756350623,
       "users": 90
     },
     "rules": {
-      "Hit@10": 0.15555555555555556,
-      "nDCG@10": 0.042966722873747615,
-      "coverage": 0.05087263275157817,
-      "ILD": 0.9135713345474668,
+      "Hit@10": 0.2111111111111111,
+      "nDCG@10": 0.059593518419285355,
+      "coverage": 0.048327137546468404,
+      "ILD": 0.9182475765546163,
       "users": 90
     },
     "social": {
-      "Hit@10": 0.1111111111111111,
-      "nDCG@10": 0.025028660948046705,
-      "coverage": 0.08095061269959153,
-      "ILD": 0.893737033340666,
+      "Hit@10": 0.14444444444444443,
+      "nDCG@10": 0.04687663671830015,
+      "coverage": 0.08475836431226766,
+      "ILD": 0.9088551137182448,
       "users": 90
     },
     "popularity": {
-      "Hit@10": 0.4,
-      "nDCG@10": 0.1016185422177475,
-      "coverage": 0.06869662086891942,
-      "ILD": 0.8110109984874725,
+      "Hit@10": 0.45555555555555555,
+      "nDCG@10": 0.14982041039691532,
+      "coverage": 0.0687732342007435,
+      "ILD": 0.8211450192663404,
       "users": 90
     },
     "blend": {
-      "Hit@10": 0.35555555555555557,
-      "nDCG@10": 0.10488134549326943,
-      "coverage": 0.09580393613070924,
-      "ILD": 0.7938653270403544,
+      "Hit@10": 0.5,
+      "nDCG@10": 0.16561069512328536,
+      "coverage": 0.10111524163568773,
+      "ILD": 0.7941662251949311,
       "users": 90
     }
   },
@@ -317,184 +317,183 @@
     {
       "method": "blend",
       "saves": 0,
-      "Hit@10": 0.26153846153846155,
-      "nDCG@10": 0.07152999605350328,
-      "users": 65
+      "Hit@10": 0.44285714285714284,
+      "nDCG@10": 0.1339914712230502,
+      "users": 70
     },
     {
       "method": "popularity (global)",
       "saves": 0,
-      "Hit@10": 0.09230769230769231,
-      "nDCG@10": 0.01947516879613257,
-      "users": 65
+      "Hit@10": 0.14285714285714285,
+      "nDCG@10": 0.0474305478868868,
+      "users": 70
     },
     {
       "method": "blend",
       "saves": 1,
-      "Hit@10": 0.3230769230769231,
-      "nDCG@10": 0.09082266455488586,
-      "users": 65
+      "Hit@10": 0.5142857142857142,
+      "nDCG@10": 0.15472109285716015,
+      "users": 70
     },
     {
       "method": "popularity (global)",
       "saves": 1,
-      "Hit@10": 0.09230769230769231,
-      "nDCG@10": 0.01947516879613257,
-      "users": 65
+      "Hit@10": 0.14285714285714285,
+      "nDCG@10": 0.0474305478868868,
+      "users": 70
     },
     {
       "method": "blend",
       "saves": 3,
-      "Hit@10": 0.2923076923076923,
-      "nDCG@10": 0.08566794386407871,
-      "users": 65
+      "Hit@10": 0.5,
+      "nDCG@10": 0.15346239522977206,
+      "users": 70
     },
     {
       "method": "popularity (global)",
       "saves": 3,
-      "Hit@10": 0.09230769230769231,
-      "nDCG@10": 0.01947516879613257,
-      "users": 65
+      "Hit@10": 0.14285714285714285,
+      "nDCG@10": 0.0474305478868868,
+      "users": 70
     },
     {
       "method": "blend",
       "saves": 5,
-      "Hit@10": 0.35384615384615387,
-      "nDCG@10": 0.10020793976219494,
-      "users": 65
+      "Hit@10": 0.4857142857142857,
+      "nDCG@10": 0.1628175926008425,
+      "users": 70
     },
     {
       "method": "popularity (global)",
       "saves": 5,
-      "Hit@10": 0.09230769230769231,
-      "nDCG@10": 0.01947516879613257,
-      "users": 65
+      "Hit@10": 0.14285714285714285,
+      "nDCG@10": 0.0474305478868868,
+      "users": 70
     }
   ],
   "leave_one_out": {
     "random": {
-      "Hit@10": 0.0,
-      "nDCG@10": 0.0,
-      "coverage": 0.3356851095432603,
-      "ILD": 0.927121531421488,
+      "Hit@10": 0.00909090909090909,
+      "nDCG@10": 0.0030303030303030303,
+      "coverage": 0.33345724907063196,
+      "ILD": 0.9234309581193056,
       "users": 110
     },
     "popularity (global)": {
-      "Hit@10": 0.09090909090909091,
-      "nDCG@10": 0.04260388927502969,
-      "coverage": 0.007055328629780914,
-      "ILD": 0.9414818606593393,
+      "Hit@10": 0.05454545454545454,
+      "nDCG@10": 0.03175969146254808,
+      "coverage": 0.006319702602230483,
+      "ILD": 0.9365474906834689,
       "users": 110
     },
     "blend": {
-      "Hit@10": 0.16363636363636364,
-      "nDCG@10": 0.0988109658001144,
-      "coverage": 0.10954326030449313,
-      "ILD": 0.7975834147496657,
+      "Hit@10": 0.22727272727272727,
+      "nDCG@10": 0.12872826477544902,
+      "coverage": 0.10594795539033457,
+      "ILD": 0.791273852370002,
       "users": 110
     }
   },
   "rules": {
-    "itemsets": 395,
-    "rules": 464,
+    "itemsets": 400,
+    "rules": 497,
     "top": [
       {
         "if_saved": [
-          "The Copernicus Climate Change Service: Climate Science in Action"
+          "YOLOv3: An Incremental Improvement",
+          "Machine Learning in VLSI Design: A Comprehensive Review"
         ],
-        "then": "Climate, Science and Society: A Primer",
+        "then": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
         "support": 0.0152,
         "confidence": 1.0,
-        "lift": 66.0
+        "lift": 65.67
       },
       {
         "if_saved": [
-          "The Copernicus Climate Change Service: Climate Science in Action",
-          "A Mathematical Theory of Communication"
+          "XGBoost: A Scalable Tree Boosting System",
+          "Gradient-based learning applied to document recognition"
         ],
-        "then": "Climate, Science and Society: A Primer",
+        "then": "Innovative Approaches in Advanced VLSI Design for High-Performance Computing Applications",
         "support": 0.0152,
         "confidence": 1.0,
-        "lift": 66.0
+        "lift": 49.25
       },
       {
         "if_saved": [
-          "The Copernicus Climate Change Service: Climate Science in Action",
-          "Colloquium : Topological insulators"
+          "Combining ambitious climate policies with efforts to eradicate poverty"
         ],
-        "then": "Climate, Science and Society: A Primer",
+        "then": "Tackling climate change through livestock : a global assessment of emissions and mitigation opportunities",
         "support": 0.0152,
         "confidence": 1.0,
-        "lift": 66.0
+        "lift": 49.25
       },
       {
         "if_saved": [
-          "Soft Robotics",
-          "Overview of current development in electrical energy storage technologies and the application potential in power system operation"
+          "Climate change 2007 : the physical science basis : contribution of Working Group I to the Fourth Assessment Report of the Intergovernmental Panel on Climate Change",
+          "Gradient-based learning applied to document recognition"
         ],
-        "then": "AI-Enhanced lifecycle assessment of renewable energy systems",
+        "then": "Emergence of Scaling in Random Networks",
         "support": 0.0152,
         "confidence": 1.0,
-        "lift": 66.0
+        "lift": 49.25
       },
       {
         "if_saved": [
           "A Mathematical Theory of Communication",
-          "Climate, Science and Society: A Primer"
+          "Gradient-based learning applied to document recognition"
         ],
-        "then": "The Copernicus Climate Change Service: Climate Science in Action",
+        "then": "Emergence of Scaling in Random Networks",
         "support": 0.0152,
         "confidence": 1.0,
-        "lift": 66.0
+        "lift": 49.25
       },
       {
         "if_saved": [
-          "The perceptron: A probabilistic model for information storage and organization in the brain.",
-          "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing"
+          "Establishing a link between risk tolerance, investor personality and behavioural finance in South Africa"
         ],
-        "then": "Current Protocols in Neuroscience",
+        "then": "The Cross-Section of Expected Stock Returns",
         "support": 0.0152,
         "confidence": 1.0,
-        "lift": 66.0
+        "lift": 39.4
       },
       {
         "if_saved": [
-          "Climate, Science and Society: A Primer"
+          "Robots and Firms"
         ],
-        "then": "The Copernicus Climate Change Service: Climate Science in Action",
+        "then": "The Atomistic Approach in Leibniz and Indian Philosophy",
         "support": 0.0152,
         "confidence": 1.0,
-        "lift": 66.0
+        "lift": 39.4
       },
       {
         "if_saved": [
-          "Climate, Science and Society: A Primer",
-          "Colloquium : Topological insulators"
+          "Maximum Likelihood from Incomplete Data Via the EM Algorithm",
+          "Climate change 2007 : the physical science basis : contribution of Working Group I to the Fourth Assessment Report of the Intergovernmental Panel on Climate Change"
         ],
-        "then": "The Copernicus Climate Change Service: Climate Science in Action",
+        "then": "Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting",
         "support": 0.0152,
         "confidence": 1.0,
-        "lift": 66.0
+        "lift": 32.83
       },
       {
         "if_saved": [
-          "Firm Resources and Sustained Competitive Advantage",
-          "On the Opportunities and Risks of Foundation Models"
+          "Maximum Likelihood from Incomplete Data Via the EM Algorithm",
+          "Estimating the reproducibility of psychological science"
         ],
-        "then": "Toward AI Governance: Identifying Best Practices and Potential Barriers and Outcomes",
+        "then": "Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting",
         "support": 0.0152,
         "confidence": 1.0,
-        "lift": 49.5
+        "lift": 32.83
       },
       {
         "if_saved": [
-          "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
-          "International Classification of Childhood Cancer, third edition"
+          "Maximum Likelihood from Incomplete Data Via the EM Algorithm",
+          "A Mathematical Theory of Communication"
         ],
-        "then": "Learning Important Features Through Propagating Activation Differences",
+        "then": "Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting",
         "support": 0.0152,
         "confidence": 1.0,
-        "lift": 49.5
+        "lift": 32.83
       }
     ]
   }
