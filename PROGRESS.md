@@ -149,7 +149,7 @@
   - expected values re-checked 26-11
 - [x] `docs/demo-script.md` + viva Q&A
   - quoted numbers updated 26-11
-- [ ] Submitted
+- [x] Submitted
 
 ---
 
