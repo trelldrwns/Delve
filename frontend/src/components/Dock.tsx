@@ -1,4 +1,13 @@
-import { House, LibraryBig, MessagesSquare, Plus, Search, X, type LucideIcon } from 'lucide-react'
+import {
+  House,
+  LibraryBig,
+  MessagesSquare,
+  Plus,
+  Search,
+  Sparkles,
+  X,
+  type LucideIcon,
+} from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { NavLink } from 'react-router'
@@ -23,8 +32,8 @@ const ITEMS: Item[] = [
 ]
 
 const MODES = [
-  { value: 'search', label: 'Search' },
-  { value: 'ask', label: 'Ask', accent: true },
+  { value: 'search', label: 'Search', icon: Search },
+  { value: 'ask', label: 'Ask', accent: true, icon: Sparkles },
 ] as const
 
 const KEEP_QUERY_MS = 60_000
@@ -197,6 +206,14 @@ export function Dock({ open, onOpenChange }: Props) {
         )}
       </AnimatePresence>
 
+      {/* content fades out before it reaches the floating dock instead of running under it */}
+      {!(open && desktop) && (
+        <div
+          aria-hidden
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-50 h-[calc(env(safe-area-inset-bottom)+96px)] bg-linear-to-t from-bg via-bg/85 to-transparent"
+        />
+      )}
+
       <div
         className={`kb-ride pointer-events-none fixed inset-x-0 z-50 flex justify-center px-3 ${
           open && desktop ? 'top-[12vh]' : 'bottom-[calc(env(safe-area-inset-bottom)+12px)]'
@@ -316,6 +333,8 @@ export function Dock({ open, onOpenChange }: Props) {
                     label="Search mode"
                     value={mode}
                     options={MODES}
+                    // phones: icons only, so the query field keeps the width (it was cut to ~20 chars)
+                    iconOnly={!desktop}
                     onChange={(m) => {
                       setMode(m)
                       setAsked(null)

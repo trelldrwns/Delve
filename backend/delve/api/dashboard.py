@@ -24,7 +24,8 @@ from delve.core.deps import AdminUser, Db
 from delve.core.errors import ApiError
 from delve.core.settings import get_settings
 from delve.db.models import IngestRun, Topic, TopicDaily
-from delve.trends.job import current_trending
+from delve.trends import detect
+from delve.trends.job import trend_scores
 from delve.warehouse import build_gold
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -483,7 +484,10 @@ class TrendTopic(BaseModel):
 
 class TrendsOut(BaseModel):
     days: list[date]
+    as_of: date | None  # the anchor day trending is measured on (newest day with real volume)
+    threshold: float  # score a topic needs to trend
     trending: list[TrendTopic]
+    rising: list[TrendTopic]  # highest scores still under the threshold, so an empty panel says why
     sketches: list[dict[str, Any]]  # Count-Min / HLL vs exact (eval/results/sketches.json)
 
 
@@ -493,12 +497,17 @@ TREND_DAYS = 60
 @router.get("/trends")
 def trends(db: Db, _: AdminUser) -> TrendsOut:
     last = db.scalar(select(TopicDaily.day).order_by(TopicDaily.day.desc()).limit(1))
-    hot = current_trending(db)
+    as_of, scores = trend_scores(db)
+    hot = {t: v for t, v in scores.items() if v >= detect.TREND_MIN}
+    near = {t: v for t, v in scores.items() if 0 < v < detect.TREND_MIN}
     if last is None:
-        return TrendsOut(days=[], trending=[], sketches=_sketches())
+        return TrendsOut(days=[], as_of=None, threshold=detect.TREND_MIN, trending=[], rising=[],
+                         sketches=_sketches())  # fmt: skip
     days = [last - timedelta(days=TREND_DAYS - 1 - i) for i in range(TREND_DAYS)]
     di = {d: i for i, d in enumerate(days)}
-    ids = sorted(hot, key=lambda t: -hot[t])[:8]
+    hot_ids = sorted(hot, key=lambda t: -hot[t])[:8]
+    near_ids = sorted(near, key=lambda t: -near[t])[:4]
+    ids = hot_ids + near_ids
     series = {t: [0] * len(days) for t in ids}
     q = select(TopicDaily.topic_id, TopicDaily.day, TopicDaily.members).where(
         TopicDaily.topic_id.in_(ids), TopicDaily.day >= days[0]
@@ -506,12 +515,19 @@ def trends(db: Db, _: AdminUser) -> TrendsOut:
     for t, d, n in db.execute(q):
         series[t][di[d]] = n
     names = {t.id: t for t in db.scalars(select(Topic).where(Topic.id.in_(ids)))}
+
+    def out(t: uuid.UUID) -> TrendTopic:
+        return TrendTopic(topic=TopicBrief(id=t, slug=names[t].slug, name=names[t].name),
+                          score=scores[t], series=series[t])  # fmt: skip
+
     return TrendsOut(
         days=days,
-        trending=[TrendTopic(topic=TopicBrief(id=t, slug=names[t].slug, name=names[t].name),
-                             score=hot[t], series=series[t]) for t in ids],
+        as_of=as_of,
+        threshold=detect.TREND_MIN,
+        trending=[out(t) for t in hot_ids],
+        rising=[out(t) for t in near_ids],
         sketches=_sketches(),
-    )  # fmt: skip
+    )
 
 
 def _results() -> Path:

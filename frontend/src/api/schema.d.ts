@@ -2143,8 +2143,14 @@ export interface components {
         TrendsOut: {
             /** Days */
             days: string[];
+            /** As Of */
+            as_of: string | null;
+            /** Threshold */
+            threshold: number;
             /** Trending */
             trending: components["schemas"]["TrendTopic"][];
+            /** Rising */
+            rising: components["schemas"]["TrendTopic"][];
             /** Sketches */
             sketches: {
                 [key: string]: unknown;

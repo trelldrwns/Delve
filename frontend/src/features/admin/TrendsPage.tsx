@@ -29,7 +29,11 @@ export function TrendsPage() {
       <div className="grid gap-4">
         <Card
           title="Trending now"
-          sub="Decayed 7-day activity over the 28-day baseline; last 60 days"
+          sub={
+            q.data?.as_of
+              ? `As of ${shortDate(q.data.as_of)} (newest activity). Decayed 7-day activity over the 28-day baseline; last 60 days`
+              : 'Decayed 7-day activity over the 28-day baseline; last 60 days'
+          }
         >
           <Loaded q={q} height="h-40">
             {(d) =>
@@ -40,9 +44,20 @@ export function TrendsPage() {
                   ))}
                 </div>
               ) : (
-                <p className="py-6 text-center type-meta text-muted">
-                  No topic is trending right now.
-                </p>
+                <>
+                  <p className="type-meta text-muted">
+                    No topic reaches {d.threshold.toFixed(1)}× its baseline
+                    {d.as_of ? ` on ${shortDate(d.as_of)}` : ''}.
+                    {d.rising.length > 0 && ' Closest to trending:'}
+                  </p>
+                  {d.rising.length > 0 && (
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                      {d.rising.map((t) => (
+                        <Spark key={t.topic.id} t={t} days={d.days} muted />
+                      ))}
+                    </div>
+                  )}
+                </>
               )
             }
           </Loaded>
@@ -61,7 +76,15 @@ export function TrendsPage() {
   )
 }
 
-function Spark({ t, days }: { t: S['TrendTopic']; days: string[] }) {
+function Spark({
+  t,
+  days,
+  muted = false,
+}: {
+  t: S['TrendTopic']
+  days: string[]
+  muted?: boolean
+}) {
   const data = days.map((d, i) => ({ d, v: t.series[i] }))
   return (
     <Link
@@ -70,8 +93,10 @@ function Spark({ t, days }: { t: S['TrendTopic']; days: string[] }) {
     >
       <div className="flex items-center justify-between gap-2">
         <span className="truncate type-meta font-medium">{t.topic.name}</span>
-        <span className="flex shrink-0 items-center gap-1 font-mono text-[12px] text-gold-text">
-          <Flame size={14} aria-hidden /> {t.score.toFixed(2)}×
+        <span
+          className={`flex shrink-0 items-center gap-1 font-mono text-[12px] ${muted ? 'text-muted' : 'text-gold-text'}`}
+        >
+          {!muted && <Flame size={14} aria-hidden />} {t.score.toFixed(2)}×
         </span>
       </div>
       <div className="mt-2 h-14">
@@ -80,7 +105,7 @@ function Spark({ t, days }: { t: S['TrendTopic']; days: string[] }) {
             <YAxis hide domain={[0, 'auto']} />
             <Line
               dataKey="v"
-              stroke={chart.focus}
+              stroke={muted ? 'var(--chart-3)' : chart.focus}
               dot={false}
               strokeWidth={1.5}
               isAnimationActive={false}
@@ -134,7 +159,16 @@ function Alerts() {
             const k = d.toISOString().slice(0, 10)
             weeks.set(k, (weeks.get(k) ?? 0) + 1)
           }
-          const timeline = [...weeks].sort().map(([week, n]) => ({ week, n }))
+          // every week from the first alert to the last, empty ones too: an even axis, no gaps
+          const keys = [...weeks.keys()].sort()
+          const timeline: { week: string; n: number }[] = []
+          if (keys.length) {
+            const end = new Date(keys[keys.length - 1])
+            for (let d = new Date(keys[0]); d <= end; d.setUTCDate(d.getUTCDate() + 7)) {
+              const k = d.toISOString().slice(0, 10)
+              timeline.push({ week: k, n: weeks.get(k) ?? 0 })
+            }
+          }
           const list = alerts.filter((a) => show === 'all' || a.status === 'open')
           return (
             <>

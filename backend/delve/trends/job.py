@@ -99,6 +99,12 @@ def _f(x) -> float | None:
 
 def current_trending(db: Session) -> dict[uuid.UUID, float]:
     """{topic_id: score} for topics trending now (score >= TREND_MIN), as of the anchor day."""
+    _, scores = trend_scores(db)
+    return {t: s for t, s in scores.items() if s >= detect.TREND_MIN}
+
+
+def trend_scores(db: Session) -> tuple[date | None, dict[uuid.UUID, float]]:
+    """(anchor day, {topic_id: score}) for every topic active in the window, trending or not."""
     totals = dict(
         db.execute(
             select(TopicDaily.day, func.sum(TopicDaily.members)).group_by(TopicDaily.day)
@@ -106,7 +112,7 @@ def current_trending(db: Session) -> dict[uuid.UUID, float]:
     )
     anchor = detect.anchor_day(totals)
     if anchor is None:
-        return {}
+        return None, {}
     span = detect.TREND_DAYS + detect.BASE_DAYS
     first = anchor - timedelta(days=span - 1)
     rows = db.execute(
@@ -120,4 +126,4 @@ def current_trending(db: Session) -> dict[uuid.UUID, float]:
     for t, d, n in rows:
         m[ti[t], (d - first).days] = n
     score, _ = detect.trending(m, span - 1)
-    return {t: round(float(score[i]), 2) for t, i in ti.items() if score[i] >= detect.TREND_MIN}
+    return anchor, {t: round(float(score[i]), 2) for t, i in ti.items()}

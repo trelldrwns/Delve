@@ -21,6 +21,13 @@ export function compact(n: number): string {
   return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`
 }
 
+/** Some sources send author names in capitals ("EUGENE F. FAMA"); show those in name case.
+ *  Names with any lowercase letter are left exactly as the source wrote them. */
+export function nameCase(name: string): string {
+  if (name !== name.toUpperCase() || name === name.toLowerCase()) return name
+  return name.toLowerCase().replace(/(^|[\s\-'.])(\p{L})/gu, (_, sep, ch) => sep + ch.toUpperCase())
+}
+
 export const plural = (n: number, word: string) => `${compact(n)} ${word}${n === 1 ? '' : 's'}`
 
 export const SOURCE_LABEL: Record<string, string> = {

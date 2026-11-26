@@ -37,12 +37,7 @@ export function CollaborationPage() {
       <Loaded q={q} height="h-[420px]">
         {(d) => (
           <div className="grid gap-4 xl:grid-cols-2">
-            <Card
-              title="School × school"
-              sub={`${Math.round(d.cross_share * 100)}% of interactions cross a school boundary. Rows act, columns receive.`}
-            >
-              <Matrix data={d} />
-            </Card>
+            <MatrixCard data={d} />
             <Card
               title="Community map"
               sub={`${d.communities} Louvain communities over ${d.nodes.length} members; the ${compact(d.edges.length)} strongest ties. Click a member to drill in.`}
@@ -56,8 +51,34 @@ export function CollaborationPage() {
   )
 }
 
-function Matrix({ data }: { data: S['CollaborationOut'] }) {
-  const max = Math.max(1, ...data.matrix.flat())
+const VIEWS = [
+  { value: 'count', label: 'Counts' },
+  { value: 'row', label: 'Row %' },
+] as const
+
+function MatrixCard({ data }: { data: S['CollaborationOut'] }) {
+  const [view, setView] = useState<'count' | 'row'>('count')
+  return (
+    <Card
+      title="School × school"
+      sub={`${Math.round(data.cross_share * 100)}% of interactions cross a school boundary. Rows act, columns receive.`}
+      actions={
+        <SegmentedControl label="Matrix values" value={view} options={VIEWS} onChange={setView} />
+      }
+    >
+      <Matrix data={data} view={view} />
+    </Card>
+  )
+}
+
+function Matrix({ data, view }: { data: S['CollaborationOut']; view: 'count' | 'row' }) {
+  // Row % divides each cell by its row total: the big diagonal no longer swamps the colour
+  // scale, so which other schools a school reaches out to becomes visible
+  const rows = data.matrix.map((r) => {
+    const total = r.reduce((a, b) => a + b, 0) || 1
+    return view === 'row' ? r.map((v) => (100 * v) / total) : r
+  })
+  const max = Math.max(1, ...rows.flat())
   return (
     <div className="overflow-x-auto" tabIndex={0}>
       <table className="border-separate border-spacing-1">
@@ -81,15 +102,17 @@ function Matrix({ data }: { data: S['CollaborationOut'] }) {
                   {short(s.name)}
                 </Link>
               </th>
-              {data.matrix[i].map((v, j) => {
+              {rows[i].map((v, j) => {
+                const raw = data.matrix[i][j]
                 return (
                   <td
                     key={j}
-                    title={`${short(s.name)} → ${short(data.schools[j].name)}: ${v}`}
-                    className={`h-12 min-w-12 rounded-lg text-center font-mono text-[12px] tabular-nums ${i === j ? 'outline outline-1 outline-hairline' : ''}`}
+                    title={`${short(s.name)} → ${short(data.schools[j].name)}: ${raw.toLocaleString('en-IN')}${view === 'row' ? ` (${v.toFixed(0)}% of the row)` : ''}`}
+                    className={`h-12 min-w-14 rounded-lg px-1 text-center font-mono text-[12px] tabular-nums ${i === j ? 'outline outline-1 outline-hairline' : ''}`}
                     style={heat(v, max)}
                   >
-                    {compact(v)}
+                    {/* whole numbers throughout, no "1.4k" beside "600" */}
+                    {view === 'row' ? `${v.toFixed(0)}%` : raw.toLocaleString('en-IN')}
                   </td>
                 )
               })}
@@ -111,7 +134,29 @@ const RAMP = [
 
 function CommunityMap({ data }: { data: S['CollaborationOut'] }) {
   const navigate = useNavigate()
-  const [focus, setFocus] = useState<number | null>(null)
+  const [hovered, setHovered] = useState<number | null>(null)
+  const [pinned, setPinned] = useState<number | null>(null)
+  const focus = hovered ?? pinned
+  const setFocus = setHovered
+  // legend: one chip per community with its size and most common school, so a community can
+  // be picked out in gold instead of told apart by grey shade
+  const legend = useMemo(() => {
+    const by = new Map<number, { n: number; schools: Map<string, number> }>()
+    for (const n of data.nodes) {
+      if (n.community === null || n.community === undefined) continue
+      const c = by.get(n.community) ?? { n: 0, schools: new Map() }
+      c.n += 1
+      if (n.school) c.schools.set(n.school, (c.schools.get(n.school) ?? 0) + 1)
+      by.set(n.community, c)
+    }
+    return [...by]
+      .map(([id, c]) => ({
+        id,
+        n: c.n,
+        school: [...c.schools].sort((a, b) => b[1] - a[1])[0]?.[0],
+      }))
+      .sort((a, b) => b.n - a.n)
+  }, [data])
   const { pos, maxW, maxPr } = useMemo(() => {
     const xs = data.nodes.map((n) => n.x)
     const ys = data.nodes.map((n) => n.y)
@@ -197,9 +242,33 @@ function CommunityMap({ data }: { data: S['CollaborationOut'] }) {
           )
         })}
       </svg>
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Communities">
+        {legend.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            aria-pressed={pinned === c.id}
+            onClick={() => setPinned(pinned === c.id ? null : c.id)}
+            onMouseEnter={() => setHovered(c.id)}
+            onMouseLeave={() => setHovered(null)}
+            className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 type-meta ${
+              focus === c.id
+                ? 'border-gold bg-gold-soft text-gold-text'
+                : 'border-hairline text-muted'
+            }`}
+          >
+            <span
+              aria-hidden
+              className="size-2.5 rounded-full"
+              style={{ background: focus === c.id ? 'var(--gold)' : RAMP[c.id % RAMP.length] }}
+            />
+            {c.school ? short(c.school) : `Community ${c.id}`} · {c.n}
+          </button>
+        ))}
+      </div>
       <p className="mt-2 type-meta text-muted">
-        Node size is member PageRank; shade is the community. Hover or focus a member to light up
-        their community.
+        Node size is member PageRank. Pick a community (or hover a member) to light it up in gold;
+        each chip names the community&apos;s most common school.
       </p>
     </div>
   )

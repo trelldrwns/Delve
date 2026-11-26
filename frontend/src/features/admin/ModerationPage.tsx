@@ -95,7 +95,11 @@ function FlagCard({ g, open }: { g: Group; open: boolean }) {
         ) : (
           <p className="type-meta text-muted">Unknown member</p>
         )}
-        <span className="shrink-0 font-mono text-[13px] tabular-nums">{num(g.top)}</span>
+        {/* the highest of the scores below, labelled so it doesn't read as a second score */}
+        <span className="shrink-0 text-right">
+          <span className="block type-micro text-muted">Top score</span>
+          <span className="font-mono text-[13px] tabular-nums">{num(g.top)}</span>
+        </span>
       </div>
       <ul className="mt-3 space-y-3">
         {g.flags.map((f) => (

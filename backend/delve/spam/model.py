@@ -25,7 +25,7 @@ LABELS = {
     "link_ratio": "{v:.0%} of posts and comments carry links (typical {m:.0%})",
     "dup_rate": "{v:.0%} of posts and comments are near-copies of each other (typical {m:.0%})",
     "tags_per_post": "{v:.1f} topics per post (typical {m:.1f})",
-    "follow_ratio": "Follows {v:.1f} members per follower (typical {m:.1f})",
+    "follow_ratio": "Follows {v:.0f}× as many members as follow them (typical {m:.1f}×)",
     "vote_reciprocity": "{v:.0%} of upvotes go to members who upvote back (typical {m:.0%})",
     "account_age_days": "Account {v:.0f} days old (typical {m:.0f})",
     "topic_drift": "{v:.0%} of posts outside declared interests (typical {m:.0%})",

@@ -4,7 +4,6 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Legend,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -14,15 +13,70 @@ import {
 } from 'recharts'
 import { compact } from '../../lib/format'
 import { type Drill, useDrilldown, useOverview } from './hooks'
-import { Breadcrumbs, Card, KpiTile, Loaded, PageHeader, chart, drillHref, shortDate } from './ui'
+import {
+  Breadcrumbs,
+  Card,
+  KpiTile,
+  Loaded,
+  PageHeader,
+  chart,
+  drillHref,
+  shortDate,
+  stamp,
+} from './ui'
 
+// small multiples: one chart per measure, so searches (~130 a week) no longer flatten
+// questions (~5) on a shared axis, and no chart needs six grey shades told apart
 const SERIES = [
+  { key: 'active', label: 'Active members', focus: true },
   { key: 'posts', label: 'Posts' },
   { key: 'comments', label: 'Comments' },
   { key: 'saves', label: 'Saves' },
   { key: 'searches', label: 'Searches' },
   { key: 'questions', label: 'Questions' },
 ] as const
+
+type Weekly = { week: string } & Record<(typeof SERIES)[number]['key'], number>
+
+function Small({ data, series }: { data: Weekly[]; series: (typeof SERIES)[number] }) {
+  const last = data.at(-1)?.[series.key]
+  return (
+    <figure className="min-w-0">
+      <figcaption className="flex items-baseline justify-between gap-2">
+        <span className="type-meta font-medium">{series.label}</span>
+        {last !== undefined && (
+          <span className="font-mono text-[12px] tabular-nums text-muted">
+            {compact(last)} last week
+          </span>
+        )}
+      </figcaption>
+      <div className="mt-1 h-28">
+        <ResponsiveContainer>
+          <LineChart data={data} margin={{ top: 6, right: 4, bottom: 0, left: -24 }}>
+            <CartesianGrid stroke={chart.grid} vertical={false} />
+            <XAxis
+              dataKey="week"
+              tickFormatter={shortDate}
+              tick={chart.tick}
+              stroke={chart.grid}
+              minTickGap={32}
+            />
+            <YAxis tick={chart.tick} stroke={chart.grid} tickCount={3} allowDecimals={false} />
+            <Tooltip {...chart.tooltip} labelFormatter={(l) => `Week of ${shortDate(String(l))}`} />
+            <Line
+              dataKey={series.key}
+              name={series.label}
+              stroke={'focus' in series ? chart.focus : 'var(--chart-2)'}
+              dot={false}
+              strokeWidth={'focus' in series ? 2.5 : 1.5}
+              isAnimationActive={false}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </figure>
+  )
+}
 
 export function OverviewPage() {
   const q = useOverview()
@@ -32,7 +86,7 @@ export function OverviewPage() {
         title="Overview"
         sub={
           q.data &&
-          `As of ${shortDate(q.data.as_of)} (newest activity) · warehouse built ${q.data.built_at?.replace('T', ' ') ?? '–'}`
+          `As of ${shortDate(q.data.as_of)} (newest activity) · warehouse built ${q.data.built_at ? stamp(q.data.built_at) : '–'}`
         }
       />
       <Loaded q={q} height="h-28">
@@ -44,47 +98,17 @@ export function OverviewPage() {
           </div>
         )}
       </Loaded>
-      <Card title="Engagement over time" sub="Per week; active members in gold" className="mt-4">
+      <Card
+        title="Engagement over time"
+        sub="Per week, each measure on its own scale; active members in gold"
+        className="mt-4"
+      >
         <Loaded q={q}>
           {(d) => (
-            <div className="h-72">
-              <ResponsiveContainer>
-                <LineChart data={d.weekly} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-                  <CartesianGrid stroke={chart.grid} vertical={false} />
-                  <XAxis
-                    dataKey="week"
-                    tickFormatter={shortDate}
-                    tick={chart.tick}
-                    stroke={chart.grid}
-                    minTickGap={24}
-                  />
-                  <YAxis tick={chart.tick} stroke={chart.grid} />
-                  <Tooltip
-                    {...chart.tooltip}
-                    labelFormatter={(l) => `Week of ${shortDate(String(l))}`}
-                  />
-                  <Legend wrapperStyle={{ fontSize: 12 }} />
-                  {SERIES.map((s, i) => (
-                    <Line
-                      key={s.key}
-                      dataKey={s.key}
-                      name={s.label}
-                      stroke={chart.ramp[i]}
-                      dot={false}
-                      strokeWidth={1.5}
-                      isAnimationActive={false}
-                    />
-                  ))}
-                  <Line
-                    dataKey="active"
-                    name="Active members"
-                    stroke={chart.focus}
-                    dot={false}
-                    strokeWidth={2.5}
-                    isAnimationActive={false}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
+            <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
+              {SERIES.map((s) => (
+                <Small key={s.key} data={d.weekly} series={s} />
+              ))}
             </div>
           )}
         </Loaded>

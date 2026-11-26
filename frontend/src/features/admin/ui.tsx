@@ -69,7 +69,8 @@ export function KpiTile({
   const delta = previous ? (value - previous) / previous : null
   return (
     <div className="rounded-2xl border border-hairline bg-surface p-4">
-      <p className="type-micro text-muted">{label}</p>
+      {/* two-line slot: a label that wraps ("Active members · 7d") keeps values in one row */}
+      <p className="min-h-7 type-micro text-muted">{label}</p>
       <p className="mt-2 font-mono text-[28px] leading-8 tabular-nums">{compact(value)}</p>
       {delta !== null && (
         <p className="mt-1 type-meta tabular-nums text-muted">
@@ -189,6 +190,10 @@ export const num = (v: unknown): string =>
 
 export const shortDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+
+/** "26 Nov, 06:03": the same day-month style as shortDate, plus the time. */
+export const stamp = (iso: string) =>
+  `${shortDate(iso)}, ${new Date(iso).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false })}`
 
 /** Recharts theming: every colour is a token. */
 export const chart = {

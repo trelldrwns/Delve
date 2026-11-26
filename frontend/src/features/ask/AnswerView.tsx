@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { Bookmark, BookmarkCheck, Cpu, RotateCcw } from 'lucide-react'
 import { Fragment, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { nameCase } from '../../lib/format'
 import { useToggleSave } from '../library/useSave'
 import { usePrefetchPaper } from '../papers/queries'
 import { useAsk, type Passage } from './useAsk'
@@ -211,7 +212,7 @@ function PassageCard({
       </p>
       <h3 className="mt-1.5 line-clamp-2 type-paper-title">{p.title}</h3>
       {p.authors.length > 0 && (
-        <p className="mt-0.5 truncate type-meta text-muted">{p.authors.join(', ')}</p>
+        <p className="mt-0.5 truncate type-meta text-muted">{p.authors.map(nameCase).join(', ')}</p>
       )}
       <p className="mt-2 line-clamp-6 font-serif text-[15px] leading-[23px] text-text">{p.text}</p>
       <div className="mt-auto flex gap-2 pt-3">

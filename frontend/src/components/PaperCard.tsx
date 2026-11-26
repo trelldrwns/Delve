@@ -5,7 +5,7 @@ import type { PaperCard as Card } from '../api/types'
 import { spring } from '../design/motion'
 import { useToggleSave } from '../features/library/useSave'
 import { usePrefetchPaper } from '../features/papers/queries'
-import { plural, SOURCE_LABEL } from '../lib/format'
+import { nameCase, plural, SOURCE_LABEL } from '../lib/format'
 
 export function SourceBadges({ sources }: { sources: string[] }) {
   return (
@@ -50,7 +50,7 @@ export function SaveToggle({ paper }: { paper: Card }) {
 }
 
 function byline(p: Card) {
-  const names = p.authors.join(', ')
+  const names = p.authors.map(nameCase).join(', ')
   return p.author_count > p.authors.length ? `${names}, et al.` : names
 }
 

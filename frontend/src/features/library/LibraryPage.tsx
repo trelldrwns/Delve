@@ -65,7 +65,8 @@ function ForYou() {
   return (
     <section aria-label="Recommended for you" className="pt-4">
       <h2 className="mb-2 type-micro text-muted">For you</h2>
-      <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:-mx-6 md:px-6 lg:-mx-8 lg:px-8">
+      {/* scroll-px: without it snap-start pins the first card to the screen edge, past the gutter */}
+      <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 md:-mx-6 md:scroll-px-6 md:px-6 lg:-mx-8 lg:scroll-px-8 lg:px-8">
         {recs.data
           ? recs.data.map((r) => <RailCard key={r.paper.id} rec={r} />)
           : Array.from({ length: 3 }, (_, i) => (

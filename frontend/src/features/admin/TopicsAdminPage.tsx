@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { type S, useTopicsAdmin } from './hooks'
@@ -64,10 +64,11 @@ function Heatmap({ data, school }: { data: S['TopicsOut']; school?: string }) {
   const [hover, setHover] = useState<string | null>(null)
   return (
     <div className="overflow-x-auto" tabIndex={0}>
-      <table className="border-separate border-spacing-[2px] text-left">
+      {/* w-full + flexible cells: the grid fills the card instead of its left 60% */}
+      <table className="w-full min-w-[640px] border-separate border-spacing-[2px] text-left">
         <thead>
           <tr>
-            <th className="sticky left-0 bg-surface">
+            <th className="sticky left-0 w-56 bg-surface">
               <span className="sr-only">Topic</span>
             </th>
             {data.weeks.map((w, i) => (
@@ -81,41 +82,57 @@ function Heatmap({ data, school }: { data: S['TopicsOut']; school?: string }) {
                 )}
               </th>
             ))}
-            <th className="pl-2 type-micro text-muted">Total</th>
+            <th className="w-12 pl-2 type-micro text-muted">Total</th>
           </tr>
         </thead>
         <tbody>
           {data.rows.map((r, idx) => {
-            const gap = idx > 0 && r.cluster_l1 !== data.rows[idx - 1].cluster_l1
+            const first = idx === 0 || r.cluster_l1 !== data.rows[idx - 1].cluster_l1
             return (
-              <tr key={r.topic.id} className={gap ? '[&>*]:pt-3' : ''}>
-                <th
-                  scope="row"
-                  className="sticky left-0 max-w-48 truncate bg-surface pr-3 type-meta font-normal"
-                >
-                  <span className="mr-2 inline-block w-5 font-mono text-[11px] text-muted">
-                    {r.cluster_l1}
-                  </span>
-                  <Link to={drillHref({ school, topic: r.topic.slug })} className="hover:underline">
-                    {r.topic.name}
-                  </Link>
-                </th>
-                {r.cells.map((v, i) => (
-                  <td key={i} className="p-0">
+              <Fragment key={r.topic.id}>
+                {first && (
+                  // named cluster header instead of a bare number beside every row
+                  <tr>
+                    <th
+                      colSpan={data.weeks.length + 2}
+                      scope="colgroup"
+                      className={`sticky left-0 bg-surface pb-1 type-micro font-medium text-muted ${idx ? 'pt-4' : 'pt-1'}`}
+                    >
+                      Cluster {r.cluster_l1 ?? '–'}
+                      {r.cluster_l1_label && ` · ${r.cluster_l1_label}`}
+                    </th>
+                  </tr>
+                )}
+                <tr>
+                  <th
+                    scope="row"
+                    title={r.topic.name}
+                    className="sticky left-0 w-56 max-w-56 truncate bg-surface pr-3 type-meta font-normal"
+                  >
                     <Link
                       to={drillHref({ school, topic: r.topic.slug })}
-                      tabIndex={-1} // one tab stop per row: the topic name
-                      aria-label={`${r.topic.name}, week of ${shortDate(data.weeks[i])}: ${v} members`}
-                      title={`${r.topic.name} · ${shortDate(data.weeks[i])}: ${v} members`}
-                      onMouseEnter={() => setHover(r.topic.id)}
-                      onMouseLeave={() => setHover(null)}
-                      className={`block size-4 rounded-[3px] ${hover === r.topic.id ? 'ring-1 ring-text/30' : ''}`}
-                      style={heat(v, max)}
-                    />
-                  </td>
-                ))}
-                <td className="pl-2 font-mono text-[12px] tabular-nums text-muted">{r.total}</td>
-              </tr>
+                      className="hover:underline"
+                    >
+                      {r.topic.name}
+                    </Link>
+                  </th>
+                  {r.cells.map((v, i) => (
+                    <td key={i} className="p-0">
+                      <Link
+                        to={drillHref({ school, topic: r.topic.slug })}
+                        tabIndex={-1} // one tab stop per row: the topic name
+                        aria-label={`${r.topic.name}, week of ${shortDate(data.weeks[i])}: ${v} members`}
+                        title={`${r.topic.name} · ${shortDate(data.weeks[i])}: ${v} members`}
+                        onMouseEnter={() => setHover(r.topic.id)}
+                        onMouseLeave={() => setHover(null)}
+                        className={`block h-4 min-w-4 rounded-[3px] ${hover === r.topic.id ? 'ring-1 ring-text/30' : ''}`}
+                        style={heat(v, max)}
+                      />
+                    </td>
+                  ))}
+                  <td className="pl-2 font-mono text-[12px] tabular-nums text-muted">{r.total}</td>
+                </tr>
+              </Fragment>
             )
           })}
         </tbody>

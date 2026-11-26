@@ -9,7 +9,7 @@ import { PersonRow } from '../../components/PersonRow'
 import { PostItem } from '../../components/PostItem'
 import { Sheet } from '../../components/Sheet'
 import { useToast } from '../../components/Toast'
-import { compact, plural } from '../../lib/format'
+import { compact, nameCase, plural } from '../../lib/format'
 import { usePaper } from './queries'
 import { useCollections, useFile, useUnfile } from '../library/hooks'
 import { NewCollection } from '../library/LibraryPage'
@@ -73,10 +73,10 @@ export function PaperPage() {
                     to={`/u/${a.member.handle}`}
                     className="font-medium text-gold-text underline decoration-1 underline-offset-2"
                   >
-                    {a.name}
+                    {nameCase(a.name)}
                   </Link>
                 ) : (
-                  a.name
+                  nameCase(a.name)
                 )}
               </span>
             ))}
