@@ -1,9 +1,9 @@
 {
   "meta": {
-    "git_sha": "036156e",
+    "git_sha": "541d638",
     "corpus_hash": "9cdeefcd13d107c7174a90d0f52475ef7e5184ac8de74f18cf6d7375af0e2c2a",
     "seed": 42,
-    "timestamp": "2026-11-26T06:04:47+00:00"
+    "timestamp": "2026-11-26T13:02:56+00:00"
   },
   "table": [
     {
@@ -117,8 +117,8 @@
     {
       "panel": "All four panels",
       "method": "API latency (ms)",
-      "p50": 44.8,
-      "p95": 53.8
+      "p50": 44.2,
+      "p95": 49.5
     }
   ],
   "tuned_on_dev": {
@@ -130,10 +130,10 @@
   "production": {
     "dense_weight": 8.0,
     "lambda": 0.0,
-    "library_lambda": 0.0,
-    "library_mu": 0.0
+    "library_lambda": 0.001,
+    "library_mu": 0.01
   },
-  "production_matches_tuned": false,
+  "production_matches_tuned": true,
   "dev_ndcg": {
     "dense_weight": {
       "1.0": 0.5314918386507381,
@@ -186,9 +186,9 @@
     }
   },
   "latency_ms": {
-    "p50": 44.8,
-    "p95": 53.8,
-    "max": 273.7,
+    "p50": 44.2,
+    "p95": 49.5,
+    "max": 51.0,
     "n": 50
   },
   "papers_test": {

@@ -345,7 +345,7 @@ People recommendations score 0.4 × interest-vector cosine + 0.3 × shared topic
 
 **Trends.** `topic_daily` counts, per topic and IST day, the **distinct members** who posted, saved, searched (query mapped to its nearest topic, cosine ≥ 0.3), viewed or clicked a paper on that topic. The trending score is the decayed 7-day member count over the 28-day baseline.
 
-Why distinct members: one session emits several same-topic events, so raw counts are clumpy. On raw counts the z-score method raised 22.5 false alarms per month; on distinct members, about 5. It also means one account alone cannot fake a trend.
+Why distinct members: one session emits several same-topic events, so raw counts are clumpy. On raw counts the z-score method raised 25.3 false alarms per month; on distinct members, 4.5 (section 6.6). It also means one account alone cannot fake a trend.
 
 **Spike detection.** Counts are divided by a university-wide weekday index, to remove the weekly cycle. Two detectors run on a rolling 28-day baseline of prior days:
 
@@ -408,7 +408,193 @@ The admin dashboard is built natively in React on the DuckDB star schema. It has
 
 ## 6. Evaluation
 
-<!-- EVAL -->
+### 6.1 Set-up and reproduction
+
+`make reset-demo` builds a clean database from the committed snapshot (corpus hash `9cdeefcd…2c2a`, 2,690 papers, 5,734 in-corpus citation edges), then `make eval` runs every evaluator and writes `eval/results/*.json`, the figures and `eval/results/summary.md`. Each block of the summary records its git SHA, corpus hash, seed (42) and timestamp.
+
+Three rules hold for every component:
+
+1. **Held-out data.** Settings are tuned on a dev or validation split and reported on a separate test split.
+2. **A baseline.** Every method is compared with the simplest reasonable alternative.
+3. **Production matches tuned.** The search, recommendation and RAG evaluators read the constants the app actually uses and record whether they equal the tuned values. All three are `true` in the submitted run.
+
+A setting changes only if it improves the dev metric by at least **0.005**, our noise floor. Below that, the simpler setting stays.
+
+### 6.2 Unified search
+
+30 test queries for the Papers panel and 29 for the Library panel. Relevance labels come from OpenAlex topic labels (`eval/datasets/README.md`).
+
+| Panel | Method | nDCG@10 | MRR | Recall@10 | Recall@50 |
+|---|---|---|---|---|---|
+| Papers | BM25 only (baseline) | 0.445 | 0.631 | 0.302 | 0.747 |
+| Papers | Dense only | 0.652 | 0.867 | 0.446 | 0.849 |
+| Papers | Hybrid, plain RRF | 0.554 | 0.719 | 0.392 | 0.865 |
+| Papers | **Hybrid, weighted RRF (w = 8), production** | **0.637** | 0.850 | 0.433 | **0.870** |
+| Papers | + PageRank (λ = 0.005, fixed) | 0.632 | 0.817 | 0.436 | 0.869 |
+| Library | BM25 only (baseline) | 0.538 | 0.635 | 0.619 | 0.873 |
+| Library | Dense only | 0.717 | 0.837 | 0.765 | 0.977 |
+| Library | Hybrid (w = 8) | 0.710 | 0.805 | 0.779 | 0.977 |
+| Library | **Tuned: PageRank λ = 0.001, save prior μ = 0.01, production** | 0.693 | 0.782 | 0.766 | 0.977 |
+
+![Search ablation](../../eval/results/figures/search_ablation.png)
+
+- Weighted RRF lifts nDCG@10 from 0.445 (BM25) to 0.637. It also has the best Recall@50 (0.870): BM25 finds relevant papers the dense model misses.
+- Dense alone scores slightly higher nDCG@10 (0.652). The labels are topical, which favours dense matching (section 7). Plain RRF, which gives BM25 equal weight, drops to 0.554.
+- PageRank did not improve Papers search on dev by 0.005, so λ = 0.
+- For the Library, λ = 0.001 and μ = 0.01 raised dev nDCG@10 by 0.0105, so they are in production. On test they score 0.693, below plain hybrid (0.710). With 29 queries this gap is within noise. We kept the dev choice and report the test number as it is.
+- All four panels answer in **44 ms p50, 50 ms p95** (50 queries, in-process).
+
+### 6.3 De-duplication and author entity resolution
+
+**De-duplication**, on the 80 planted duplicates (`ground_truth/duplicates.csv`):
+
+| Method | Precision | Recall | F1 |
+|---|---|---|---|
+| Exact normalised title (baseline) | 0.148 | 0.449 | 0.222 |
+| MinHash + LSH, no verification (J ≥ 0.7) | 0.673 | 0.986 | 0.800 |
+| **MinHash + LSH + verify, production (J ≥ 0.7)** | **0.788** | **0.971** | **0.870** |
+| MinHash + LSH + verify, best F1 (J ≥ 0.8) | 0.817 | 0.971 | 0.887 |
+
+![Dedup precision-recall](../../eval/results/figures/dedup_pr.png)
+
+The verification rules (year, numbers, authors) cut the candidate pairs from 101 to 85 and raise precision from 0.673 to 0.788, at the cost of one true pair. J ≥ 0.8 would add 0.017 F1 on this set. We report it, but do not move the production threshold on test labels.
+
+**Author resolution**, on 100 planted name variants and 15 homonym traps:
+
+| Method | Precision | Recall | F1 | Homonym traps kept apart |
+|---|---|---|---|---|
+| Exact normalised name (baseline) | 0.750 | 0.600 | 0.667 | 0/15 |
+| **Threshold rule, production** | **1.000** | 0.871 | 0.931 | **15/15** |
+| Logistic regression | 1.000 | 0.986 | 0.993 | 15/15 |
+
+The exact-name baseline merges every homonym trap. The rule uses co-authors and topic as context, so it keeps all 15 apart. The rule was adjusted after inspecting misses on this planted set, so its score is optimistic. The logistic regression scores higher, which shows the features carry the signal. We kept the rule because each decision can be explained line by line.
+
+### 6.4 Graphs and topic clusters
+
+| Graph | Nodes | Edges | Density | Communities | Top PageRank |
+|---|---|---|---|---|---|
+| Citation (papers) | 2,690 | 5,734 | 0.001 | – | *Quantum theory, the Church–Turing principle and the universal quantum computer* |
+| Member | 119 | 4,019 | 0.286 | 7 (Louvain) | `kavyakaur` |
+
+The member graph leaves out members with no edges. Louvain finds 7 communities, close to the 6 schools.
+
+Topic clusters, from Ward clustering of the 38 topics:
+
+| Grouping | Silhouette | ARI vs schools |
+|---|---|---|
+| Schools as clusters (reference) | 0.075 | 1.000 |
+| **Ward k = 8 (coarse)** | **0.099** | 0.530 |
+| Ward k = 15 (fine) | 0.136 | 0.331 |
+
+![Topic dendrogram](../../eval/results/figures/topic_dendrogram.png)
+
+Both cuts are more compact than the school grouping. The coarse cut still agrees with the schools (ARI 0.53), so the clusters are interpretable but cross school lines where research does.
+
+### 6.5 Recommendations
+
+Time split: train up to 20-09-2026, validation to 18-10, test to 15-11. 90 test members, 268 held-out saves. Weights were tuned on 80 validation members.
+
+| Method | Hit@10 | nDCG@10 | Coverage | ILD |
+|---|---|---|---|---|
+| Random | 0.011 | 0.002 | 0.288 | 0.929 |
+| Global popularity (baseline) | 0.167 | 0.048 | 0.006 | 0.919 |
+| Content | 0.122 | 0.028 | 0.179 | 0.442 |
+| Item-item | 0.133 | 0.028 | 0.162 | 0.855 |
+| Association rules (FP-Growth) | 0.211 | 0.060 | 0.048 | 0.918 |
+| Social | 0.144 | 0.047 | 0.085 | 0.909 |
+| Topic popularity | 0.456 | 0.150 | 0.069 | 0.821 |
+| **Blend, production** | **0.522** | **0.166** | 0.083 | 0.783 |
+
+![Recommendations](../../eval/results/figures/recs.png)
+
+The tuned warm weights are content 1.0, item-item 0, rules 0.5, social 0.5, popularity 2.0. The blend beats every single scorer on Hit@10 and nDCG@10, and covers more of the catalogue than either popularity scorer. Topic popularity alone comes close because the generator draws saves Zipf-like within each member's topics (section 7). Item-item gets weight 0 on validation.
+
+**Cold start.** History cut to the latest k saves for the same members:
+
+| Saves | Blend Hit@10 | Global popularity Hit@10 |
+|---|---|---|
+| 0 | 0.443 | 0.143 |
+| 1 | 0.514 | 0.143 |
+| 3 | 0.543 | 0.143 |
+| 5 | 0.557 | 0.143 |
+
+With no saves at all, onboarding topics already give three times the hit rate of global popularity.
+
+**Leave-one-out**: blend Hit@10 0.227, nDCG@10 0.126, against 0.055 / 0.032 for global popularity.
+
+### 6.6 Trends: spikes and stream sketches
+
+**Spike detection**, on 5 planted spikes over 38 topics. The signal is distinct members per topic-day.
+
+| Method | Precision | Recall | Delay (days) | False alarms / month |
+|---|---|---|---|---|
+| Fixed threshold (baseline) | 0.056 | 1.000 | 2.0 | 15.2 |
+| **z-score, production** | 0.167 | 1.000 | 2.0 | 4.5 |
+| EWMA control chart | 0.300 | 1.000 | 2.0 | 2.5 |
+| z-score on raw event counts | 0.034 | 1.000 | 0.8 | 25.3 |
+
+![Spikes](../../eval/results/figures/spikes.png)
+
+All three detectors find every planted spike. Counting distinct members instead of raw events cuts z-score false alarms from 25.3 to 4.5 a month, because one browsing session produces many same-topic events. EWMA has the fewest false alarms; the z-score stays in production because it explains simply ("today is k standard deviations above the last 28 days"), and the dashboard shows both.
+
+**Stream sketches**, against exact counts:
+
+| Sketch | Keys | Mean abs. error | Within ε·N | Memory | Exact memory |
+|---|---|---|---|---|---|
+| Count-Min 5×28 per topic-day (ε = 0.097) | 4,394 | 551.6 | 100% | 1.1 KB | 614 KB |
+| Count-Min 5×272 per topic-day (ε = 0.01) | 4,394 | 42.0 | 100% | 10.9 KB | 614 KB |
+| Count-Min 5×4352 per topic-day (ε = 0.0006) | 4,394 | 0.21 | 100% | 174 KB | 614 KB |
+| Count-Min 5×272 per topic (ε = 0.01) | 38 | 0.0 | 100% | 10.9 KB | 4.8 KB |
+| HyperLogLog p = 10 (distinct members per topic) | 38 | 2.1% rel. | – | 38.9 KB | 142 KB |
+
+Every estimate stays within the Count-Min guarantee ε·N at every width. Error falls as the sketch grows, as the theory predicts. At this scale exact counting is still cheap; the sketches show how the trends job would scale to a stream too large to count.
+
+### 6.7 Spam detection
+
+8 planted spam accounts among 121 members. Test split for the threshold comparison; all members for the ablation.
+
+| Method | Split | Precision | Recall | F1 | ROC-AUC | PR-AUC |
+|---|---|---|---|---|---|---|
+| Rules (baseline) | test | 0.500 | 1.000 | 0.667 | 0.973 | 0.625 |
+| **Isolation Forest (dev threshold 0.551)** | test | **1.000** | 0.750 | **0.857** | **0.991** | **0.917** |
+| Rules (baseline) | all | 0.571 | 1.000 | 0.727 | 0.980 | 0.679 |
+| **Isolation Forest, production (≥ 0.5)** | all | 0.571 | 1.000 | 0.727 | **0.995** | **0.958** |
+| IForest without social features | all | 0.278 | 0.625 | 0.385 | 0.931 | 0.727 |
+
+![Spam precision-recall](../../eval/results/figures/spam_pr.png)
+
+The Isolation Forest ranks the planted accounts 1–7 and 12. Its PR-AUC (0.958) is well above the rules (0.679): it orders accounts better, which is what a moderation queue needs. At the production threshold both flag 14 accounts, all 8 spammers included; a person confirms or dismisses each flag. Dropping the social features (follow ratio, reciprocal upvotes) costs the most, because the vote ring is invisible without them. Each flag shows its top reasons, for example "90% of upvotes go to members who upvote back (typical 0%)".
+
+### 6.8 Ask Delve (RAG)
+
+30 test questions: 24 answerable from the library and 6 that are not.
+
+| Configuration | Answered | Abstention correct | Cites expected paper | Citation precision | Faithfulness (1–3) | p50 latency |
+|---|---|---|---|---|---|---|
+| Gemini, no retrieval (baseline) | 30 | 0.900 | – | – | – | 2.6 s |
+| **Gemini Flash-Lite + retrieval** | 30 | **1.000** | **1.000** | **1.000** | **3.00** | 3.4 s |
+| Ollama llama3.2:3b + retrieval (offline fallback) | 30 | 1.000 | 0.667 | 0.833 | 2.55 | 31.7 s |
+| Extractive (no LLM) | 30 | 1.000 | 1.000 | – | – | 0.1 s |
+
+- **Retrieval** Recall@6 is 1.000 on test (0.975 over all questions). The questions paraphrase abstracts, so this is optimistic (section 7).
+- **Abstention** at cosine 0.41, tuned on dev, gives balanced accuracy 1.000 on test. Without retrieval, Gemini answers library-less questions from its own knowledge.
+- **Faithfulness** was graded on 20 sampled answers (`eval/datasets/rag_faithfulness.csv`): 3 = every claim supported by the cited passages, 1 = a major unsupported claim. Gemini scored 3 on all 9 of its rated answers. The local model averaged 2.55 over 11: one answer attributed the price gap of all lenders to FinTech lenders alone, and it cited the expected paper less often (0.667). Grades were made by Claude and should be spot-checked by a person.
+
+### 6.9 Ingestion: incremental and idempotent
+
+The runner splits the snapshot into a base 90% and a new 10%, on a scratch database and scratch buckets.
+
+| Stage | Bronze objects | Records | New | Unchanged | Time | Papers |
+|---|---|---|---|---|---|---|
+| Base load (90%) | 71 | 3,012 | 2,752 | 260 | 82.7 s | 2,399 |
+| **Incremental (new 10%)** | 9 | 361 | 357 | 4 | **11.2 s** | 2,673 |
+| Replay, same night | 80 | 0 | 0 | 0 | 3.1 s | 2,673 |
+| Full reprocess (forced) | 80 | 3,373 | 0 | 3,373 | 7.8 s | 2,673 |
+
+- An incremental night processes only the 9 new objects, in 11.2 s against 82.7 s for the base load.
+- A replay of the same night skips every object through the manifest: 0 records, 3.1 s.
+- A forced reprocess of all 80 objects finds every record unchanged through the content hash and writes nothing.
+- The corpus hash after the incremental run (`9cdeefcd…`) equals the hash of a one-shot seed, so incremental loading gives the same corpus.
 
 ---
 

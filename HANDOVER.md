@@ -157,7 +157,9 @@ Read this first in a fresh session, then `CLAUDE.md`, `MAIN_PROMPT.md`, `DESIGN.
 - Motion: push slide in `AppShell`, `TabPanel` in `components/Tabs.tsx`. Reply composer is portalled.
 - Not built: see PROGRESS phase 10 notes (shared-element morphs, swipeable tabs, pull to refresh, new-posts pill, typeahead).
 
-## Phase 11 status (26-11): clean eval done, finish steps 4-7
+## Phase 11 status (26-11): steps 1-4 done (phase 11 commit); left: spot-check the Claude RAG grades, submit, hosting discussion
+
+### Earlier plan (kept for reference)
 
 Done on 26-11: `make reset-demo` (corpus hash 9cdeefcd…2c2a, 2,673 papers), ground_truth committed (036156e), `make eval` finished (exit 0), results committed.
 

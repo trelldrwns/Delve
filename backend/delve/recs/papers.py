@@ -45,7 +45,7 @@ COLD_SAVES = 3
 OFF_TOPIC = 0.25  # popularity factor for papers outside the member's topics
 COLD = {"content": 0.4, "itemitem": 0.0, "rules": 0.0, "social": 0.0, "popularity": 0.6}
 # Chosen on the validation split by `python -m delve.eval recs` (eval/results/recs.json)
-WARM = {"content": 1.0, "itemitem": 2.0, "rules": 1.0, "social": 1.0, "popularity": 2.0}
+WARM = {"content": 1.0, "itemitem": 0.0, "rules": 0.5, "social": 0.5, "popularity": 2.0}
 
 
 @dataclass(frozen=True)

@@ -154,7 +154,7 @@ Expected values (from the submitted run):
 - **The Gemini free tier** sometimes answers 503 "high demand". Re-run `make eval EVAL=rag`: answers that already succeeded come from the cache.
 - **The ingestion runner** builds a scratch `delve_eval` database and `eval-bronze`/`eval-silver` buckets, and drops them afterwards. It never touches the demo data.
 
-Faithfulness grades for RAG are in `eval/datasets/rag_faithfulness.csv`. The search queries and RAG questions, and how they were made, are described in `eval/datasets/README.md`.
+Faithfulness grades for RAG are in `eval/datasets/rag_faithfulness.csv`. A grade is kept only while its answer is unchanged, so after a `reset-demo` (which empties `llm_cache`) the Gemini rows may come back ungraded. The search queries and RAG questions, and how they were made, are described in `eval/datasets/README.md`.
 
 ---
 

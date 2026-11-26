@@ -1,9 +1,9 @@
 {
   "meta": {
-    "git_sha": "036156e",
+    "git_sha": "541d638",
     "corpus_hash": "9cdeefcd13d107c7174a90d0f52475ef7e5184ac8de74f18cf6d7375af0e2c2a",
     "seed": 42,
-    "timestamp": "2026-11-26T06:32:57+00:00"
+    "timestamp": "2026-11-26T13:08:01+00:00"
   },
   "table": [
     {
@@ -20,15 +20,15 @@
     },
     {
       "metric": "gemini: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms",
-      "value": "22 / 8 / 1.000 / 1.000 / 0.000 / 3.000 / 1.000 / 3423"
+      "value": "30 / 0 / 1.000 / 1.000 / 0.000 / 3.000 / 1.000 / 3423"
     },
     {
       "metric": "ollama: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms",
-      "value": "30 / 0 / 1.000 / 0.667 / 0.000 / 2.500 / 0.833 / 31720"
+      "value": "30 / 0 / 1.000 / 0.667 / 0.000 / 2.545 / 0.833 / 31720"
     },
     {
       "metric": "extractive: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms",
-      "value": "30 / 0 / 1.000 / 1.000 / 0.000 / \u2013 / \u2013 / 316"
+      "value": "30 / 0 / 1.000 / 1.000 / 0.000 / \u2013 / \u2013 / 116"
     },
     {
       "metric": "gemini_no_retrieval: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms",
@@ -56,21 +56,18 @@
     {
       "config": "gemini",
       "model": "gemini-3.1-flash-lite",
-      "answered": 22,
-      "errors": 8,
-      "error_reasons": {
-        "gemini: ServerError 503": 7,
-        "gemini: ProviderTimeout": 1
-      },
+      "answered": 30,
+      "errors": 0,
+      "error_reasons": {},
       "abstention_correct": 1.0,
       "cites_expected": 1.0,
       "uncited_answers": 0.0,
       "citation_error_rate": 0.0,
       "latency_p50_ms": 3423,
-      "latency_p95_ms": 45885,
+      "latency_p95_ms": 44381,
       "faithfulness_mean": 3.0,
       "citation_precision": 1.0,
-      "rated": 1
+      "rated": 9
     },
     {
       "config": "ollama",
@@ -84,9 +81,9 @@
       "citation_error_rate": 0.0,
       "latency_p50_ms": 31720,
       "latency_p95_ms": 52563,
-      "faithfulness_mean": 2.5,
+      "faithfulness_mean": 2.5454545454545454,
       "citation_precision": 0.8333333333333334,
-      "rated": 4
+      "rated": 11
     },
     {
       "config": "extractive",
@@ -98,8 +95,8 @@
       "cites_expected": 1.0,
       "uncited_answers": 0.0,
       "citation_error_rate": 0.0,
-      "latency_p50_ms": 316,
-      "latency_p95_ms": 587
+      "latency_p50_ms": 116,
+      "latency_p95_ms": 236
     },
     {
       "config": "gemini_no_retrieval",
@@ -652,8 +649,23 @@
     "gemini": [
       {
         "id": "a02",
-        "error": true,
-        "reason": "gemini: ServerError 503"
+        "error": false,
+        "answer": "The Society of Applied Mathematics and Mechanics (GAMM) was founded in 1922 by Ludwig Prandtl and Richard von Mises [1].",
+        "abstained": false,
+        "insufficient": false,
+        "citations": [
+          {
+            "n": 1,
+            "paper_id": "d08ffbce-900f-45cb-aa3d-b48b5b6bdaf4",
+            "title": "The International Association of Applied Mathematics and Mechanics"
+          }
+        ],
+        "invalid": [],
+        "cites_expected": true,
+        "cited": [
+          "[1] The International Association of Applied Mathematics and Mechanics: The International Association of Applied Mathematics and Mechanics. The Society of Applied Mathematics and Mechanics (GAMM, \"Gesellschaft f\u00fcr Angewandte Mathematik und Mechanik\") has its roots in the joint meetings of the German Mathematical Society, the German Physical Society, and the German Socie"
+        ],
+        "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a04",
@@ -677,13 +689,49 @@
       },
       {
         "id": "a05",
-        "error": true,
-        "reason": "gemini: ServerError 503"
+        "error": false,
+        "answer": "Climate policy must be treated as macroeconomic policy because the transition to a carbon-neutral economy involves significant, immediate economic implications that require systematic planning [1]. This transition necessitates the reallocation of employees to new occupations, the closure of certain plants, and the loss of economic value for some equipment [1]. Furthermore, substantial investment is required to repair or rebuild infrastructure and capital stock [1]. Failing to recognize these costs as macroeconomic challenges is dangerous, as the magnitude and pace of the required transformation are profound [1]. Additionally, climate policy interacts with financial systems, where financial frictions can influence the effectiveness of carbon taxes and the potential for macroeconomic instability [3]. Policymakers must therefore design comprehensive transition strategies to address these systemic economic impacts [1].",
+        "abstained": false,
+        "insufficient": false,
+        "citations": [
+          {
+            "n": 1,
+            "paper_id": "51f55d9e-d207-48b7-93e2-c31f6ab8164f",
+            "title": "Climate policy is macroeconomic policy, and the implications will be significant"
+          },
+          {
+            "n": 3,
+            "paper_id": "e2b71201-ceb5-412b-8502-2876f675453d",
+            "title": "Climate Policy, Financial Frictions, and Transition Risk"
+          }
+        ],
+        "invalid": [],
+        "cites_expected": true,
+        "cited": [
+          "[1] Climate policy is macroeconomic policy, and the implications will be significant: Climate policy is macroeconomic policy, and the implications will be significant. For all the long-term benefits of urgently addressing climate change, economic policymakers must plan for a challenging transition to carbon neutrality. Pretending that the costs will be trivial is dangerous. Estimates",
+          "[3] Climate Policy, Financial Frictions, and Transition Risk: Climate Policy, Financial Frictions, and Transition Risk. We study climate and macroprudential policies in an economy with financial frictions.Using a dynamic stochastic general equilibrium model featuring both a pollution market failure and a market failure in the financial sector, we explore trans"
+        ],
+        "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a07",
-        "error": true,
-        "reason": "gemini: ServerError 503"
+        "error": false,
+        "answer": "The question of whether competition law should address economic inequality and poverty has recently become a central topic in mainstream scholarship, particularly in developed nations [1]. Some scholars argue that current competition law, which has historically ignored these issues, should adopt a new paradigm that actively engages with economic inequality and its causes [1]. This perspective views competition law as a form of social regulation rather than solely a tool for economic order [1]. Proponents of this view contend that arguments against incorporating equity concerns\u2014such as the claim that there is a trade-off between equality and efficiency or that institutional arguments preclude such concerns\u2014do not withstand serious scrutiny [1]. Instead, they suggest that competition law can be enriched by equity concerns and potentially guided by the concept of \"complex equality\" [1].",
+        "abstained": false,
+        "insufficient": false,
+        "citations": [
+          {
+            "n": 1,
+            "paper_id": "4f37c19b-c840-4008-8a4a-bfe25a83a22b",
+            "title": "Competition Law as a Form of Social Regulation"
+          }
+        ],
+        "invalid": [],
+        "cites_expected": true,
+        "cited": [
+          "[1] Competition Law as a Form of Social Regulation: Competition Law as a Form of Social Regulation. For a long time considered a fringe topic, of interest for developing and emergent economies, the question of inequality and poverty has recently taken center stage in mainstream competition law scholarship in the developed countries. Some of this lite"
+        ],
+        "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a09",
@@ -809,13 +857,49 @@
       },
       {
         "id": "a15",
-        "error": true,
-        "reason": "gemini: ServerError 503"
+        "error": false,
+        "answer": "VOSviewer is a freely available computer program specifically developed for constructing and viewing bibliometric maps, with a particular focus on their graphical representation and the ability to display large maps in an easy-to-interpret way [1]. Additionally, the R-based web application Biblioshiny, part of the Bibliometrix package, can be used to perform bibliometric analysis, including social network analysis, citation, and co-citation, and integrates with bibliometrics programs [5].",
+        "abstained": false,
+        "insufficient": false,
+        "citations": [
+          {
+            "n": 1,
+            "paper_id": "034da043-b3ba-469f-a196-cde0f86b7d73",
+            "title": "Software survey: VOSviewer, a computer program for bibliometric mapping"
+          },
+          {
+            "n": 5,
+            "paper_id": "cb5b6895-a13a-4a0f-baa6-808a1d9d12f2",
+            "title": "BEHAVIOURAL FINANCE: A BIBLIOMETRIC ANALYSIS USING SCOPUS DATABASE"
+          }
+        ],
+        "invalid": [],
+        "cites_expected": true,
+        "cited": [
+          "[1] Software survey: VOSviewer, a computer program for bibliometric mapping: Software survey: VOSviewer, a computer program for bibliometric mapping. We present VOSviewer, a freely available computer program that we have developed for constructing and viewing bibliometric maps. Unlike most computer programs that are used for bibliometric mapping, VOSviewer pays special atten",
+          "[5] BEHAVIOURAL FINANCE: A BIBLIOMETRIC ANALYSIS USING SCOPUS DATABASE: BEHAVIOURAL FINANCE: A BIBLIOMETRIC ANALYSIS USING SCOPUS DATABASE. A branch of behavioural economics in finance known as \"behavioural finance\" integrates sociological and psychological principles into its paradigms. Behavioural finance assumptions are often created when rational models fall short o"
+        ],
+        "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a17",
-        "error": true,
-        "reason": "gemini: ProviderTimeout"
+        "error": false,
+        "answer": "Research indicates that while lenders overall charge Latinx and African-American borrowers more for purchase and refinance mortgages, FinTech algorithms also discriminate, though 40% less than face-to-face lenders [2]. This price discrimination is consistent with lenders extracting monopoly rents in less competitive environments or profiling borrowers based on low-shopping behavior [2]. While FinTech lenders do not discriminate in loan approval, the lower levels of price discrimination by algorithms suggest that removing face-to-face interactions can reduce discriminatory practices [2].",
+        "abstained": false,
+        "insufficient": false,
+        "citations": [
+          {
+            "n": 2,
+            "paper_id": "5aa29112-885e-4106-a531-799735e12949",
+            "title": "Consumer-Lending Discrimination in the FinTech Era"
+          }
+        ],
+        "invalid": [],
+        "cites_expected": true,
+        "cited": [
+          "[2] Consumer-Lending Discrimination in the FinTech Era: Consumer-Lending Discrimination in the FinTech Era. Discrimination in lending can occur either in face-to-face decisions or in algorithmic scoring.We provide a workable interpretation of the courts' legitimate-business-necessity defense of statistical discrimination.We then estimate the extent of ra"
+        ],
+        "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a19",
@@ -975,8 +1059,23 @@
       },
       {
         "id": "a29",
-        "error": true,
-        "reason": "gemini: ServerError 503"
+        "error": false,
+        "answer": "A text-to-SQL system can determine when to ask a clarifying question by executing candidate queries across possible repairs to identify ambiguities [1]. The system asks for clarification only when two executions differ in a specific choice and produce different answers [1]. Once all surviving combinations of queries yield the same known answer, the system returns that result [1]. This approach allows the system to ask about a choice at the first sign that it matters [1].",
+        "abstained": false,
+        "insufficient": false,
+        "citations": [
+          {
+            "n": 1,
+            "paper_id": "567cf30b-4873-4bd2-8c71-2e51ff66dfe4",
+            "title": "AskWise: Execution-Guided Clarification of Intent and Data in Text-to-SQL"
+          }
+        ],
+        "invalid": [],
+        "cites_expected": true,
+        "cited": [
+          "[1] AskWise: Execution-Guided Clarification of Intent and Data in Text-to-SQL: AskWise: Execution-Guided Clarification of Intent and Data in Text-to-SQL. Two interpretations of a database question can agree on the observed records and diverge after a correction. A single record can therefore determine whether the user needs to clarify their intent. AskWise executes candidate q"
+        ],
+        "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a30",
@@ -1038,8 +1137,29 @@
       },
       {
         "id": "a34",
-        "error": true,
-        "reason": "gemini: ServerError 503"
+        "error": false,
+        "answer": "Research indicates that the increased use of industrial robots between 1990 and 2007 had significant negative effects on US employment and wages [3]. Specifically, exposure to robots across commuting zones is associated with a reduction in the employment-to-population ratio and a decrease in wages [1][3]. Estimates suggest that for every additional robot per thousand workers, the employment-to-population ratio declined by approximately 0.18 to 0.34 percentage points, while wages fell by 0.25 to 0.5 percent [3]. Another analysis similarly estimates that one additional robot per thousand workers reduced the employment-to-population ratio by 0.2 percentage points and wages by 0.42% [1]. These negative impacts are distinct from the effects of other factors, such as imports from China and Mexico, the decline of routine jobs, offshoring, and other types of IT capital [3].",
+        "abstained": false,
+        "insufficient": false,
+        "citations": [
+          {
+            "n": 3,
+            "paper_id": "17a96c84-a715-40cf-8c42-ec8087bd390e",
+            "title": "Robots and Jobs: Evidence from US Labor Markets"
+          },
+          {
+            "n": 1,
+            "paper_id": "a418c010-1354-4633-98b3-7f493fab6466",
+            "title": "Robots and Jobs: Evidence from US Labor Markets"
+          }
+        ],
+        "invalid": [],
+        "cites_expected": true,
+        "cited": [
+          "[3] Robots and Jobs: Evidence from US Labor Markets: Robots and Jobs: Evidence from US Labor Markets. As robots and other computer-assisted technologies take over tasks previously performed by labor, there is increasing concern about the future of jobs and wages.We analyze the effect of the increase in industrial robot usage between 1990 and 2007 on U",
+          "[1] Robots and Jobs: Evidence from US Labor Markets: Robots and Jobs: Evidence from US Labor Markets. We study the effects of industrial robots on US labor markets. We show theoretically that robots may reduce employment and wages and that their local impacts can be estimated using variation in exposure to robots\u2014defined from industry-level advances i"
+        ],
+        "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a35",
@@ -1095,8 +1215,29 @@
       },
       {
         "id": "a39",
-        "error": true,
-        "reason": "gemini: ServerError 503"
+        "error": false,
+        "answer": "Graph neural networks (GNNs) are neural models designed to capture the dependence of graphs by utilizing message passing between their nodes [1]. This process allows the network to learn from graph inputs by facilitating communication between elements [1]. In specific architectures like graph attention networks, this mechanism is implemented by stacking layers where nodes attend to the features of their neighbors [3]. This enables the model to assign different weights to various nodes within a neighborhood without requiring prior knowledge of the graph structure or expensive matrix operations [3].",
+        "abstained": false,
+        "insufficient": false,
+        "citations": [
+          {
+            "n": 1,
+            "paper_id": "c1d43d70-04ef-43f1-93d2-2b42a999031b",
+            "title": "Graph neural networks: A review of methods and applications"
+          },
+          {
+            "n": 3,
+            "paper_id": "6a077eee-0777-4f7e-9415-6ff8679cf3cb",
+            "title": "Graph Attention Networks"
+          }
+        ],
+        "invalid": [],
+        "cites_expected": true,
+        "cited": [
+          "[1] Graph neural networks: A review of methods and applications: Graph neural networks: A review of methods and applications. Lots of learning tasks require dealing with graph data which contains rich relation information among elements. Modeling physics systems, learning molecular fingerprints, predicting protein interface, and classifying diseases demand a mode",
+          "[3] Graph Attention Networks: Graph Attention Networks. We present graph attention networks (GATs), novel neural network architectures that operate on graph-structured data, leveraging masked self-attentional layers to address the shortcomings of prior methods based on graph convolutions or their approximations. By stacking laye"
+        ],
+        "model": "gemini-3.1-flash-lite"
       },
       {
         "id": "a40",

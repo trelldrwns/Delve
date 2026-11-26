@@ -22,7 +22,7 @@ Every demo account uses `SEED_PASSWORD`.
 | 0:00–0:45 | Slide or README | Show the architecture diagram | "Delve is the research commons. Phone-first PWA, FastAPI, Postgres with pgvector, a MinIO lakehouse and a DuckDB warehouse. Everything runs offline from a committed snapshot of 2,690 real papers. The 121 members are synthetic, in the same tables as real data, flagged `is_synthetic`." |
 | 0:45–1:45 | A: Home | Scroll the For you feed. Tap the dock's Search button | "For you mixes people and topics I follow with recommended posts. The search button morphs the dock into the search bar, and on a phone the keyboard opens on the same tap." |
 | 1:45–3:00 | A: Search | Type `graph neural networks`. Show the four panels. Open "Why this result?" on the first paper | "One query, four panels: external papers, our library, people, posts. Each panel fuses BM25 and dense vectors with reciprocal rank fusion. Here is the breakdown: BM25 rank, dense rank, fused score. Weighted RRF scores nDCG@10 0.64 against 0.45 for BM25 alone." |
-| 3:00–3:45 | A: Paper page | Open a paper. Point at its sources, "also saved" and the discussions | "This paper came from several sources and appears once: exact IDs first, then MinHash with LSH for near-duplicates. On the planted duplicates that gives F1 0.86, against 0.21 for exact title matching." |
+| 3:00–3:45 | A: Paper page | Open a paper. Point at its sources, "also saved" and the discussions | "This paper came from several sources and appears once: exact IDs first, then MinHash with LSH for near-duplicates. On the planted duplicates that gives F1 0.87, against 0.22 for exact title matching." |
 | 3:45–5:00 | A: Ask | Switch Search to Ask. Ask "How do graph neural networks use message passing between nodes?" (a test question from `eval/datasets/rag_qa.jsonl`) | "Ask Delve retrieves six passages, then answers with citations. Each chip opens its passage. Gemini answers first; if it fails, the local model takes over, then an extractive mode, so it works with no internet. A question the library cannot answer gets an honest refusal." Then ask "What is the traditional recipe for Mysore pak?" to show the abstention. |
 | 5:00–5:45 | A: Library | Open the Library: the For you rail, a collection, a private note | "Recommendations blend content, item-item, association rules, social and popularity, and each shows its reason. Notes are private: never shown to others, never searched, never sent to an LLM." |
 | 5:45–6:30 | A: sign out, sign in as `newstudent@delve.example.org` | Go through onboarding: pick a school and three topics, follow the suggested people | "A brand-new student has no history. Onboarding seeds the profile, and recommendations start from topic popularity and slide to personal signals over the first three saves." |
@@ -68,7 +68,7 @@ BM25 is strong on names, acronyms and rare words. Dense vectors are strong on me
 The relevance labels come from OpenAlex topic labels, which reward topical similarity. That is the dense model's strength. Plain RRF gave BM25 equal weight, so we tuned a dense weight on the dev queries (w = 8). BM25 still adds recall at depth (Recall@50). We report the bias as a limitation.
 
 **What does PageRank add?**
-On dev it did not improve nDCG@10 by our 0.005 noise floor, so its weight in Papers search is 0. It is still shown in "Why this result?" and on paper pages. We followed the rule "tune on dev, report test", even where test disagreed.
+On dev it did not improve Papers nDCG@10 by our 0.005 noise floor, so its weight there is 0. In the Library, PageRank (λ = 0.001) plus a save prior (μ = 0.01) gained 0.0105 on dev, so they are on, although test dropped from 0.710 to 0.693. It is still shown in "Why this result?" and on paper pages. We followed the rule "tune on dev, report test", even where test disagreed.
 
 **How does MinHash + LSH work, and why 14 × 9?**
 MinHash estimates the Jaccard similarity of two shingle sets from 128 hash minimums. LSH splits the signature into bands. Two papers become candidates if any band matches exactly. With b = 14 bands of r = 9 rows, the candidate probability `1 − (1 − s^r)^b` rises steeply around s = 0.7, our target threshold. Candidates are then verified with title, year, number and author rules.
@@ -92,8 +92,8 @@ Members with an open spam flag have their outgoing edges weighted 0.2×, and con
 
 ### Recommendations
 
-**Why does topic popularity beat the blend on Hit@10?**
-The synthetic saves are drawn Zipf-like within each member's topics, which is exactly what the topic-popularity scorer models. The blend wins on nDCG@10, on catalogue coverage and on the cold-start curve. We report this as a limitation of synthetic data.
+**Why is topic popularity so close to the blend?**
+The synthetic saves are drawn Zipf-like within each member's topics, which is exactly what the topic-popularity scorer models. The blend still wins: Hit@10 0.52 against 0.46, nDCG@10 0.166 against 0.150, with wider catalogue coverage. We report this as a limitation of synthetic data.
 
 **How does cold start work?**
 With 0 saves the weights are fixed: content from onboarding topics (0.4) and topic popularity (0.6). Over the first 3 saves they slide linearly to the weights tuned on validation.
@@ -107,7 +107,7 @@ By time: the last 4 weeks of saves are the test set, the 4 weeks before them are
 ### Trends, sketches and spam
 
 **Why count distinct members and not events?**
-One session creates several same-topic events, so raw counts are clumpy and noisy. Distinct members cut z-score false alarms from 22.5 to about 5 per month at the same recall. A single account also cannot fake a spike.
+One session creates several same-topic events, so raw counts are clumpy and noisy. Distinct members cut z-score false alarms from 25 to about 4.5 per month at the same recall. A single account also cannot fake a spike.
 
 **How do you handle the weekly cycle?**
 We divide each day's count by a university-wide weekday index: the mean of that weekday over 8 weeks, over the mean of all 56 days. A single topic has too few events per weekday to estimate its own index.

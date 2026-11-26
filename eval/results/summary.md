@@ -45,21 +45,21 @@ git `036156e` · corpus `9cdeefcd13d1` · seed 42 · 2026-11-26T06:34:45+00:00
 
 ## rag
 
-git `036156e` · corpus `9cdeefcd13d1` · seed 42 · 2026-11-26T06:32:57+00:00
+git `541d638` · corpus `9cdeefcd13d1` · seed 42 · 2026-11-26T13:08:01+00:00
 
 | metric | value |
 |---|---|
 | Retrieval Recall@6 (test / all) | 1.000 / 0.975 |
 | Abstain threshold (dev-tuned cosine) | 0.41 (production 0.41) |
 | Abstention balanced acc. (test) | 1.000 |
-| gemini: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms | 22 / 8 / 1.000 / 1.000 / 0.000 / 3.000 / 1.000 / 3423 |
-| ollama: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms | 30 / 0 / 1.000 / 0.667 / 0.000 / 2.500 / 0.833 / 31720 |
-| extractive: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms | 30 / 0 / 1.000 / 1.000 / 0.000 / – / – / 316 |
+| gemini: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms | 30 / 0 / 1.000 / 1.000 / 0.000 / 3.000 / 1.000 / 3423 |
+| ollama: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms | 30 / 0 / 1.000 / 0.667 / 0.000 / 2.545 / 0.833 / 31720 |
+| extractive: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms | 30 / 0 / 1.000 / 1.000 / 0.000 / – / – / 116 |
 | gemini_no_retrieval: answered / errors / abstention correct / cites expected / citation errors / faithfulness / citation precision / p50 ms | 30 / 0 / 0.900 / – / 0.000 / – / – / 2633 |
 
 ## recs
 
-git `036156e` · corpus `9cdeefcd13d1` · seed 42 · 2026-11-26T06:04:56+00:00
+git `541d638` · corpus `9cdeefcd13d1` · seed 42 · 2026-11-26T13:03:02+00:00
 
 | method | Hit@10 | nDCG@10 | coverage | ILD |
 |---|---|---|---|---|
@@ -70,22 +70,22 @@ git `036156e` · corpus `9cdeefcd13d1` · seed 42 · 2026-11-26T06:04:56+00:00
 | rules | 0.211 | 0.060 | 0.048 | 0.918 |
 | social | 0.144 | 0.047 | 0.085 | 0.909 |
 | popularity | 0.456 | 0.150 | 0.069 | 0.821 |
-| blend | 0.500 | 0.166 | 0.101 | 0.794 |
+| blend | 0.522 | 0.166 | 0.083 | 0.783 |
 | blend @ 0 saves | 0.443 | 0.134 | – | – |
 | popularity (global) @ 0 saves | 0.143 | 0.047 | – | – |
-| blend @ 1 saves | 0.514 | 0.155 | – | – |
+| blend @ 1 saves | 0.514 | 0.161 | – | – |
 | popularity (global) @ 1 saves | 0.143 | 0.047 | – | – |
-| blend @ 3 saves | 0.500 | 0.153 | – | – |
+| blend @ 3 saves | 0.543 | 0.168 | – | – |
 | popularity (global) @ 3 saves | 0.143 | 0.047 | – | – |
-| blend @ 5 saves | 0.486 | 0.163 | – | – |
+| blend @ 5 saves | 0.557 | 0.170 | – | – |
 | popularity (global) @ 5 saves | 0.143 | 0.047 | – | – |
 | leave-one-out: random | 0.009 | 0.003 | 0.333 | 0.923 |
 | leave-one-out: popularity (global) | 0.055 | 0.032 | 0.006 | 0.937 |
-| leave-one-out: blend | 0.227 | 0.129 | 0.106 | 0.791 |
+| leave-one-out: blend | 0.227 | 0.126 | 0.089 | 0.768 |
 
 ## search
 
-git `036156e` · corpus `9cdeefcd13d1` · seed 42 · 2026-11-26T06:04:47+00:00
+git `541d638` · corpus `9cdeefcd13d1` · seed 42 · 2026-11-26T13:02:56+00:00
 
 | panel | method | ndcg@10 | mrr | recall@10 | recall@50 | queries |
 |---|---|---|---|---|---|---|

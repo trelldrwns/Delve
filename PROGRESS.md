@@ -139,15 +139,16 @@
 - [x] Ask Delve: prompt v2 tells the model to write the answer without "According to passage [n]"; `PROMPT_VERSION` = v2. Re-run on 24-11 failed: Gemini 503 "high demand" on 24/30 (Ollama 30/30, faithfulness 3.00, p50 17.8 s), so the phase 8 results stay committed; re-run `make eval EVAL=rag` in phase 11
 
 ### Phase 11: Final evaluation, report, README, demo (target Sat 28)
-- [ ] Clean `make eval`; results committed
+- [x] Clean `make eval`; results committed
+  - 26-11: clean run on `reset-demo` (hash `9cdeefcd`); tuned library λ/μ and recs `WARM` copied to production, all `production_matches_tuned` true; 20 RAG answers graded
   - 25-11: a full run finished, but on a DB polluted by dev-era bronze/silver (2,779 papers, hash `6e0a61f4`; a clean clone gets 2,673 and `9cdeefcd`). Fixed in `f3286e5`; results not committed. Re-run planned for 26-11 (see HANDOVER)
   - new `ingest` runner (scratch `delve_eval` DB + `eval-*` buckets): idempotent, 0 new rows on full reprocess, hash `9cdeefcd`
-- [ ] Report complete (architecture, data design, methods + why, evaluation, limitations, deployment plan, libraries)
-  - every section drafted except §6 Evaluation (`<!-- EVAL -->` marker), which waits for the clean run
+- [x] Report complete (architecture, data design, methods + why, evaluation, limitations, deployment plan, libraries)
+  - §6 Evaluation written from the 26-11 run
 - [x] README (setup, architecture, demo accounts, reproduce results, troubleshooting)
-  - expected values table to re-check after the clean run
+  - expected values re-checked 26-11
 - [x] `docs/demo-script.md` + viva Q&A
-  - quoted numbers to re-check after the clean run
+  - quoted numbers updated 26-11
 - [ ] Submitted
 
 ---
@@ -156,21 +157,21 @@
 
 | Component | Metric | Baseline | Ours | Notes |
 |---|---|---|---|---|
-| Search: Papers | nDCG@10 | BM25: 0.449 · Dense: 0.655 | RRF: 0.558 · weighted RRF (w=8): 0.641 · +PageRank: λ=0 on dev (λ=0.005: 0.634) | 30 test queries; dense wins on topic labels |
-| Search: Papers | MRR / Recall@10 / Recall@50 | Dense: 0.867 / 0.447 / 0.858 | Weighted RRF: 0.850 / 0.436 / 0.881 | BM25 adds recall@50 |
-| Search: Library | nDCG@10 | Dense: 0.720 | Weighted RRF: 0.701 · tuned PR+prior: 0.680 | dev-tuned boosts didn't transfer |
+| Search: Papers | nDCG@10 | BM25: 0.445 · Dense: 0.652 | RRF: 0.554 · weighted RRF (w=8): 0.637 · λ=0 on dev (λ=0.005: 0.632) | 30 test queries; dense wins on topic labels |
+| Search: Papers | MRR / Recall@10 / Recall@50 | Dense: 0.867 / 0.446 / 0.849 | Weighted RRF: 0.850 / 0.433 / 0.870 | BM25 adds recall@50 |
+| Search: Library | nDCG@10 | Dense: 0.717 · Hybrid: 0.710 | Tuned λ=0.001, μ=0.01: 0.693 | 29 test queries; dev gain +0.0105 did not transfer to test |
 | Search | Latency p50 / p95 | – | 44 / 50 ms | all four panels, in-process |
-| Dedup | F1 (P / R) | Exact title: 0.214 (0.14 / 0.44) | MinHash+LSH+verify J≥0.7: 0.855 (0.77 / 0.96) | best J≥0.8: 0.872; 77/80 incl. exact IDs; re-run 24-11 after `make synth` on the current corpus |
-| Author linking | Pairwise F1 | Exact name: 0.552 | Rule: 0.932 · LogReg: 0.963 | homonym traps kept apart: 15/15 (exact name 0/15); LogReg now ahead of the rule (re-run 24-11) |
-| Graphs | nodes / edges | – | citation 2,690 / 5,732 · member 121 / 4,014 | 9 Louvain communities |
-| Recommendations | Hit@10 / nDCG@10 | Random: 0.011 / 0.002 · Global popularity: 0.078 / 0.016 · Topic popularity: 0.400 / 0.102 · Rules: 0.156 / 0.043 | Blend: 0.356 / 0.105 | 90 test members, 268 held-out saves (last 4 weeks); coverage 0.096, ILD 0.794; LOO blend 0.164 vs popularity 0.091 |
-| Recommendations: cold start | Hit@10 at 0/1/3/5 saves | Global popularity: 0.092 at every size | Blend: 0.262 / 0.323 / 0.292 / 0.354 | same 65 members, history cut to the latest k saves |
-| Spikes | Precision / Recall / Delay (days) / false alarms per month | Fixed: 0.062 / 1.0 / 0.6 / 13.7 | z: 0.194 / 1.0 / 0.6 / 5.2 · EWMA: 0.300 / 1.0 / 0.8 / 2.5 | 5 planted spikes, 38 topics × 169 monitored days; distinct members per topic-day (raw event counts: z 22.5 false alarms/month); ramp caught on day 3 |
-| Stream sketches | Count-Min error / memory | Exact: 607 KB (4,342 topic-day keys) | CMS 5×4352: mean abs err 0.22, top-1% keys 1.3%, 174 KB; 5×272 per topic: exact, 11 KB · HLL p=10: 1.5% rel. error | every key within ε·N at every width |
-| Spam | PR-AUC / F1 (test) | Rules: 0.750 / 0.800 | IForest: 0.950 / 0.889 (dev threshold 0.547) | all members: PR-AUC 0.97 vs 0.85; production ≥0.5 flags 14 (8/8 spam); planted ranks 1–6, 8, 9; dropping social features costs most (PR-AUC 0.79) |
-| RAG | Recall@6 / citation precision / faithfulness (1–3) / abstention / p50 | No-retrieval (Gemini): abstention 0.931 (answers library-less questions from its own knowledge), 29/30 (one 503) · Extractive: cites expected 1.000, p50 135 ms | Recall@6 1.000 test (0.975 all) · Gemini flash-lite: citation precision 1.000, faithfulness 3.00 (9 rated), abstention 1.000, p50 4.6 s · Ollama llama3.2:3b: 0.917, 2.64 (11 rated; 2 hallucinations), p50 23.5 s | 30 test questions (24 answerable + 6 unanswerable); abstain at cosine 0.41 = dev-tuned, test balanced acc 1.000; questions paraphrase abstracts (optimistic); grades by Claude, to be spot-checked |
-| Ingestion | Incremental vs full time | Full: – | Incremental: – | idempotent: – |
-| Topic clusters | Silhouette / ARI vs schools | Schools as clusters: 0.074 / 1.0 | Ward k=8: 0.101 / 0.48 · k=14: 0.127 / 0.32 | 38 topics; silhouette keeps rising up to k=14, so the coarse cut sits at the top of its 2–8 range; clusters read well (e.g. ML + vision + robotics + AI governance; NLP + linguistics) |
+| Dedup | F1 (P / R) | Exact title: 0.222 (0.15 / 0.45) | MinHash+LSH+verify J≥0.7: 0.870 (0.79 / 0.97) | best J≥0.8: 0.887 |
+| Author linking | Pairwise F1 | Exact name: 0.667 | Rule: 0.931 · LogReg: 0.993 | homonym traps kept apart: 15/15 (exact name 0/15) |
+| Graphs | nodes / edges | – | citation 2,690 / 5,734 · member 119 / 4,019 | 7 Louvain communities |
+| Recommendations | Hit@10 / nDCG@10 | Random: 0.011 / 0.002 · Global popularity: 0.167 / 0.048 · Topic popularity: 0.456 / 0.150 · Rules: 0.211 / 0.060 | Blend: 0.522 / 0.166 | 90 test members, 268 held-out saves; coverage 0.083, ILD 0.783; LOO blend 0.227 vs popularity 0.055 |
+| Recommendations: cold start | Hit@10 at 0/1/3/5 saves | Global popularity: 0.143 at every size | Blend: 0.443 / 0.514 / 0.543 / 0.557 | history cut to the latest k saves |
+| Spikes | Precision / Recall / Delay (days) / false alarms per month | Fixed: 0.056 / 1.0 / 2.0 / 15.2 | z: 0.167 / 1.0 / 2.0 / 4.5 · EWMA: 0.300 / 1.0 / 2.0 / 2.5 | 5 planted spikes; distinct members per topic-day (raw event counts: z 25.3 false alarms/month) |
+| Stream sketches | Count-Min error / memory | Exact: 614 KB (4,394 topic-day keys) | CMS 5×4352: mean abs err 0.21, 174 KB; 5×272 per topic: exact, 11 KB · HLL p=10: 2.1% rel. error | every key within ε·N at every width |
+| Spam | PR-AUC / F1 (test) | Rules: 0.625 / 0.667 | IForest: 0.917 / 0.857 (dev threshold 0.551) | all members: PR-AUC 0.958 vs 0.679; production ≥0.5 flags 14 (8/8 spam); planted ranks 1–7, 12; dropping social features costs most (PR-AUC 0.727) |
+| RAG | Recall@6 / citation precision / faithfulness (1–3) / abstention / p50 | No-retrieval (Gemini): abstention 0.900 · Extractive: cites expected 1.000, p50 0.1 s | Recall@6 1.000 test (0.975 all) · Gemini: citation precision 1.000, faithfulness 3.00 (9 rated), abstention 1.000, p50 3.4 s · Ollama llama3.2:3b: 0.833, 2.55 (11 rated), p50 31.7 s | 30 test questions (24 answerable + 6 not); abstain at cosine 0.41 = dev-tuned; grades by Claude, to be spot-checked |
+| Ingestion | Incremental vs full time | Base load (90%): 82.7 s | Incremental (10%): 11.2 s | idempotent: same-night replay 3.1 s, 0 records; full reprocess 7.8 s, 0 new/changed of 3,373; hash `9cdeefcd` |
+| Topic clusters | Silhouette / ARI vs schools | Schools as clusters: 0.075 / 1.0 | Ward k=8: 0.099 / 0.53 · k=15: 0.136 / 0.33 | 38 topics |
 
 ---
 
@@ -310,4 +311,6 @@
 | 25-11 | Ingestion eval runs on a scratch `delve_eval` DB and `eval-bronze`/`eval-silver` buckets: 90% base, 10% incremental, same-night replay, full reprocess (manifest cleared) | Measures idempotency and incremental vs full without touching the demo data. Incremental is compared with a fresh load (which embeds everything), because a warm reprocess re-embeds nothing |
 | 25-11 | `seed_snapshot` replays only the snapshot manifest's keys; `reset-demo` empties silver before seeding | It used to load every bronze object, so a long-lived MinIO leaked dev-era live pulls into the "clean" demo (2,779 papers vs 2,673 on a clean clone) |
 | 25-11 | Library search boosts λ = μ = 0 | Dev tuning on the (polluted) 25-11 run gave no gain ≥ 0.005; re-check `production_matches_tuned` after the clean run |
+| 26-11 | Library search boosts λ = 0.001, μ = 0.01; recs `WARM` = content 1, item-item 0, rules 0.5, social 0.5, popularity 2 | Clean-run tuning: library dev nDCG@10 +0.0105 (≥ 0.005 floor); old `WARM` was outside the validation top 10. Kept even though library test drops 0.710 → 0.693 (tune on dev, report test) |
+| 26-11 | RAG faithfulness graded only after Gemini has 0 errors | Errors aren't cached, so each retry changes the answer pool and the 20-row sample; grades are kept only for identical answers |
 | 25-11 | `make report-figures` = `make eval` | Every report figure comes from the eval runners or `make synth`; no separate figure step |
